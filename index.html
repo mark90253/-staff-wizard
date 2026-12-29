@@ -22135,9 +22135,15 @@ function swHeal(k) {
   B.hp0 = B.hp;
   say(B.x, B.y, 104 * SC, '+' + v, '#cfa8ff', 1);
 }
+// 連線：隊友端照主機的背蕈狀態更新；比上次更舊的（t＝主機的時刻）不採用
+function swCapSync(v, t) {
+  if (!B || B.caps == null || B.hp <= 0 || phase === 'won' || t < (B.capT || 0)) return;
+  B.capT = t;
+  B.caps |= v;
+  for (const i of [3, 2, 0, 1]) if (B.caps & ~v & (1 << i)) swCapPop(i);
+}
 // 背蕈擊破
-function swCapPop() {
-  const i = [3, 2, 0, 1].find((q) => (B.caps >> q) & 1);
+function swCapPop(i = [3, 2, 0, 1].find((q) => (B.caps >> q) & 1)) {
   if (i == null) return;
   B.caps &= ~(1 << i);
   B.capD = 0;
@@ -22575,7 +22581,8 @@ const SWM = {
     far: 1,
     ok: () => swCapN() > 0,
     mk: (p) => {
-      const T0 = 1250;
+      const T0 = 1250,
+        cnt = () => Math.min(8, swCapN() * 2 + (p > 1 && swCapN() ? 1 : 0));
       let N = 0;
       return {
         dur: T0 + 2500,
@@ -22590,17 +22597,33 @@ const SWM = {
               tip('背蕈發光中，此時攻擊蟾后可加速擊破背蕈並減少孢子', 3400);
             }
           });
+          // 連線：孢子數量由主機決定。只要還有背蕈，前 2 顆（300 毫秒）必定噴出，通知在這之前送到即可；
+          // 所以噴發前只保留最後一朵不擊破，延遲較高或已全破時才提早決定數量
+          if (NETON && !NETG && m.spN == null) {
+            const w = NET.rtt / 2 + 200;
+            if (t >= T0 - clamp(w, 0, 420)) {
+              B.capL = m.t0 + T0;
+              B.capK = 1;
+            }
+            if (t >= T0 - clamp(w - 300, 0, 420) || !swCapN()) {
+              m.spN = cnt();
+              B.capK = 4;
+              netSend(['bc', now, m.act, m.spN, B.caps]);
+            }
+          }
+          if (m.spN != null) N = m.spN;
           // 發光膨脹：擊破窗口
           B.sw = t < T0 ? ease.out(seg(t, 60, T0 - 200)) : 1 - seg(t, T0 + N * 150, T0 + N * 150 + 350);
           FX.light(B.x, B.y * FY - 50 * SC, 130, '#9a60f0', 0.4 * B.sw);
           if (Math.random() < 0.4 * B.sw) V.sparks(B.x + B.face * 14, B.y, 56, 1, SWVIO, { v: 50, up: 60, w: 26 });
           m.once(T0, () => {
             swSet('push', 26);
-            N = Math.min(8, swCapN() * 2 + (p > 1 && swCapN() ? 1 : 0));
+            if (m.spN == null) N = cnt();
             const a0 = rnd(0, TAU);
-            for (let i = 0; i < N; i++)
+            // 隊友端先排滿 8 顆，通知晚到時仍以主機的數量為準
+            for (let i = 0; i < (NETG ? 8 : N); i++)
               after(i * 150, () => {
-                if (!B || B.mv !== m || run !== 'play') return;
+                if (!B || B.mv !== m || run !== 'play' || i >= N) return;
                 const own = i % 3 === 0,
                   a = a0 + i * 2.4,
                   d = own ? 0 : rnd(64, 124),
@@ -23051,7 +23074,7 @@ const SWM = {
             swSet('idle', 5);
             // 綻放結束，背蕈重新長出一朵
             const c = [1, 0, 2, 3].find((q) => !((B.caps >> q) & 1));
-            if (c != null) B.caps |= 1 << c;
+            if (c != null && !NETG) B.caps |= 1 << c;
           });
         },
       };
@@ -23167,9 +23190,10 @@ function swStep(s) {
     B.tn = 0;
   }
   // 背蕈：把打掉的生命累積起來，滿了就破一朵；發光時累積較快
-  if (B.hp < B.hp0 && B.caps) {
-    B.capD += (B.hp0 - B.hp) * (B.sw > 0.4 ? SWC.cap.swell : 1);
-    if (B.capD >= B.max * SWC.cap.hp) swCapPop();
+  // 連線時只由主機計算（隊友端的傷害經 dg 扣在主機的首領身上），隊友端由 swCapSync 更新
+  if (B.caps && !NETG) {
+    if (B.hp < B.hp0) B.capD += (B.hp0 - B.hp) * (B.sw > 0.4 ? SWC.cap.swell : 1);
+    if (B.capD >= B.max * SWC.cap.hp && (now >= (B.capL || 0) || swCapN() > B.capK)) swCapPop();
   }
   B.hp0 = B.hp;
   const n = swCapN();
@@ -23299,7 +23323,7 @@ function swPhase() {
   after(1500, () => {
     if (B !== b) return;
     b.form = a + 1;
-    b.caps = 15;
+    if (!NETG) b.caps = 15;
     b.capD = 0;
     SND.croak(1.8);
     SND.roar();
@@ -49562,7 +49586,7 @@ async function netOpen(host, code) {
 }
 // 兩端內容（敵人、招式）不同就不能連
 const netSig = () => {
-  const s = ['v2', ...Object.keys(AFX), ...Object.keys(KIND), ...Object.keys(SPELLS), ...Object.keys(PERKS), ...Object.keys(LEVELS).flatMap((l) => Object.keys(LEVELS[l].moves))].join();
+  const s = ['v3', ...Object.keys(AFX), ...Object.keys(KIND), ...Object.keys(SPELLS), ...Object.keys(PERKS), ...Object.keys(LEVELS).flatMap((l) => Object.keys(LEVELS[l].moves))].join();
   let h = 7;
   for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0;
   return h;
@@ -49616,6 +49640,11 @@ function netAlone() {
   for (const e of M) {
     e.hp = Math.max(1, e.hp / NETV.hp);
     e.max /= NETV.hp;
+    if (e === B && e.caps != null) {
+      // 生命換算不算背蕈受到的傷害
+      e.hp0 = e.hp;
+      e.capD /= NETV.hp;
+    }
     e.ncx = null;
   }
   SH = SH.filter((q) => !q.nal);
@@ -49975,7 +50004,7 @@ function netLoseAll() {
 }
 
 // ================= 指令：遊戲中（在 step 裡依時刻執行） =================
-const NETTIME = { wv: 1, cl: 1, at: 1, mv: 1, ph: 1, bd: 1, di: 1, wn: 1, hc: 1, ho: 1, bh: 1, sx: 1, sy: 1, iw: 1, ix: 1 }; // c[1]＝主機的時刻，還沒到就等
+const NETTIME = { wv: 1, cl: 1, at: 1, mv: 1, ph: 1, bd: 1, di: 1, wn: 1, hc: 1, ho: 1, bh: 1, bc: 1, sx: 1, sy: 1, iw: 1, ix: 1 }; // c[1]＝主機的時刻，還沒到就等
 // 把時間暫時換成 t 執行（補上傳輸的延遲）
 const netAt = (t, fn) => {
   const n = now;
@@ -50173,6 +50202,12 @@ const NETE = {
   // 首領停頓：[時刻, 行動, 開始時刻, 長度]
   bh(c) {
     if (NETG && B && B.mv && B.mv.act === c[2]) B.mv.hdP = { at: netN(c[3], 0, 1e12), d: netN(c[4], 0, 2000) };
+  },
+  // 背蕈噴發：[時刻, 行動, 孢子數量, 背蕈]
+  bc(c) {
+    if (!NETG || !B) return;
+    swCapSync(netN(c[4], 0, 15), c[1]);
+    if (B.mv && B.mv.act === c[2]) B.mv.spN = netN(c[3], 0, 8);
   },
   sx(c) {
     const e = NETG && netId(c[2]);
@@ -50677,7 +50712,7 @@ function netSnap(t) {
     NETST.forEach((k, i) => e[k] > 0 && q.push(i, netR(e[k], 10)));
     L.push(q);
   }
-  netEmit('ev', { i: NET.sid, s: (NET.snS = (NET.snS || 0) + 1), t: netR(now), w: wave, b: NET.dgS || 0, e: L, B: B && B.hp > 0 ? [B.ph, B.poise] : 0 });
+  netEmit('ev', { i: NET.sid, s: (NET.snS = (NET.snS || 0) + 1), t: netR(now), w: wave, b: NET.dgS || 0, e: L, B: B && B.hp > 0 ? [B.ph, B.poise, ...(B.caps == null ? [] : [B.caps])] : 0 });
 }
 NET.snIn = (d) => {
   if (!NET.play || !(d.s > NET.snL) || !Array.isArray(d.e) || run !== 'play') return;
@@ -50775,6 +50810,7 @@ NET.snIn = (d) => {
     }
   }
   if (B && Array.isArray(d.B) && d.B[0] === B.ph && !(B.down > now)) B.poise = netN(d.B[1], 0, 9);
+  if (B && Array.isArray(d.B) && d.B.length > 2) swCapSync(netN(d.B[2], 0, 15), t);
   // 主機那邊已經沒有的
   for (const e of M)
     if (e !== B && e.hp > 0 && !e.pile && e.nid && !seen_.has(e.nid) && e.born < t - 900 && !(e.nid >= 1e6 && e.born > t - 2500)) {
