@@ -1197,9 +1197,47 @@
         color: #ffd27a;
         margin-right: 0.4rem;
       }
+      #lloot {
+        display: flex;
+        gap: 0.3rem;
+        align-items: center;
+      }
+      #lloot[hidden],
+      .nrow [hidden] {
+        display: none;
+      }
+      #lloot span {
+        font-weight: 700;
+        font-size: 0.86rem;
+        color: #ffd27a;
+        white-space: nowrap;
+        margin-right: 0.2rem;
+      }
+      #lloot button {
+        flex: 1;
+        min-height: 2.5rem;
+        border: 0;
+        padding: 0;
+        background: #1a1436f0;
+        box-shadow: inset 0 0 0 0.13rem #6d5fa8;
+        font-weight: 700;
+        font-size: 0.86rem;
+        white-space: nowrap;
+      }
+      #lloot [aria-pressed='true'] {
+        background: #5a3aa8;
+        box-shadow: inset 0 0 0 0.16rem #ffd27a;
+      }
+      #lob .nside {
+        gap: 0.4rem;
+      }
+      #lob #lloot .lk {
+        opacity: 0.4;
+      }
       .nrow {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
         gap: 0.5rem;
       }
       #nwait {
@@ -1579,6 +1617,315 @@
         box-shadow:
           inset 0 0 0 0.16rem #ffd27a,
           0 0 0.7rem #ffb04088;
+      }
+      /* ---------- 尋寶試作：等級、符文鑲嵌、裝備 ---------- */
+      #ltsel {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        gap: 0.8rem;
+        align-items: center;
+        background: #090814c8;
+      }
+      #ltlv {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.7rem;
+        width: 100%;
+        max-width: 50rem;
+        justify-self: center;
+      }
+      #ltlv button {
+        min-height: 5.6rem;
+        border: 0.13rem solid #6d5fa8;
+        border-radius: 4px;
+        background: #1a1436f0;
+        font-size: 0.86rem;
+        line-height: 1.45;
+        padding: 0.3rem;
+      }
+      #ltlv b {
+        display: block;
+        font:
+          900 1.25rem/1.4 'Noto Serif TC',
+          serif;
+        color: #ffd27a;
+      }
+      #ltlv [aria-pressed='true'] {
+        background: #4a2f92;
+        border-color: #ffd27a;
+      }
+      #ltfoot {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      #ltfoot p {
+        flex: 1;
+        margin: 0;
+      }
+      #ltgo {
+        width: 14rem;
+      }
+      #ltlv button:disabled,
+      .act button:disabled,
+      #eqall:disabled {
+        opacity: 0.45;
+      }
+      #lrow {
+        grid-template-columns: auto auto auto minmax(0, 1fr);
+      }
+      #lrow [hidden] {
+        display: none;
+      }
+      #lrow .big {
+        grid-column-end: -1;
+      }
+      #rune,
+      #eqp {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 0.6rem 1rem;
+        align-items: stretch;
+        background: #090814e8;
+        padding-top: 0.8rem;
+        padding-bottom: 0.8rem;
+      }
+      #rune header,
+      #eqp header {
+        grid-column: 1/-1;
+      }
+      #rune header h2,
+      #eqp header h2 {
+        font-size: 1.6rem;
+      }
+      #rune header span,
+      #eqp header span {
+        margin-left: auto;
+        font-size: 0.9rem;
+        color: #a9c8ff;
+      }
+      #rngo {
+        width: auto;
+        padding: 0 1.4rem;
+        min-height: 2.75rem;
+      }
+      .ltc {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-height: 0;
+      }
+      #rnsock {
+        display: grid;
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+        height: 100%;
+      }
+      #rnsock > div {
+        display: grid;
+        grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 0;
+        overflow: hidden;
+        padding: 0.3rem 0.5rem;
+        background: #1a1436f0;
+        box-shadow: inset 0 0 0 0.13rem #6d5fa8;
+        font-size: 0.78rem;
+        line-height: 1.25;
+      }
+      #rnsock > div > canvas {
+        width: 2.4rem;
+        height: 2.4rem;
+        image-rendering: pixelated;
+      }
+      #rnsock > div > div {
+        display: flex;
+        gap: 0.35rem;
+      }
+      #rnsock .lc {
+        width: 3rem;
+        height: 3rem;
+      }
+      #rnsock .no {
+        --c: #4a4070;
+        background: #0a0714;
+      }
+      #rnsock .can {
+        box-shadow: inset 0 0 0 0.16rem #ffd27a;
+      }
+      #rnsock b {
+        display: block;
+        color: #ffd27a;
+        font-size: 0.95rem;
+      }
+      #rnsock span em {
+        font-style: normal;
+        color: #cfcbe6;
+      }
+      .ltbag {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, 3.2rem);
+        grid-auto-rows: 3.2rem;
+        gap: 0.35rem;
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+        align-content: start;
+        padding: 0.35rem;
+        background: #0a0714b0;
+        touch-action: pan-y;
+      }
+      .ltbag p {
+        grid-column: 1/-1;
+        grid-row: span 2;
+        margin: 0.4rem;
+        color: #b8b4d0;
+      }
+      .lc {
+        position: relative;
+        border: 0;
+        padding: 0;
+        background: #1a1436;
+        box-shadow: inset 0 0 0 0.13rem var(--c);
+        font-size: 0.72rem;
+        line-height: 1.1;
+      }
+      .lc canvas {
+        width: 2.5rem;
+        height: 2.5rem;
+        image-rendering: pixelated;
+      }
+      .lc em,
+      .lc u,
+      .lc s,
+      .lc i {
+        position: absolute;
+        font-style: normal;
+        text-decoration: none;
+        padding: 0 0.15rem;
+        background: #0a0714d0;
+      }
+      .lc em {
+        right: 0;
+        bottom: 0;
+      }
+      .lc u {
+        right: 0;
+        top: 0;
+        background: #ff4a6a;
+      }
+      .lc s {
+        left: 0;
+        bottom: 0;
+      }
+      .lc i {
+        left: 0;
+        top: 0;
+        background: #ffd27a;
+        color: #2a1504;
+        font-weight: 900;
+      }
+      .lc.sel {
+        background: #4a2f92;
+        box-shadow:
+          inset 0 0 0 0.16rem #ffd27a,
+          0 0 0.6rem #ffb04088;
+      }
+      .ltinfo {
+        background: #0a0714d8;
+        box-shadow: inset 0 0 0 0.13rem #6d5fa8;
+        padding: 0.45rem 0.6rem;
+        font-size: 0.86rem;
+        line-height: 1.35;
+      }
+      #rninfo b {
+        display: block;
+        font-size: 1rem;
+      }
+      #rninfo .px {
+        display: block;
+        margin: 0.45rem 0.2rem 0.2rem;
+        min-height: 2.4rem;
+        font-size: 0.88rem;
+      }
+      #eqslot {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4rem;
+        flex: 1;
+      }
+      .big2 {
+        display: grid;
+        grid-template-columns: 2.5rem minmax(0, 1fr);
+        grid-template-rows: 1fr 1fr;
+        column-gap: 0.4rem;
+        text-align: left;
+        align-items: center;
+        padding: 0 0.4rem;
+      }
+      .big2 canvas {
+        grid-row: 1/3;
+      }
+      .big2 b {
+        grid-column: 2;
+        align-self: end;
+        font-size: 0.95rem;
+        color: #ffd27a;
+      }
+      .big2 span {
+        grid-column: 2;
+        align-self: start;
+        font-size: 0.8rem;
+      }
+      #eqsum {
+        margin: 0;
+        font-size: 0.8rem;
+        line-height: 1.35;
+        max-height: 3.4rem;
+        overflow-y: auto;
+        color: #a9c8ff;
+      }
+      #eqinfo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 0.7rem;
+      }
+      #eqinfo p {
+        margin: 0;
+        font-size: 0.82rem;
+      }
+      #eqinfo b {
+        display: block;
+        font-size: 0.98rem;
+      }
+      #eqinfo small {
+        display: block;
+        color: #b8b4d0;
+        font-size: 0.76rem;
+      }
+      #eqinfo .m1 {
+        color: #fff1cf;
+        font-weight: 700;
+      }
+      #eqinfo .m2 {
+        color: #ffb07a;
+      }
+      #eqinfo .act {
+        grid-column: 1/-1;
+        display: grid;
+        grid-template-columns: 0.7fr 1.15fr 0.8fr 1.35fr;
+        gap: 0.45rem;
+        margin: 0.45rem 0.15rem 0.15rem;
+      }
+      #eqinfo .act button {
+        min-height: 2.4rem;
+        padding: 0 0.1rem;
+        font-size: 0.82rem;
+      }
+      #eqp header .px {
+        font-size: 0.86rem;
+        padding: 0 0.6rem;
       }
       /* ---------- 岔路 ---------- */
       #fork {
@@ -2789,19 +3136,35 @@
         <div class="nside">
           <div id="lme"></div>
           <div id="lal"></div>
+          <div id="lloot" hidden><span>尋寶等級</span></div>
           <p id="lnote"></p>
           <p id="lmsg" aria-live="polite"></p>
         </div>
         <div class="nside">
           <div id="lmode"></div>
           <div class="seg" id="ldiff"><button data-v="0"><b>見習</b>判定較寬</button><button data-v="1"><b>標準</b>判定嚴格</button><button data-v="2"><b>困難</b>出現精英詞綴</button></div>
-          <div class="nrow"><button class="px" id="lhc">更換角色</button><button class="px" id="llc" data-w>更換法術</button></div>
+          <div class="nrow"><button class="px" id="lhc">更換角色</button><button class="px" id="llc" data-w>更換法術</button><button class="px" id="lgr" hidden>裝備</button><button class="px" id="lrn" hidden>符文</button></div>
           <button class="big" id="lgo">準備</button>
         </div>
       </section>
       <section class="scr" id="solo" hidden>
         <header><button class="px back" id="sback">返回</button><h2>單關練習</h2></header>
         <div id="lvl"></div>
+      </section>
+      <section class="scr" id="ltsel" hidden>
+        <header><button class="px back" id="ltback">返回</button><h2>史萊姆・選擇等級</h2></header>
+        <div id="ltlv"></div>
+        <div id="ltfoot"><p id="lttx"></p><button class="big" id="ltgo">下一步</button></div>
+      </section>
+      <section class="scr" id="rune" hidden>
+        <header><button class="px back" id="rnback">返回</button><h2 id="rnh">符文鑲嵌</h2><span id="rndust"></span><button class="big" id="rngo">進入下一波</button></header>
+        <div class="ltc"><div id="rnsock"></div></div>
+        <div class="ltc"><div class="ltbag" id="rnbag"></div><div class="ltinfo" id="rninfo"></div></div>
+      </section>
+      <section class="scr" id="eqp" hidden>
+        <header><button class="px back" id="eqback">返回</button><h2>裝備</h2><button class="px" id="eqrune">符文鑲嵌</button><span id="eqdust"></span><button class="px" id="eqall">分解</button></header>
+        <div class="ltc"><div id="eqslot"></div><p id="eqsum"></p></div>
+        <div class="ltc"><div class="ltbag" id="eqbag"></div><div class="ltinfo" id="eqinfo"></div></div>
       </section>
       <section class="scr" id="ward" hidden>
         <div>
@@ -2825,7 +3188,7 @@
             <i class="z" style="--c: #ff3148"></i><span><b>紅色範圍：無法格擋</b>離開範圍，或以衝刺閃避。</span>
           </li>
           <li>
-            <i style="--c: #ffb03a"></i><span><span data-h="mg"><b>魔力</b>完美格擋與飛彈命中可累積魔力。魔力等級越高，下一次施放的法術越強。完美格擋後 1.5 秒內施放法術，可觸發反擊效果。</span><span data-h="ar"><b>瞄準與氣力</b>箭矢命中可恢復氣力並累積瞄準。瞄準等級越高，下一次施展的技能越強；受到傷害時下降 1 級。</span><span data-h="kn"><b>連擊與鬥氣</b>斬擊命中可恢復鬥氣並累積連擊。連擊等級越高，下一次施展的技能越強；受到傷害時下降 1 級。</span></span>
+            <i style="--c: #ffb03a"></i><span><span data-h="mg"><b>魔力</b>完美格擋與飛彈命中可累積魔力。魔力等級越高，下一次施放的法術越強。施放法術消耗 1 級，觸發融合時消耗全部魔力。完美格擋後 1.5 秒內施放法術，可觸發反擊效果。</span><span data-h="ar"><b>瞄準與氣力</b>箭矢命中可恢復氣力並累積瞄準。瞄準等級越高，下一次施展的技能越強；受到傷害時下降 1 級。</span><span data-h="kn"><b>連擊與鬥氣</b>斬擊命中可恢復鬥氣並累積連擊。連擊等級越高，下一次施展的技能越強；受到傷害時下降 1 級。</span></span>
           </li>
         </ul>
         <ul>
@@ -2852,7 +3215,7 @@
         </div>
         <div>
           <div id="six"></div>
-          <div id="lrow"><button class="px" id="lhero"></button><button class="big" id="depart">出發</button></div>
+          <div id="lrow"><button class="px" id="lhero"></button><button class="px" id="lgear" hidden>裝備</button><button class="px" id="lrune" hidden>符文</button><button class="big" id="depart">出發</button></div>
         </div>
       </section>
       <section class="scr" id="perk" hidden>
@@ -3944,7 +4307,8 @@ function drawMob(e) {
           ART.px(x + (hash(i, 4) - 0.4) * rx + 1, y - ry * (0.15 + k * 0.7), SLR[4]);
         }
     });
-    if (e.kind === 'hard') {
+    if (e.kind === 'wvlord') wvCrown(x, y - ry * 0.9, rx * 0.5, ry * 0.5);
+    if (e.kind === 'hard' || e.kind === 'wvduel') {
       const t = y - ry * 0.74,
         R = ST;
       ART.poly(
@@ -3972,7 +4336,8 @@ function drawMob(e) {
       );
       ART.line(x - rx * 0.1, t - ry * 0.58, x - rx * 0.1, t + 1, 2, GO, 0.7);
       for (let i = -2; i <= 2; i++) ART.px(x + i * rx * 0.42, t + 2, GO[3]);
-      ART.line(x - rx * 0.1, t - ry * 0.58, x + rx * 0.34, t - ry * 1.0, 3, RD, 0.8);
+      if (e.kind === 'wvduel') wvCrown(x - rx * 0.05, t - ry * 0.46, rx * 0.5, ry * 0.46);
+      else ART.line(x - rx * 0.1, t - ry * 0.58, x + rx * 0.34, t - ry * 1.0, 3, RD, 0.8);
     }
     if (e.kind === 'acid') {
       ART.poly(
@@ -4424,7 +4789,7 @@ const PERKS = {
   riposte: { b: 1, n: '反擊彈幕', d: '完美格擋時，射出 5 發追蹤飛彈', d2: '完美格擋時，射出 8 發追蹤飛彈', c: '#ffd23a' },
   focus: { n: '專注', d: '完美格擋的判定時間延長 40%', c: '#ffe27a' },
   drain: { n: '汲取', d: '完美格擋時恢復 4 點生命', c: '#ff8ab0' },
-  keep: { n: '蓄勢', d: '施放法術後保留 1 級魔力', c: '#c79aff' },
+  keep: { n: '蓄勢', get d() { return isMg() ? '施放法術時不消耗魔力，觸發融合後保留 1 級' : '施放法術時不消耗魔力'; }, c: '#c79aff' },
   swift: { n: '疾風', d: '移動速度提升 15%，衝刺冷卻時間縮短 30%', c: '#6fe8bc' },
   mark: { n: '深印', d: '附加的狀態層數提升 50%', c: '#9af5cc' },
   spring: { n: '泉湧', d: '法力自然恢復速度提升 100%', c: '#4a86f0' },
@@ -10725,7 +11090,7 @@ const ctPush = (e, a, v) => push(e, a, v * ctlUse(e, v * CTL.push)),
 // 暈眩：時間隨抗性縮短；抗性到 imm 以上完全免疫
 function ctStun(e, ms) {
   const k = ctlUse(e, CTL.stun);
-  if (1 - k >= CTL.imm) {
+  if (1 - k >= CTL.imm || wvFirm(e)) {
     if (now - (e.ctS || -1e9) > 1200) {
       e.ctS = now;
       say(e.x, e.y, e.ry + 14, '抵抗', '#b8b4d0');
@@ -10747,7 +11112,7 @@ function spawn(kind, x, y) {
   const e = {
     kind,
     name: K.name,
-    elite: advElite(), // 岔路精英戰的小怪：金名牌
+    elite: advElite() || !!K.el, // 岔路精英戰的小怪、波次目標：金名牌
     x,
     y,
     z: 0,
@@ -10780,6 +11145,7 @@ function spawn(kind, x, y) {
     barT: 0,
     side: Math.random() < 0.5 ? 1 : -1,
   };
+  if (K.born) K.born(e);
   M.push(e);
   if (NETON) netSpawn(e);
   (K.snd || SND.squish)(0.8);
@@ -10959,6 +11325,9 @@ function mobStd(e, s) {
     if (e.kind === 'mini') go(D > 60 ? 1 : 0.1, D > 60 ? 0.25 : 0.8);
     if (e.kind === 'hard') go(D > 46 ? 1 : 0, 0.15);
     if (e.kind === 'acid') go(D > 200 ? 1 : D < 125 ? -1 : 0, 0.6);
+    if (e.kind === 'wvduel') go(D > 62 ? 1 : 0, 0.3);
+    if (e.kind === 'wvsap') go(D > 14 ? 1 : 0, 0);
+    if (e.kind === 'wvlord') go(D < 165 ? -0.9 : D > 250 ? 0.7 : 0, 0.5);
     if (e.kind === 'heal') go(D < 140 ? -0.8 : D > 230 ? 0.8 : 0, 0.4);
     e.x += vx * sp * s * (0.4 + b);
     e.y += vy * sp * s * (0.4 + b);
@@ -10970,7 +11339,7 @@ function mobStd(e, s) {
       e.st = 'move';
       e.z = 0;
       e.skew = 0;
-      e.t = now + rnd(1300, 2300);
+      e.t = now + (e.cmb ? 220 : rnd(1300, 2300) * (KIND[e.kind].q || 1) * (e.kind === 'wvduel' && WVO && WVO.rg ? WVV.duel.rest : 1));
     } else {
       const q = h.t - now;
       if (e.leap && q < 230 && q > 0) {
@@ -11005,7 +11374,7 @@ function mobStd(e, s) {
     }
   walls(e);
 }
-const busy = () => (NETX && NETX.rp ? 0 : M.filter((e) => e.st === 'atk' && e !== B).length);
+const busy = () => (NETX && NETX.rp ? 0 : M.filter((e) => e.st === 'atk' && e !== B && e.kind !== 'wvsap').length);
 function attack(e, D, a) {
   // 魔王出招中或正要出招時，小怪先等著，格擋節奏才不會撞在一起
   if (B && (B.mv || now >= B.t) && e.kind !== 'heal') {
@@ -11028,11 +11397,12 @@ function attack(e, D, a) {
     });
     return;
   }
-  if (busy() > 1) {
+  if (busy() > 1 && e.kind !== 'wvsap') {
     e.t = now + 420;
     return;
   }
-  if (e.kind === 'acid') {
+  if (KIND[e.kind].act) return KIND[e.kind].act(e, D, a);
+  if (e.kind === 'acid' || e.kind === 'wvlord') {
     if (D > 300) {
       e.t = now + 500;
       return;
@@ -11779,6 +12149,1083 @@ KIND.boss = {
     return LEVELS[LV].R ? LEVELS[LV].R : LV === 'slime' ? SL0[B ? B.ph - 1 : 0] : LV === 'ice' ? KIND.wisp.R : LV === 'vamp' ? KIND.thrall.R : KIND.bone.R;
   },
 };
+
+</script>
+    <script>
+'use strict';
+// ================= 尋寶試作：史萊姆單關的等級、符文、裝備 =================
+// 只在史萊姆關（單人單關、雙人單關）選擇等級 Ⅰ～Ⅴ 時生效（lootOn）；等級 0＝原版，流程與三選一完全不變。冒險與其他關卡一律不受影響。
+// 雙人：等級由主機決定（NETS.lt）；掉落、符文、裝備、存檔各自獨立，傷害由各自的手機計算，P.rl 只傳給對方重播畫面用。
+// 符文＝原本六種「法術變化」強化，只作用在鑲嵌的那一招；裝備的傳奇效果＝其餘強化。兩者在 lootApply 寫進 P.perks，效果沿用原本的程式。
+// 每招 3 孔，同種符文可疊加、也可鑲在不同招式。P.rl＝{招式: {符文種類: 強度}}（強度依 LTC.stk 遞減），P.rv＝{招式: 傷害 %}
+// 變化的等級一律用 lvS(種類, c)、MUT.vs(c, 種類, …) 讀，才不會混到別招；lv() 只看「有沒有」（組合、暫停頁）
+const LTL = [
+    null, // hp、atk＝敵人生命與攻擊倍率，il＝裝備等級，w＝裝備稀有度權重，r2＝符文為 2 級的機率，add＝每組多出的敵人
+    { hp: 1, atk: 0.9, il: 1, w: [50, 34, 13, 3, 0], r2: 0.05, add: [] },
+    { hp: 1.6, atk: 1.2, il: 3, w: [38, 36, 20, 5, 1], r2: 0.12, add: [] },
+    { hp: 2.5, atk: 1.45, il: 5, w: [26, 34, 28, 10, 2], r2: 0.2, add: ['mini'] },
+    { hp: 3.9, atk: 1.8, il: 6, w: [16, 31, 34, 15, 4], r2: 0.3, add: ['mini'] },
+    { hp: 5.8, atk: 2.2, il: 8, w: [8, 26, 38, 21, 7], r2: 0.4, add: ['mini', 'acid'] },
+  ],
+  LTC = { drop: 0.07, rune: 0.4, pick: 42, bagG: 40, bagR: 60, pity: 40, sal: [1, 3, 8, 20, 60], salR: [3, 12], up: [5, 10, 20, 35, 60], upK: 0.05, sock: 3, big: 15, stk: [1, 0.7, 0.5] },
+  LTR = [
+    { n: '普通', c: '#c8c8d8', x: 0 },
+    { n: '魔法', c: '#6aa0ff', x: 1 },
+    { n: '稀有', c: '#d8c45a', x: 2 },
+    { n: '史詩', c: '#b47aff', x: 3 },
+    { n: '傳奇', c: '#e8905a', x: 3 },
+  ],
+  LTK = ['giant', 'split', 'blast', 'orbit', 'echo', 'linger'],
+  // 部位：m＝主屬性（[鍵, 五種稀有度的數值]），a＝可能出現的詞綴
+  LTS = {
+    w: { n: { mage: '法杖', kn: '長劍', ar: '長弓' }, m: ['al', [6, 9, 12, 16, 20]], a: ['sk', 'bs', 'fu', 'mp'] },
+    h: { n: { mage: '頭冠', kn: '戰盔', ar: '羽冠' }, m: ['mp', [6, 10, 14, 18, 24]], a: ['fu', 'hp', 'pg', 'sk'] },
+    b: { n: { mage: '長袍', kn: '重鎧', ar: '皮甲' }, m: ['hp', [8, 12, 17, 22, 28]], a: ['dr', 'sp', 'ds', 'mp'] },
+    a: { n: { mage: '護手', kn: '臂甲', ar: '護腕' }, m: ['cd', [3, 4, 6, 8, 10]], a: ['hp', 'dr', 'pg', 'ds'] },
+    r: { n: { mage: '戒指', kn: '戒指', ar: '戒指' }, m: ['el', [8, 12, 16, 20, 26]], a: ['sk', 'sp', 'mp', 'bs'] },
+    n: { n: { mage: '墜飾', kn: '墜飾', ar: '墜飾' }, m: ['fu', [8, 12, 16, 20, 26]], a: ['sk', 'bs', 'cd', 'pg'] },
+  },
+  // 屬性：t＝說明、r＝詞綴範圍、u＝單位、cap＝合計上限
+  LTA = {
+    al: { t: '全部傷害', u: '%', cap: 30 },
+    sk: { t: '法術傷害', r: [4, 9], u: '%', cap: 40 },
+    bs: { t: '對首領傷害', r: [5, 12], u: '%', cap: 30 },
+    fu: { t: '融合傷害', r: [5, 12], u: '%', cap: 60 },
+    el: { t: '傷害', u: '%', cap: 40 },
+    hp: { t: '生命上限', r: [5, 12], u: '', cap: 80 },
+    mp: { t: '法力上限', r: [5, 12], u: '', cap: 60 },
+    dr: { t: '受到的傷害降低', r: [2, 5], u: '%', cap: 20, m: 1 },
+    pg: { t: '格擋恢復法力', r: [10, 25], u: '%', cap: 80 },
+    cd: { t: '冷卻時間縮短', r: [2, 4], u: '%', cap: 25, m: 1 },
+    sp: { t: '移動速度', r: [2, 5], u: '%', cap: 12 },
+    ds: { t: '衝刺冷卻時間縮短', r: [5, 12], u: '%', cap: 40, m: 1 },
+  },
+  LTKEY = 'starstaff-loot',
+  LOOT = { on: 0, D: [], got: [], st: null, sel: 0, tab: '', from: '', fresh: new Set() };
+let LTX = null; // 存檔：lv 選擇的等級、max 已開放、id、dust 星塵、R 符文、H 各職業 {G 裝備, E 穿戴, S 招式→符文, p 保底}
+const lootNew = () => ({ v: 1, lv: 1, max: 1, id: 1, dust: 0, R: [], H: {} });
+function lootLoad() {
+  let q = null;
+  try {
+    q = JSON.parse(STO.getItem(LTKEY));
+  } catch (e) {}
+  const o = lootNew();
+  if (q && q.v === 1) {
+    Object.assign(o, q);
+    o.lv = clamp(Math.floor(+o.lv) || 0, 0, 5);
+    o.max = clamp(Math.floor(+o.max) || 1, 1, 5);
+    o.R = (Array.isArray(q.R) ? q.R : []).filter((r) => r && LTK.includes(r.k));
+    o.H = q.H && typeof q.H === 'object' ? q.H : {};
+  }
+  return (LTX = o);
+}
+const lootSave = () => {
+    try {
+      STO.setItem(LTKEY, JSON.stringify(LTX));
+    } catch (e) {}
+  },
+  // 目前職業的裝備資料
+  lootH = () => {
+    if (!LTX) lootLoad();
+    const h = (LTX.H[HERO] = LTX.H[HERO] || {});
+    h.G = Array.isArray(h.G) ? h.G.filter((g) => g && LTS[g.s] && LTR[g.r]) : [];
+    h.E = h.E || {};
+    h.S = h.S || {};
+    h.p = +h.p || 0;
+    return h;
+  },
+  lootLv = () => (LTX || lootLoad()).lv,
+  lootPick = () => LV === 'slime' && lootLv() > 0, // 選單：這一關會用到裝備
+  lootOn = () => !!LOOT.on && !ADV && LV === 'slime' && run !== 'title',
+  lootMine = (fn) => (NETON ? netMine(fn) : fn()), // 雙人：掉落一律用自己的角色與亂數，不可動用兩端共用的種子
+  lootT = () => LTL[LOOT.on] || LTL[1],
+  rsPt = (key, k) => (P.rl[k] && P.rl[k][key]) || 0, // 這一招的符文強度：1 級＝1、2 級＝2，疊加遞減
+  lvS = (key, c) => (P.rl ? ((v) => (v >= 1.5 ? 2 : v > 0 ? 1 : 0))(rsPt(key, c.k)) : Math.min(2, lv(key))), // 這一招的變化等級
+  rsOk = (key, k) => lvS(key, { k }) > 0; // 這個變化是否作用在這一招
+// ---------- 數值 ----------
+const lootMain = (g) => Math.max(1, Math.round(LTS[g.s].m[1][g.r] * (0.55 + 0.055 * g.il) * (1 + LTC.upK * (g.p || 0))));
+function lootStat() {
+  const h = lootH(),
+    o = { el: {} };
+  for (const k in LTA) if (k !== 'el') o[k] = 0;
+  o.g = [];
+  for (const s in LTS) {
+    const g = h.G.find((q) => q.i === h.E[s]);
+    if (!g) continue;
+    const k = LTS[s].m[0];
+    if (k === 'el') o.el[g.e] = (o.el[g.e] || 0) + lootMain(g);
+    else o[k] += lootMain(g);
+    for (const [a, v] of g.a) if (a in o) o[a] += v;
+    if (g.g && PERKS[g.g]) o.g.push(g.g);
+  }
+  for (const k in LTA) if (k !== 'el') o[k] = Math.min(LTA[k].cap, o[k]);
+  return o;
+}
+// 一招的三個孔（舊存檔只存 1 顆，讀取時轉成陣列）
+function lootSocks(k) {
+  const S = lootH().S;
+  if (!Array.isArray(S[k])) S[k] = S[k] ? [S[k]] : [];
+  return Array.from({ length: LTC.sock }, (_, i) => LTX.R.find((r) => r.i === S[k][i]) || null);
+}
+// 一招的符文合計：{符文種類: 強度}
+function lootPts(k, L = lootSocks(k)) {
+  const o = {},
+    n = {};
+  for (const r of L.filter(Boolean).sort((a, b) => b.l - a.l)) {
+    n[r.k] = n[r.k] || 0;
+    o[r.k] = (o[r.k] || 0) + r.l * LTC.stk[n[r.k]++];
+  }
+  return o;
+}
+const lootSumV = (L) => L.reduce((n, r) => n + (r ? r.v : 0), 0);
+function lootPerks() {
+  P.rl = {};
+  P.rv = {};
+  P.perks = [];
+  for (const k of LOAD) {
+    P.rl[k] = lootPts(k);
+    P.rv[k] = lootSumV(lootSocks(k));
+  }
+  for (const key of LTK) for (let i = Math.max(...LOAD.map((k) => lvS(key, { k }))); i > 0; i--) P.perks.push(key);
+  for (const g of LOOT.st.g) if (lv(g) < MUT.max(g)) P.perks.push(g);
+}
+// reset()：gearApply 之後、建立玩家之前呼叫。數值都從 gearApply 寫好的值往上加
+function lootCfg() {
+  CFG.mpMax = 100;
+  CFG.dash.cd = 760;
+  if (!lootOn()) return void (LOOT.st = null);
+  const s = (LOOT.st = lootStat());
+  CFG.hp += s.hp;
+  CFG.mpMax += s.mp;
+  CFG.cd *= 1 - s.cd / 100;
+  CFG.speed *= 1 + s.sp / 100;
+  CFG.dash.mul /= 1 + s.sp / 100;
+  CFG.dash.cd *= 1 - s.ds / 100;
+  CFG.parry.gain *= 1 + s.pg / 100;
+  CFG.parry.bgain *= 1 + s.pg / 100;
+}
+const lootBig = (k) => (P.rl ? Math.round(Math.max(0, rsPt('giant', k) - 2) * LTC.big) : 0), // 巨大化的範圍以 +40% 為上限，超出的強度每 1 點提升傷害 %
+  lootDmg = (e) => (LOOT.st ? (1 + LOOT.st.al / 100) * (e === B ? 1 + LOOT.st.bs / 100 : 1) : 1), // dmg()：所有傷害
+  lootSkill = (k, el, fu) => (LOOT.st ? (1 + (LOOT.st.sk + ((P.rv && P.rv[k]) || 0) + lootBig(k)) / 100) * (1 + (LOOT.st.el[el] || 0) / 100) * (fu ? 1 + LOOT.st.fu / 100 : 1) : 1),
+  lootHurt = () => (LOOT.st ? 1 - LOOT.st.dr / 100 : 1),
+  lootGroup = (L) => (lootOn() && lootT().add.length ? L.concat(lootT().add) : L);
+// ---------- 掉落 ----------
+const lootW = (W) => {
+  let r = Math.random() * W.reduce((a, b) => a + b, 0);
+  return Math.max(0, W.findIndex((w) => (r -= w) < 0));
+};
+function lootRune(l) {
+  const T = LTL[l],
+    q = Math.random() < T.r2 ? 2 : 1;
+  return { k: pick(LTK), l: q, v: Math.round(rnd(1, 3 + l * 2.2 + (q > 1 ? 4 : 0))) };
+}
+function lootGear(l, min = 0) {
+  const T = LTL[l],
+    h = lootH(),
+    s = pick(Object.keys(LTS));
+  let r = Math.max(min, lootW(T.w));
+  if (T.w[4] && ++h.p >= LTC.pity) r = 4;
+  if (r === 4) h.p = 0;
+  const g = { s, r, il: T.il, a: [], p: 0 },
+    A = LTS[s].a.slice().sort(() => Math.random() - 0.5);
+  for (const k of A.slice(0, LTR[r].x)) g.a.push([k, Math.max(1, Math.round(rnd(...LTA[k].r) * (0.55 + 0.055 * T.il)))]);
+  if (s === 'r') g.e = pick(heroSpells().map((k) => SPELLS[k].el));
+  if (r === 4) g.g = pick(Object.keys(PERKS).filter((k) => perkOk(k) && !PERKS[k].m));
+  return g;
+}
+const lootIsR = (it) => !it.s,
+  lootCol = (it) => (lootIsR(it) ? PERKS[it.k].c : LTR[it.r].c),
+  lootName = (it) => (lootIsR(it) ? `${PERKS[it.k].n}符文${it.l > 1 ? ' 2 級' : ''}` : `${it.g ? PERKS[it.g].n + '・' : ''}${LTS[it.s].n[HERO]}${it.p ? ' +' + it.p : ''}`);
+// 掉在地上
+function lootPut(it, x, y) {
+  LOOT.D.push({ it, x: clamp(x + rnd(-16, 16), -BOUND.x + 12, BOUND.x - 12), y: clamp(y + rnd(-8, 12), BOUND.y0 + 12, BOUND.y1 - 8), t: now, fly: 0 });
+}
+function lootDie(e) {
+  if (!lootOn() || e.cl || e.boomed || e === B) return;
+  const el = KIND[e.kind].el && e.kind !== 'wvsap';
+  if (el) lootPut(lootRune(LOOT.on), e.x, e.y);
+  if (el || Math.random() < LTC.drop) lootPut(Math.random() < LTC.rune ? lootRune(LOOT.on) : lootGear(LOOT.on), e.x, e.y);
+}
+// 完成波次：必定掉落 1 顆符文與 1 件裝備，並收回場上所有掉落物
+function lootClear() {
+  const a = Math.atan2(-P.y, -P.x || 1);
+  lootPut(lootRune(LOOT.on), P.x + Math.cos(a) * 60, P.y + Math.sin(a) * 40);
+  lootPut(lootGear(LOOT.on), P.x + Math.cos(a) * 60, P.y + Math.sin(a) * 40);
+  lootFly(650);
+}
+function lootWin(x, y) {
+  lootPut(lootGear(LOOT.on, 1), x, y);
+  lootPut(lootGear(LOOT.on, 1), x, y);
+  lootPut(lootRune(LOOT.on), x, y);
+  lootFly(1500);
+}
+const lootFly = (ms) => {
+  for (const d of LOOT.D) d.fly = d.fly || now + ms;
+};
+// 收進背包並存檔；背包滿時自動分解最差的一件（未鎖定、未使用）
+function lootTake(it, quiet) {
+  if (!LTX) lootLoad();
+  it.i = LTX.id++;
+  LOOT.fresh.add(it.i);
+  LOOT.got.push(it);
+  const R = lootIsR(it),
+    L = R ? LTX.R : lootH().G;
+  L.push(it);
+  if (L.length > (R ? LTC.bagR : LTC.bagG)) {
+    const w = L.filter((q) => q !== it && !q.L && !lootUsed(q)).sort((a, b) => lootVal(a) - lootVal(b))[0];
+    lootSal(w && lootVal(w) <= lootVal(it) ? w : it);
+  }
+  lootSave();
+  if (quiet) return;
+  say(P.x, P.y, 58 * SC, lootName(it), lootCol(it), !R && it.r > 2 ? 1 : 0);
+  if (!calm()) SND.pick(true);
+  V.sparks(P.x, P.y, 20, 8, ['#ffffff', lootCol(it)], { v: 60, up: 70 });
+}
+const lootVal = (it) => (lootIsR(it) ? it.l * 100 + it.v : it.r * 100 + it.il * 5 + (it.p || 0)),
+  lootUsed = (it) => (lootIsR(it) ? Object.values(LTX.H).some((h) => h.S && Object.values(h.S).flat().includes(it.i)) : lootH().E[it.s] === it.i),
+  lootDust = (it) => (lootIsR(it) ? LTC.salR[it.l - 1] : LTC.sal[it.r] + Math.floor(LTC.up.slice(0, it.p || 0).reduce((a, b) => a + b, 0) / 2));
+function lootSal(it) {
+  const L = lootIsR(it) ? LTX.R : lootH().G,
+    i = L.indexOf(it);
+  if (i < 0) return 0;
+  L.splice(i, 1);
+  LTX.dust += lootDust(it);
+  return lootDust(it);
+}
+// 每幀：拾取與畫面
+function lootStep(s) {
+  if (!LOOT.D.length) return;
+  if (!lootOn()) return void (LOOT.D = []);
+  LOOT.D = LOOT.D.filter((d) => {
+    const D = Math.hypot(P.x - d.x, P.y - d.y),
+      go = d.fly && now >= d.fly;
+    if (P.hp > 0 && s && (go || (now > d.t + 500 && D < LTC.pick))) {
+      const v = Math.min(D, (go ? 520 : 260) * s);
+      if (D) (d.x += ((P.x - d.x) / D) * v), (d.y += ((P.y - d.y) / D) * v);
+      if (D < 14) return lootTake(d.it), false;
+    }
+    lootDraw(d);
+    return true;
+  });
+}
+function lootDraw(d) {
+  const c = hx(lootCol(d.it)),
+    y = d.y * FY,
+    up = ease.out(seg(now, d.t, d.t + 320)),
+    z = 7 + Math.sin(now * 0.005 + d.t) * 1.6 + (1 - up) * 22,
+    big = lootIsR(d.it) ? d.it.l > 1 : d.it.r > 2,
+    h = (big ? 46 : 26) * up;
+  ART.glowLine(d.x, y - 2, d.x, y - h, big ? 2 : 1, c);
+  if (lootIsR(d.it)) ART.poly([[d.x, y - z - 6], [d.x + 4, y - z], [d.x, y - z + 6], [d.x - 4, y - z]], [c, c, 0xffffffff], (a) => a);
+  else ART.poly([[d.x - 5, y - z - 4], [d.x + 5, y - z - 4], [d.x + 5, y - z + 4], [d.x - 5, y - z + 4]], [0xff201430, c, 0xffffffff], (a) => 0.9 - a * 0.5);
+}
+// ---------- 圖示 ----------
+const LTI = {
+  mage_w: '....33......|...3223.....|...3223.....|....33......|....11......|.....11.....|.....11.....|......11....|......11....|.......11...|.......11...|........1...',
+  kn_w: '.........33.|........323.|.......323..|......323...|.....323....|....323.....|.1.323......|.1123.......|..11........|.1.11.......|11..........|1...........',
+  ar_w: '..222.......|.1..22......|.1....2.....|.1.....2....|.1......2...|.33333333333|.1......2...|.1.....2....|.1....2.....|.1..22......|..222.......|............',
+  h: '............|............|.2...33...2.|.22..33..22.|.222.22.222.|.2222222222.|.2212222122.|.2222222222.|.1111111111.|.1111111111.|............|............',
+  b: '..22....22..|.2222112222.|222222222222|22.222222.22|...222222...|...233332...|...222222...|...222222...|..22222222..|..22222222..|..11111111..|............',
+  a: '............|...22.22....|..2222222...|..2222222.2.|..222222222.|..22222222..|..2222222...|...22222....|...33333....|...11111....|...11111....|............',
+  r: '............|.....33.....|....3333....|.....33.....|...222222...|..22....22..|..2......2..|..2......2..|..2......2..|..22....22..|...222222...|............',
+  n: '.2........2.|.2........2.|..2......2..|..2......2..|...2....2...|....2..2....|.....33.....|....3333....|...333333...|....3333....|.....33.....|............',
+};
+function lootIcon(it) {
+  const c = document.createElement('canvas'),
+    n = lootIsR(it) ? 20 : 16;
+  c.width = c.height = n;
+  const g = c.getContext('2d'),
+    col = lootCol(it);
+  if (lootIsR(it)) {
+    // 菱形石座＋效果圖示
+    for (let y = 0; y < 20; y++)
+      for (let x = 0; x < 20; x++) {
+        const d = Math.abs(x - 9.5) + Math.abs(y - 9.5);
+        if (d > 13) continue;
+        g.fillStyle = d > 11.4 ? col : d > 10 ? '#0a0714' : '#241a48';
+        g.fillRect(x, y, 1, 1);
+      }
+    g.drawImage(perkIcon(it.k), 4, 4, 12, 12);
+    if (it.l > 1) for (const x of [7, 11]) (g.fillStyle = '#ffffff'), g.fillRect(x, 17, 2, 2);
+    return c;
+  }
+  const S = (LTI[it.s] || LTI[HERO + '_' + it.s]).split('|'),
+    q = hx(col),
+    css = (v) => `rgb(${v & 255},${(v >> 8) & 255},${(v >> 16) & 255})`,
+    C = ['', css(mixc(q, 0xff140714, 0.55)), col, css(mixc(q, 0xffffffff, 0.65))];
+  S.forEach((r, y) => [...r].forEach((v, x) => +v && ((g.fillStyle = C[v]), g.fillRect(x + 2, y + 2, 1, 1))));
+  return c;
+}
+// ---------- 說明文字 ----------
+const lootTx = (k, v, e) => HW(LTA[k].m ? `${LTA[k].t} ${v}${LTA[k].u}` : `${k === 'el' ? ELS[e].n + (isMg() ? '系' : '') : ''}${LTA[k].t} +${v}${LTA[k].u}`),
+  lootLines = (g) => [[lootTx(LTS[g.s].m[0], lootMain(g), g.e), 1], ...g.a.map(([k, v]) => [lootTx(k, v), 0]), ...(g.g ? [[`${PERKS[g.g].n}：${MUT.desc(g.g, 1)}`, 2]] : [])];
+const lootBtn = (id, tx, fn, cls = 'px') => {
+    const b = document.createElement('button');
+    b.className = cls;
+    b.textContent = tx;
+    if (id) b.id = id;
+    b.onclick = () => {
+      SND.init();
+      SND.pick(true);
+      fn(b);
+    };
+    return b;
+  },
+  // 再按一次才執行
+  lootSure = (b, tx, fn) => {
+    if (b.dataset.sure) return fn();
+    b.dataset.sure = 1;
+    b.textContent = tx;
+  };
+function lootCell(it, use, sel, fn) {
+  const b = document.createElement('button');
+  b.className = 'lc' + (use ? ' use' : '') + (sel ? ' sel' : '');
+  b.style.setProperty('--c', lootCol(it));
+  b.setAttribute('aria-label', lootName(it));
+  b.append(lootIcon(it));
+  b.insertAdjacentHTML('beforeend', (lootIsR(it) ? `<em>+${it.v}%</em>` : it.p ? `<em>+${it.p}</em>` : '') + (LOOT.fresh.has(it.i) ? '<u>新</u>' : '') + (it.L ? '<s>鎖</s>' : '') + (use ? '<i>用</i>' : ''));
+  b.onclick = () => {
+    SND.init();
+    SND.pick(true);
+    LOOT.fresh.delete(it.i);
+    fn(it);
+  };
+  return b;
+}
+// ---------- 符文鑲嵌頁 ----------
+// from：load＝選招頁進入；wave＝波次之間（按「進入下一波」繼續）
+function lootRuneOpen(from) {
+  LOOT.from = from;
+  if (!LTX) lootLoad();
+  const nw = LTX.R.filter((r) => LOOT.fresh.has(r.i));
+  LOOT.sel = nw.length ? nw[nw.length - 1].i : 0;
+  lootRuneUI();
+  GM.show('rune');
+}
+// r＝null：取下。同一顆符文只能在一個孔，移到新位置時原本的孔空出
+function lootSock(k, i, r) {
+  const h = lootH();
+  LOAD.forEach(lootSocks);
+  for (const j in h.S) if (r) h.S[j] = [h.S[j]].flat().map((v) => (v === r.i ? 0 : v));
+  h.S[k][i] = r ? r.i : 0;
+  if (r) SND.hand(3);
+  lootSave();
+  if (LOOT.from === 'wave') lootPerks();
+  lootRuneUI();
+}
+// 一招的符文效果說明：同種合併成一行
+function lootSay(k, L) {
+  const p = lootPts(k, L),
+    v = lootSumV(L) + Math.round(Math.max(0, (p.giant || 0) - 2) * LTC.big),
+    T = Object.keys(p).map((q) => {
+      const l = p[q] >= 1.5 ? 2 : 1,
+        o = q !== 'giant' && l > 1 ? Math.round(p[q] * 50) : 100;
+      return `${MUT.say(q, k, l)}${o !== 100 ? `（效果 ${o}%）` : ''}`;
+    });
+  if (v) T.push(`${HW('法術')}傷害 +${v}%`);
+  return T.join('・');
+}
+function lootRuneUI() {
+  const wv = LOOT.from === 'wave',
+    h = lootH(),
+    sel = LTX.R.find((r) => r.i === LOOT.sel);
+  $('rnh').textContent = wv ? '更換符文' : '符文鑲嵌';
+  $('rnback').hidden = wv;
+  $('rngo').hidden = !wv;
+  $('rngo').textContent = wave >= LEVELS[LV].waves.length ? '挑戰首領' : '進入下一波';
+  const S = $('rnsock');
+  S.innerHTML = '';
+  const act = new Set();
+  for (const k of LOAD) {
+    const R = lootSocks(k),
+      d = document.createElement('div'),
+      t = document.createElement('span'),
+      q = document.createElement('div');
+    R.forEach((r) => r && act.add(r.i));
+    t.innerHTML = `<b>${SPELLS[k].name}</b><em>${lootSay(k, R) || '未鑲嵌符文'}</em>`;
+    R.forEach((r, i) => {
+      const mine = sel && r && r.i === sel.i,
+        b = r ? lootCell(r, 0, mine, () => {}) : document.createElement('button');
+      if (!r) (b.className = 'lc no'), b.setAttribute('aria-label', '空孔');
+      if (sel && !mine) b.classList.add('can');
+      b.onclick = () => {
+        SND.init();
+        if (sel) return lootSock(k, i, mine ? null : sel);
+        SND.pick(true);
+        if (r) LOOT.fresh.delete(r.i), (LOOT.sel = r.i), lootRuneUI();
+      };
+      q.append(b);
+    });
+    d.append(GM.icon(k), t, q);
+    S.append(d);
+  }
+  const G = $('rnbag');
+  G.innerHTML = '';
+  for (const r of LTX.R.slice().sort((a, b) => LTK.indexOf(a.k) - LTK.indexOf(b.k) || lootVal(b) - lootVal(a)))
+    G.append(lootCell(r, act.has(r.i), r.i === LOOT.sel, (q) => ((LOOT.sel = LOOT.sel === q.i ? 0 : q.i), lootRuneUI())));
+  if (!LTX.R.length) G.innerHTML = '<p>尚未獲得符文。完成波次必定掉落 1 顆符文。</p>';
+  const I = $('rninfo');
+  I.innerHTML = sel
+    ? `<b style="color:${PERKS[sel.k].c}">${lootName(sel)}</b><span>${MUT.desc(sel.k, sel.l)}；鑲嵌的${HW('法術')}傷害 +${sel.v}%。${act.has(sel.i) ? '再次點選符文孔可取下。' : ''}</span>`
+    : `<span>選擇符文後，點選左側符文孔進行鑲嵌。每個${HW('法術')}可鑲嵌 3 顆，同種符文可疊加，第 2、3 顆效果為 70%、50%。</span>`;
+  if (sel && !lootUsed(sel))
+    I.append(
+      lootBtn('', `分解（星塵 +${lootDust(sel)}）`, (b) =>
+        lootSure(b, '再次點擊以分解', () => {
+          lootSal(sel);
+          LOOT.sel = 0;
+          lootSave();
+          lootRuneUI();
+        }),
+      ),
+    );
+  $('rndust').textContent = `符文 ${LTX.R.length}/${LTC.bagR}・星塵 ${LTX.dust}`;
+}
+// 波次之間：原本的三選一改為這一頁
+function lootWave() {
+  if (NETS && P.hp <= 0) netRise();
+  if (P.hp <= 0) return;
+  GM.aimOff();
+  phase = 'perk';
+  lootRuneOpen('wave');
+}
+function lootNext() {
+  if (phase !== 'perk' || !lootOn()) return;
+  LOOT.fresh.clear();
+  lootPerks();
+  GM.show(null);
+  phase = 'wait';
+  SND.hand(2);
+  if (NETS) return netPicked('', 300);
+  after(500, GM.nextWave);
+}
+// ---------- 裝備頁 ----------
+function lootGearOpen(from) {
+  LOOT.from = from;
+  LOOT.tab = '';
+  const nw = lootH().G.filter((g) => LOOT.fresh.has(g.i)).sort((a, b) => lootVal(b) - lootVal(a));
+  LOOT.sel = nw.length ? nw[0].i : 0;
+  lootGearUI();
+  GM.show('eqp');
+}
+function lootGearUI() {
+  const h = lootH(),
+    worn = (s) => h.G.find((g) => g.i === h.E[s]),
+    sel = h.G.find((g) => g.i === LOOT.sel);
+  const S = $('eqslot');
+  S.innerHTML = '';
+  for (const s in LTS) {
+    const g = worn(s),
+      b = document.createElement('button');
+    b.className = 'lc big2' + (LOOT.tab === s ? ' sel' : '');
+    b.style.setProperty('--c', g ? lootCol(g) : '#4a4070');
+    if (g) b.append(lootIcon(g));
+    b.insertAdjacentHTML('beforeend', `<b>${LTS[s].n[HERO]}</b><span>${g ? lootLines(g)[0][0] : '未裝備'}</span>`);
+    b.onclick = () => {
+      SND.init();
+      SND.pick(true);
+      LOOT.tab = LOOT.tab === s ? '' : s;
+      LOOT.sel = g && LOOT.tab ? g.i : LOOT.sel;
+      lootGearUI();
+    };
+    S.append(b);
+  }
+  const t = lootStat(),
+    L = [];
+  for (const k in LTA) if (k !== 'el' && t[k]) L.push(lootTx(k, t[k]));
+  for (const e in t.el) L.push(lootTx('el', t.el[e], e));
+  for (const g of t.g) L.push(`傳奇效果：${PERKS[g].n}`);
+  $('eqsum').textContent = L.length ? L.join('・') : '尚未裝備任何物品';
+  const G = $('eqbag');
+  G.innerHTML = '';
+  const V_ = h.G.filter((g) => !LOOT.tab || g.s === LOOT.tab).sort((a, b) => lootVal(b) - lootVal(a) || b.i - a.i);
+  for (const g of V_) G.append(lootCell(g, h.E[g.s] === g.i, g.i === LOOT.sel, (q) => ((LOOT.sel = q.i), lootGearUI())));
+  if (!V_.length) G.innerHTML = '<p>尚未獲得此類裝備。於史萊姆關等級 Ⅰ 以上完成波次或擊敗首領時掉落。</p>';
+  const I = $('eqinfo');
+  I.innerHTML = '';
+  if (sel) {
+    const w = worn(sel.s),
+      col = (g, t_) => `<div><b style="color:${lootCol(g)}">${lootName(g)}</b><small>${t_}${LTR[g.r].n}・裝備等級 ${g.il}</small>${lootLines(g).map(([x, m]) => `<p class="m${m}">${x}</p>`).join('')}</div>`;
+    I.innerHTML = col(sel, w === sel ? '使用中・' : '') + (w && w !== sel ? col(w, '目前裝備・') : '');
+    const A = document.createElement('div');
+    A.className = 'act';
+    A.append(
+      lootBtn('', w === sel ? '卸下' : '裝備', () => {
+        w === sel ? delete h.E[sel.s] : (h.E[sel.s] = sel.i);
+        SND.hand(2);
+        lootSave();
+        lootGearUI();
+      }),
+    );
+    const c = LTC.up[sel.p || 0],
+      u = lootBtn('', c ? `強化（星塵 ${c}）` : '已達強化上限', () => {
+        LTX.dust -= c;
+        sel.p = (sel.p || 0) + 1;
+        SND.hand(3);
+        lootSave();
+        lootGearUI();
+      });
+    u.disabled = !c || LTX.dust < c;
+    A.append(u, lootBtn('', sel.L ? '解除鎖定' : '鎖定', () => ((sel.L = sel.L ? 0 : 1), lootSave(), lootGearUI())));
+    const x = lootBtn('', `分解（星塵 +${lootDust(sel)}）`, (b) =>
+      lootSure(b, '再次點擊以分解', () => {
+        lootSal(sel);
+        LOOT.sel = 0;
+        lootSave();
+        lootGearUI();
+      }),
+    );
+    x.disabled = w === sel || !!sel.L;
+    A.append(x);
+    I.append(A);
+  } else I.innerHTML = '<p>選擇裝備以查看屬性。</p>';
+  const J = h.G.filter((g) => g.r < 2 && !g.L && h.E[g.s] !== g.i);
+  $('eqall').disabled = !J.length;
+  delete $('eqall').dataset.sure;
+  $('eqall').textContent = `分解普通與魔法（${J.length}）`;
+  $('eqall').onclick = () =>
+    lootSure($('eqall'), `再次點擊以分解 ${J.length} 件`, () => {
+      J.forEach(lootSal);
+      LOOT.sel = 0;
+      SND.hand(2);
+      lootSave();
+      lootGearUI();
+    });
+  $('eqdust').textContent = `${HEROS[HERO].n}・背包 ${h.G.length}/${LTC.bagG}・星塵 ${LTX.dust}`;
+}
+// ---------- 等級選擇 ----------
+// 單關選完關卡之後：史萊姆關先選等級，其他關卡直接選角色
+function lootSolo() {
+  if (LV !== 'slime') return uiHero('solo');
+  lootLvUI();
+  GM.show('ltsel');
+}
+function lootLvUI() {
+  if (!LTX) lootLoad();
+  const G = $('ltlv');
+  G.innerHTML = '';
+  for (let i = 0; i <= 5; i++) {
+    const b = document.createElement('button'),
+      ok = i <= LTX.max;
+    b.setAttribute('aria-pressed', LTX.lv === i);
+    b.disabled = !ok;
+    b.innerHTML = i ? `<b>等級 ${ROMAN[i - 1]}</b>${ok ? `敵人生命 ${Math.round(LTL[i].hp * 100)}%・攻擊 ${Math.round(LTL[i].atk * 100)}%<br>裝備等級 ${LTL[i].il}・傳奇 ${LTL[i].w[4]}%` : `通過等級 ${ROMAN[i - 2]} 後開放`}` : '<b>原版</b>每波選擇強化<br>不掉落裝備與符文';
+    b.onclick = () => {
+      SND.init();
+      SND.pick(true);
+      LTX.lv = i;
+      lootSave();
+      lootLvUI();
+    };
+    G.append(b);
+  }
+  $('lttx').textContent = LTX.lv
+    ? '完成波次與擊敗首領時掉落符文與裝備，波次之間可更換符文。'
+    : '不掉落符文與裝備，現有裝備與符文不生效。';
+}
+const lootMenu = () => {
+  $('lrune').hidden = $('lgear').hidden = !(lootPick() && LOOT.mode === 'solo');
+};
+// 結算：回傳 endUI 的內容；首領戰利品若還在地上一併收下
+function lootOver(w, o) {
+  if (!lootOn()) return o;
+  for (const d of LOOT.D.splice(0)) if (w) lootTake(d.it, 1);
+  o.p = w ? `已通過等級 ${ROMAN[LOOT.on - 1]}` : `等級 ${ROMAN[LOOT.on - 1]}・${o.p}`;
+  if (w && LOOT.on >= LTX.max && LTX.max < 5) {
+    LTX.max++;
+    const n = LTX.max;
+    o.p = `已開放等級 ${ROMAN[n - 1]}`;
+    if (!o.net) o.go = [`挑戰等級 ${ROMAN[n - 1]}`, () => ((LTX.lv = n), lootSave(), GM.begin())];
+  }
+  lootSave();
+  const G = LOOT.got.filter((q) => !lootIsR(q)),
+    b = G.slice().sort((x, y) => lootVal(y) - lootVal(x))[0];
+  o.rows = o.rows.slice(0, 3).concat([['獲得符文', LOOT.got.length - G.length], ['獲得裝備', G.length], ['最佳裝備', b ? LTR[b.r].n : '－']]);
+  o.alt = ['裝備與符文', () => lootGearOpen('end')];
+  return o;
+}
+function lootInit() {
+  lootLoad();
+  const on = (id, fn) => {
+    $(id).onclick = () => {
+      SND.init();
+      SND.pick(true);
+      fn();
+    };
+  };
+  const back = () => {
+    LOOT.fresh.clear();
+    NET.room ? netLobby() : GM.openLoad('solo');
+  };
+  on('rnback', back);
+  on('eqback', back);
+  on('rngo', lootNext);
+  on('ltgo', () => uiHero('solo'));
+  on('ltback', () => GM.show('solo'));
+  on('eqrune', () => lootRuneOpen('load'));
+  on('lgear', () => lootGearOpen('load'));
+  on('lrune', () => lootRuneOpen('load'));
+}
+
+</script>
+    <script>
+'use strict';
+// ================= 波次類型：決鬥、獵首、守點 =================
+// 沒有登記在 WVP 的關卡、第一波、精英戰、首領戰，WVO 一律是 null，流程和原本相同。
+// WVO＝進行中的波次：{k 類型, t0 開始時刻, …}。勝負、召喚由主機的 wvDirector 決定；兩端各自推進，再以快照的 V 校正
+const WVV = {
+  duel: { st: 6, perf: 2, block: 1, cut: 0.55, hp: { mage: 0.72, kn: 1.4, ar: 0.9 }, brk: 3500, vul: 1.25, rage: 0.5, rest: 0.6 }, // 架勢格數、完美／普通格擋削減、架勢存在時的傷害倍率、單人時各職業的生命倍率（對單一目標的輸出差很多）、破勢時間與倍率、低於幾成生命激昂、激昂後的出手間隔倍率
+  hunt: { first: 4500, gap: 5500, n: 2, max: 6 }, // 第一次召喚、間隔、數量、首腦以外最多幾名敵人
+  hold: { ms: 30000, R: 78, hp: 100, rate: 1.8, see: 60, gap: 5200, max: 7, atk: 1.3, bomb: 30, fuse: 4000, easy: 0.65, loss: { mage: 1, kn: 1.5, ar: 1.45, co: 1.5 } }, // 守護時間、法陣範圍、耐久、每名敵人每秒侵蝕、多近會改為攻擊玩家、出怪間隔、最多幾名、崩毀後敵人的攻擊倍率、蝕陣史萊姆自爆的耐久損失與引爆時間、見習的損失倍率、單人各職業與雙人的損失倍率
+};
+const WVT = {
+  duel: { n: '決鬥', d: '架勢使受到的傷害降低 45%，格擋可削減架勢', c: '#ffd23a' },
+  hunt: { n: '獵首', d: '擊敗史萊姆領主，其餘敵人隨即潰散', c: '#d09aff' },
+  hold: { n: '守點', d: '守護法陣 30 秒，蝕陣史萊姆自爆時重創法陣', c: '#6fd0f0' },
+};
+// 各關的配置：from＝從第幾波開始；每種類型的 [第二波, 第三波]
+const WVP = {
+  slime: {
+    from: 2,
+    lord: 'wvlord',
+    at: { x: 0, y: 10 },
+    duel: [['wvduel'], ['wvduel']],
+    hunt: [
+      ['wvlord', 'mini', 'acid', 'mini'],
+      ['wvlord', 'hard', 'mini', 'heal', 'mini'],
+    ],
+    call: [
+      ['mini', 'mini'],
+      ['mini', 'acid'],
+    ],
+    hold: [
+      [['mini', 'mini', 'mini'], ['wvsap', 'mini'], ['hard', 'mini'], ['wvsap', 'mini', 'mini'], ['hard', 'wvsap']],
+      [['mini', 'acid', 'mini'], ['wvsap', 'hard'], ['wvsap', 'mini', 'mini'], ['hard', 'acid'], ['wvsap', 'wvsap', 'mini']],
+    ],
+  },
+};
+// el＝名牌上的稱號；q＝出手間隔倍率；act＝自己的出招
+KIND.wvduel = { name: '鐵冠硬殼', el: '決鬥', hp: 1500, r: 23, v: 84, q: 0.4, c: '#ffd23a', R: ramp('#2a1408 #5c3412 #96601e #d09a38 #f4d884 #ffffff'), O: hx('#140a04'), act: wvStrike, born: wvFirmUp };
+KIND.wvlord = { name: '史萊姆領主', el: '首腦', hp: 560, r: 19, v: 62, q: 1, c: '#d09aff', R: ramp('#1c0c3a #3c1e74 #6a3cb4 #a070e8 #d8b8ff #ffffff'), O: hx('#0e061e') };
+KIND.wvsap = { name: '蝕陣史萊姆', el: '自爆', hp: 180, r: 16, v: 40, c: '#ff6a78', R: ramp('#30060e #6e1420 #b42a34 #f0584a #ffa878 #fff0c8'), O: hx('#160206'), act: wvBomb };
+ctlHeavy.wvduel = ctlHeavy.wvlord = 1;
+let WVO = null,
+  WVB = []; // 這一趟各波的類型；上一趟沒出現的類型這一趟必定出現
+const wvIx = () => Math.max(0, Math.min(1, wave - WVP[LV].from));
+function wvPick(w) {
+  if (!WVP[LV] || w < WVP[LV].from || w > LEVELS[LV].waves.length) return '';
+  const i = w - WVP[LV].from;
+  if (!i || !WVB[i]) {
+    const K = Object.keys(WVT),
+      mix = (L) => L.sort(() => Math.random() - 0.5);
+    WVB = mix([...mix(K.filter((k) => !WVB.includes(k))), ...mix(K.filter((k) => WVB.includes(k)))].slice(0, 2));
+  }
+  return WVB[i];
+}
+function wvInit(k) {
+  WVO = null;
+  if (!k || !WVT[k] || !WVP[LV]) return;
+  WVO = { k, t0: 0, g: 0, next: 0, pend: 0, fin: 0, st: WVV.duel.st, brk: 0, rg: 0, prog: 0, hp: WVV.hold.hp, bad: 0, q: { x: WVP[LV].at.x, y: WVP[LV].at.y, end: 1e12 } };
+}
+const wvSpawn = (L) => {
+  WVO.pend = now + 1100;
+  L.forEach((k, i) => spawnAt(k, i, L.length));
+};
+// 主機（或單人）：這一波開打
+function wvStart() {
+  const O = WVO,
+    L = O.k === 'hold' ? WVP[LV].hold[wvIx()][0] : WVP[LV][O.k][wvIx()];
+  if (HARD) hdPlan(L, 0, 1);
+  wvSpawn(L);
+  O.g = 1;
+  O.next = now + (O.k === 'hunt' ? WVV.hunt.first : WVV.hold.gap);
+}
+const wvClear = () => {
+  if (NETON) netSend(['cl', netR(now)]);
+  GM.waveClear();
+};
+// director() 交給這裡；只有主機與單人會呼叫
+function wvDirector() {
+  const O = WVO,
+    L = M.filter((e) => !e.gone && e.hp > 0);
+  if (!O.g || now < O.pend) return;
+  if (O.fin) {
+    // 潰散、淨化：剩下的敵人依序倒下
+    if (!L.length) return wvClear();
+    if (now >= O.fin) {
+      O.fin = now + 90;
+      L[0].hp = 0;
+      die(L[0]);
+    }
+    return;
+  }
+  if (O.k === 'duel') return void (L.length || wvClear());
+  if (O.k === 'hunt') {
+    const V_ = WVV.hunt;
+    if (!L.some((e) => e.kind === WVP[LV].lord)) return void (O.fin = now + 260);
+    if (now < O.next) return;
+    O.next = now + V_.gap;
+    if (L.length - 1 > V_.max - V_.n) return;
+    HD.plan = null;
+    wvSpawn(WVP[LV].call[wvIx()].slice(0, V_.n));
+    return;
+  }
+  const V_ = WVV.hold;
+  if (O.bad) return void (L.length || wvClear());
+  if (O.hp <= 0) return wvBreak();
+  if (O.prog >= V_.ms) {
+    O.fin = now + 260;
+    return;
+  }
+  if (!L.length) O.next = Math.min(O.next, now + 500);
+  if (now < O.next || V_.ms - O.prog < 2500) return;
+  const G = WVP[LV].hold[wvIx()],
+    n = G[O.g % G.length];
+  if (L.length + n.length > V_.max + 1) return void (O.next = now + 800);
+  HD.plan = null;
+  O.g++;
+  O.next = now + V_.gap;
+  wvSpawn(n);
+}
+// 兩端每幀：守點的時間與侵蝕、架勢恢復
+function wvUpd(s) {
+  const O = WVO;
+  if (!O || phase !== 'fight' || run !== 'play') return;
+  if (!O.t0) O.t0 = now;
+  if (O.k === 'duel' && O.brk && now >= O.brk) {
+    O.brk = 0;
+    O.st = WVV.duel.st;
+    const e = M.find((q) => q.kind === 'wvduel' && q.hp > 0);
+    if (e) {
+      FX.ring(e.x, e.y, WVT.duel.c, 60, 420);
+      say(e.x, e.y, e.ry + 16, '架勢恢復', WVT.duel.c);
+    }
+  }
+  if (O.k === 'duel' && !O.rg && !NETG) {
+    const e = M.find((q) => q.kind === 'wvduel' && q.hp > 0);
+    if (e && e.hp <= e.max * WVV.duel.rage) wvRage(e);
+  }
+  if (O.k === 'hold' && !NETG) for (const e of M.slice()) if (e.boomed && e.hp > 0) (e.hp = 0), die(e); // 自爆後倒下
+  if (O.k !== 'hold' || O.bad || O.fin || now - O.t0 < 1200) return;
+  O.prog = Math.min(WVV.hold.ms, O.prog + s * 1000);
+  if (O.prog >= WVV.hold.ms) {
+    if (!O.won) wvSafe();
+    return;
+  }
+  const L = wvIn();
+  O.n = L.length;
+  if (!L.length) return;
+  O.hp = Math.max(NETG ? 0.5 : 0, O.hp - L.length * WVV.hold.rate * wvEz() * s); // 崩毀由主機判定
+  for (const e of L)
+    if (Math.random() < s * 7) V.sparks(e.x, e.y, 10, 1, ['#ff8a96', '#ff4a5a'], { v: 30, to: { x: O.q.x, y: O.q.y, z: 0, r: 6 }, life: 0.6 });
+}
+const wvEz = () => (easy ? WVV.hold.easy : 1) * WVV.hold.loss[NETON ? 'co' : isKn() ? 'kn' : isAr() ? 'ar' : 'mage'];
+// 位於法陣內、能行動的敵人（蝕陣史萊姆只以自爆損傷法陣）
+const wvIn = () => foes().filter((e) => e.kind !== 'wvsap' && !e.ghost && !e.cl && !(e.stun > now) && Math.hypot(e.x - WVO.q.x, e.y - WVO.q.y) < WVV.hold.R);
+function wvSafe() {
+  const { x, y } = WVO.q;
+  WVO.won = 1;
+  caption('守點完成', '法陣淨化所有敵人', WVT.hold.c);
+  SND.nova();
+  FX.ring(x, y, '#ffffff', 150, 700);
+  FX.ring(x, y, WVT.hold.c, 260, 900);
+  V.star(x, y * FY, 60, 10, CRYR, 260);
+  V.sparks(x, y, 6, 26, ['#ffffff', '#a8e4ff', WVT.hold.c], { v: 160, up: 150, life: 1 });
+}
+function wvBreak() {
+  const { x, y } = WVO.q;
+  WVO.bad = 1;
+  WVO.hp = 0;
+  caption('法陣崩毀', '敵人攻擊力提升 30%，須擊敗所有敵人', '#ff8a96');
+  SND.shatter(1);
+  FX.ring(x, y, '#ff4a5a', 170, 700);
+  V.spray(x, y, 6, 26, CRYR, { v: 150 });
+}
+// 小怪以為玩家在法陣中央（沿用組合「殘影」的誘敵）；玩家靠近時改為攻擊玩家
+const wvLure = (e) => {
+  const O = WVO;
+  return O && O.k === 'hold' && !O.bad && !O.fin && !O.won && phase === 'fight' && (e.kind === 'wvsap' || ((e.kind === 'mini' || e.kind === 'hard') && !e.hu && D2(e, P) > WVV.hold.see)) ? O.q : null;
+};
+// 蝕陣史萊姆：不理會玩家，走到法陣中央後自爆。擊敗或暈眩可中斷
+function wvBomb(e, D) {
+  const O = WVO;
+  if (!O || O.k !== 'hold' || O.bad || O.won || O.fin) {
+    e.t = now + 600;
+    if (D < 70) wvBurst(e, 0);
+    return;
+  }
+  if (Math.hypot(e.x - O.q.x, e.y - O.q.y) > 30) return void (e.t = now + 120);
+  wvBurst(e, 1);
+}
+function wvBurst(e, hit) {
+  e.st = 'atk';
+  e.leap = 0;
+  e.h = strike(e, { k: 'c', x: e.x, y: e.y, r: 62 }, hit ? WVV.hold.fuse : 1500, {
+    red: true,
+    dmg: 18,
+    track: (h, q) => {
+      e.jig = Math.max(e.jig, 0.35 + 0.65 * clamp(1 - q / 1500));
+      h.o.x = e.x;
+      h.o.y = e.y;
+    },
+    fx: () => {
+      const O = WVO;
+      e.boomed = 1;
+      SND.shatter(1);
+      FX.shake(1);
+      V.boom(e.x, e.y, 14, 60);
+      FX.ring(e.x, e.y, '#ff6a78', 110, 520);
+      if (!hit || !O || O.k !== 'hold' || O.bad || O.won || O.fin) return;
+      const d = Math.round(WVV.hold.bomb * wvEz());
+      O.hp = Math.max(NETG ? 0.5 : 0, O.hp - d);
+      say(O.q.x, O.q.y, 34, '法陣耐久 −' + d, '#ff8a96', 2);
+    },
+  });
+}
+// ---------- 決鬥 ----------
+// 架勢存在時不會暈眩：連續斬擊不因一次完美格擋或控場法術中斷
+const wvFirm = (e) => !!e && e.kind === 'wvduel' && !!WVO && WVO.k === 'duel' && !(WVO.brk > now);
+function wvFirmUp(e) {
+  let v = 0;
+  if (!NETON) e.hp = e.max = Math.round(e.max * WVV.duel.hp[isKn() ? 'kn' : isAr() ? 'ar' : 'mage']);
+  Object.defineProperty(e, 'stun', { enumerable: true, configurable: true, get: () => (wvFirm(e) ? 0 : v), set: (x) => (wvFirm(e) ? 0 : (v = x)) });
+}
+// 生命低於一半：破勢立即結束、架勢全滿，出手加快
+function wvRage(e) {
+  WVO.rg = 1;
+  WVO.brk = 0;
+  WVO.st = WVV.duel.st;
+  e.imm = now + 800;
+  e.t = Math.max(e.t, now + 800);
+  SND.roar();
+  say(e.x, e.y, e.ry + 26, '激昂', '#ff8a5a', 2);
+  FX.ring(e.x, e.y, '#ff8a5a', 90, 520);
+  V.sparks(e.x, e.y, 20, 18, ['#ffffff', '#ffb06a', '#ff5a3a'], { v: 150, up: 80 });
+}
+// 命中玩家時恢復 1 格架勢（主機判定）
+function wvHurt(h) {
+  const O = WVO,
+    e = h && h.src;
+  if (NETG || !O || O.k !== 'duel' || !e || e.kind !== 'wvduel' || O.brk || O.st >= WVV.duel.st) return;
+  O.st++;
+  say(e.x, e.y, e.ry + 22, '架勢 +1', WVT.duel.c, 1);
+}
+const wvTake = (e) => (e.kind !== 'wvduel' || !WVO || WVO.k !== 'duel' ? 1 : WVO.st > 0 ? WVV.duel.cut : WVV.duel.vul);
+// foeParry() 呼叫：隊友的格擋也會傳到主機，由主機扣架勢
+function wvParry(perf, h) {
+  const O = WVO,
+    e = h && h.src;
+  if (NETG || !O || O.k !== 'duel' || !e || e.kind !== 'wvduel' || O.st <= 0) return;
+  const n = Math.min(O.st, perf ? WVV.duel.perf : WVV.duel.block);
+  O.st -= n;
+  if (O.st > 0) return say(e.x, e.y, e.ry + 22, '架勢 −' + n, WVT.duel.c, 1);
+  O.brk = now + WVV.duel.brk;
+  wvBrk(e);
+}
+function wvBrk(e) {
+  e.stun = Math.max(e.stun, WVO.brk);
+  e.jig = 1;
+  SND.shatter(1);
+  say(e.x, e.y, e.ry + 26, '破勢', '#ffffff', 2);
+  FX.ring(e.x, e.y, WVT.duel.c, 80, 480);
+  V.star(e.x, e.y * FY - e.ry * 0.6, 44, 8, GOLD, 220, 0.2);
+  V.sparks(e.x, e.y, 24, 20, ['#ffffff', '#ffe27a', '#ff9a3a'], { v: 170, up: 60 });
+}
+// 鐵冠硬殼：近處連斬（最後一擊為重擊，節奏較慢）或紅色震擊；遠處衝撞或落冠。衝撞與震擊之後可能緊接連斬
+function wvStrike(e, D, a) {
+  if (D > 330) return void (e.t = now + 160);
+  const fol = e.cmb,
+    rg = WVO && WVO.rg,
+    r = Math.random();
+  e.cmb = 0;
+  e.st = 'atk';
+  if (D > 84) {
+    if (r < (rg ? 0.45 : 0.25)) return wvFall(e, 3);
+    const L = Math.min(D + 30, 280);
+    e.leap = 1;
+    e.cmb = !fol && Math.random() < (rg ? 0.9 : 0.65) ? 1 : 0;
+    e.h = strike(e, { k: 'l', x: e.x, y: e.y, a, L, w: 20, tx: e.x + Math.cos(a) * (L - 34), ty: e.y + Math.sin(a) * (L - 34) }, hdLead(rg ? 680 : 780), {
+      dmg: 13,
+      fx: () => {
+        land(e, 1.1);
+        SND.slam();
+        FX.shake(0.6);
+      },
+    });
+    return;
+  }
+  e.leap = 0;
+  if (!fol && r < 0.25) {
+    e.cmb = rg ? 1 : 0;
+    e.h = strike(e, { k: 'c', x: e.x, y: e.y, r: 96 }, 950, {
+      red: true,
+      dmg: 20,
+      fx: () => {
+        land(e, 1.4);
+        V.cres(e.x, e.y * FY - 8, 92, 0, TAU, 11, GOLD, 280, FY);
+        SND.slam();
+        FX.shake(1);
+      },
+    });
+    return;
+  }
+  // 連斬：各擊的時刻由第一擊推算，兩端相同；轉向在命中前 240 毫秒停止
+  const G = rg ? [400, 400, 620] : [440, 620];
+  let T = 0;
+  for (let i = 0; i <= G.length; i++) {
+    const end = i === G.length,
+      h = strike(e, { k: 's', x: e.x, y: e.y, a, r: end ? 98 : 88, half: 0.8, soft: i ? 0.5 : 0 }, i ? T + G[i - 1] - now : hdLead(620), {
+        fix: i,
+        mute: i,
+        heavy: end ? 1 : 0,
+        dmg: end ? 16 : 10,
+        track: (h, q) => {
+          h.o.x = e.x;
+          h.o.y = e.y;
+          if (q > 240) h.o.a = Math.atan2(P.y - e.y, P.x - e.x);
+        },
+        fx: (h) => {
+          V.cres(e.x, e.y * FY - 14, end ? 86 : 74, h.o.a - 0.9, h.o.a + 0.9, end ? 13 : 9, end ? GOLD : WHT, 220, FY);
+          SND.whip();
+          e.jig = 1;
+          push(e, h.o.a, end ? 60 : 110);
+        },
+      });
+    if (i) h.t0 = T;
+    T = h.t;
+    e.h = h;
+  }
+}
+// 落冠：冠影依序鎖定玩家腳下，落下前 420 毫秒固定位置
+function wvFall(e, n) {
+  e.leap = 0;
+  for (let i = 0; i < n; i++)
+    e.h = strike(e, { k: 'c', x: P.x, y: P.y, r: 40 }, 820 + i * 460, {
+      red: true,
+      dmg: 15,
+      mute: i,
+      track: (h, q) => {
+        if (q <= 420) return;
+        h.t0 = h.t - 820;
+        h.o.x = P.x;
+        h.o.y = P.y;
+        h.o.soft = q > 820 ? 0.8 : 0;
+      },
+      fx: (h) => {
+        V.star(h.o.x, h.o.y * FY, 34, 8, GOLD, 200);
+        V.sparks(h.o.x, h.o.y, 6, 10, ['#ffffff', '#ffe27a'], { v: 120, up: 60 });
+        FX.ring(h.o.x, h.o.y, WVT.duel.c, 44, 260);
+        SND.slam();
+      },
+    });
+}
+// ---------- 連線：快照的 V ----------
+const wvOut = () => (!WVO ? 0 : WVO.k === 'duel' ? [WVO.st, Math.round(WVO.brk), WVO.rg] : WVO.k === 'hold' ? [Math.round(WVO.prog), netR(WVO.hp, 10), WVO.bad] : 0);
+function wvSync(v) {
+  const O = WVO;
+  if (!O || !Array.isArray(v) || phase !== 'fight') return;
+  if (O.k === 'duel') {
+    const st = netN(v[0], 0, 9),
+      b = netN(v[1], 0, 1e12),
+      e = M.find((q) => q.kind === 'wvduel' && q.hp > 0);
+    if (e && v[2] && !O.rg) wvRage(e);
+    if (e && st < O.st && st > 0) say(e.x, e.y, e.ry + 22, '架勢 −' + (O.st - st), WVT.duel.c, 1);
+    const hit = b > now && !O.brk;
+    O.st = st;
+    O.brk = b;
+    if (hit && e) wvBrk(e);
+  }
+  if (O.k === 'hold') {
+    if (!O.won) O.prog = netN(v[0], 0, 1e6);
+    O.hp = netN(v[1], 0, 1000);
+    if (v[2] && !O.bad) wvBreak();
+  }
+}
+// ---------- 畫面 ----------
+// 地面：每幀（停格時也要畫）
+function wvView() {
+  const O = WVO;
+  if (!O || run !== 'play' || phase !== 'fight') return;
+  if (O.k === 'hold') {
+    if (O.bad) return;
+    const { x, y } = O.q,
+      k = O.hp / WVV.hold.hp,
+      hot = O.n > 0 && !O.won,
+      c = hot ? '#ff6a78' : k < 0.35 ? '#ffa04a' : WVT.hold.c,
+      up = seg(now, O.t0, O.t0 + 700);
+    FX.rune('wvs', x, y, WVV.hold.R * ease.out(up), c, { n: 6, a: 0.75 + (hot ? 0.3 * Math.sin(now * 0.02) : 0.1 * Math.sin(now * 0.004)) });
+    FX.rune('wvt', x, y, 30 * ease.out(up), '#d8f4ff', { n: 4, a: 0.35 + 0.5 * (O.prog / WVV.hold.ms) });
+    FX.light(x, y * FY - 6, 170, c, 0.35 + 0.3 * k);
+    for (const e of M) if (e.kind === 'wvsap' && !e.gone && e.hp > 0) FX.rune('wvb' + e.ph_, e.x, e.y, 26, KIND.wvsap.c, { n: 3, a: 0.7 + 0.3 * Math.sin(now * (e.st === 'atk' ? 0.03 : 0.008)) });
+    return;
+  }
+  const e = M.find((q) => !q.gone && q.hp > 0 && KIND[q.kind].el);
+  if (!e) return;
+  if (O.k === 'duel') O.st > 0 && FX.rune('wvd', e.x, e.y, 30 + O.st * 3, WVT.duel.c, { n: O.st + 2, a: 0.35 + O.st * 0.12 });
+  else FX.rune('wvh', e.x, e.y, 34, WVT.hunt.c, { n: 5, a: 0.8 });
+}
+// 王冠：鐵冠硬殼、史萊姆領主（在 drawMob 裡呼叫，(x, y)＝冠底中央）
+function wvCrown(x, y, w, h) {
+  ART.poly([[x - w, y], [x - w * 1.12, y - h * 0.8], [x - w * 0.5, y - h * 0.35], [x, y - h], [x + w * 0.5, y - h * 0.35], [x + w * 1.12, y - h * 0.8], [x + w, y]], GO, (a) => 0.95 - a * 0.45);
+  ART.line(x - w, y, x + w, y, 2, GO, 0.35);
+  for (const i of [-1.12, 0, 1.12]) ART.px(x + w * i, y - h * (i ? 0.8 : 1), 0xffffffff);
+  ART.ell(x, y - h * 0.32, 1.7, 1.7, RD, () => 0.85);
+}
+// 上方的目標列；T＝描邊文字
+function wvHud(g, pj, U, T) {
+  const O = WVO;
+  if (!O || phase !== 'fight' || B) return;
+  const X = W * 0.52,
+    Y = 34 * U,
+    w = 190 * U,
+    h = 8 * U,
+    C = WVT[O.k].c,
+    e = M.find((q) => !q.gone && q.hp > 0 && KIND[q.kind].el),
+    bar = (k, c, N = 1) => {
+      g.fillStyle = '#0a0714';
+      g.fillRect(X - w / 2 - 2 * U, Y - 2 * U, w + 4 * U, h + 4 * U);
+      const q = w / N;
+      for (let i = 0; i < N; i++) {
+        g.fillStyle = '#3a3150';
+        g.fillRect(X - w / 2 + q * i + (i ? U : 0), Y, q - (i ? U : 0), h);
+        g.fillStyle = c;
+        g.fillRect(X - w / 2 + q * i + (i ? U : 0), Y, (q - (i ? U : 0)) * clamp(k * N - i), h);
+      }
+    };
+  let s = '',
+    at = null;
+  if (O.k === 'duel') {
+    s = O.st > 0 ? '決鬥・架勢' : '破勢・受到傷害提升';
+    bar(O.st > 0 ? O.st / WVV.duel.st : clamp((O.brk - now) / WVV.duel.brk), O.st > 0 ? C : '#ffffff', O.st > 0 ? WVV.duel.st : 1);
+    at = e;
+  } else if (O.k === 'hunt') {
+    s = O.fin || (O.t0 && now - O.t0 > 2500 && !e) ? '獵首完成' : '獵首・史萊姆領主';
+    bar(e ? e.hp / e.max : now - O.t0 < 2500 ? 1 : 0, C);
+    at = e;
+  } else if (O.bad) s = '法陣崩毀・擊敗所有敵人';
+  else {
+    s = O.won ? '守點完成' : `守點・剩餘 ${Math.ceil((WVV.hold.ms - O.prog) / 1000)} 秒`;
+    bar(O.hp / WVV.hold.hp, O.n > 0 && !O.won ? '#ff6a78' : C);
+    at = O.won ? null : M.find((q) => q.kind === 'wvsap' && !q.gone && q.hp > 0) || O.q;
+  }
+  T(s, X, Y - 8 * U, 15 * U, O.bad ? '#ff8a96' : '#fff4d8');
+  if (!at) return;
+  // 目標在畫面外：邊緣箭頭
+  const [x, y] = pj(at.x, at.y * FY - 12);
+  if (x > 8 && x < W - 8 && y > 8 && y < H - 4) return;
+  const a = Math.atan2(y - H / 2, x - W / 2),
+    ax = clamp(x, 30 * U, W - 30 * U),
+    ay = clamp(y, 70 * U, H - 34 * U);
+  g.beginPath();
+  for (const [r, b] of [[20, 0], [11, 0.75], [11, -0.75]]) g.lineTo(ax + Math.cos(a + b) * r * U, ay + Math.sin(a + b) * r * U);
+  g.closePath();
+  g.lineWidth = 4 * U;
+  g.lineJoin = 'round';
+  g.strokeStyle = '#0a0714';
+  g.stroke();
+  g.fillStyle = C;
+  g.fill();
+}
 
 </script>
     <script>
@@ -23720,6 +25167,8 @@ const calmShake = (v) => FX.shake((calm() ? Math.min(0.4, v * 0.25) : v) * FXO);
 function dmg(e, d, c = '#ffffff', big = 0, dot = 0) {
   if (e.hp <= 0 || run !== 'play' || (e.hidden && !dot) || e.imm > now || (NETX && netMute())) return;
   if (HARD) d *= hdTake(e); // 詞綴「護盾」
+  if (WVO) d *= wvTake(e); // 決鬥的架勢
+  if (LOOT.st) d *= lootDmg(e); // 裝備
   d *= rnd(0.93, 1.07) * (1 + e.gust * CFG.gust.vul) * (e.down > now ? 1.25 : 1) * (e.vul || 1) * khVul(e); // vul＝融化、碎甲後變脆弱
   d = Math.max(1, Math.round(d));
   e.hp -= d;
@@ -23763,6 +25212,7 @@ function die(e) {
   if (LEVELS[LV].die && LEVELS[LV].die(e)) return; // 骷髏倒成骨堆，還沒真的死
   e.gone = true;
   stat.kill++;
+  lootMine(() => lootDie(e));
   const R = KIND[e.kind].R;
   (KIND[e.kind].snd || SND.squish)(1.3);
   V.spray(e.x, e.y, 6, 24, R.slice(1, 5), { v: 110 });
@@ -23898,7 +25348,7 @@ function plan(k, dir, dist) {
   const n = Math.floor(P.chg) + 1,
     fq = fuse(k),
     fu = fq.L > 0,
-    Z = MUT.Z(),
+    Z = MUT.Z(k),
     g = GEO[k](n, Z, fu, fq.m),
     t = dir == null ? skT() : null,
     a = dir != null ? dir : t ? Math.atan2(t.y - P.y, t.x - P.x) : skA(),
@@ -23936,11 +25386,11 @@ function plan(k, dir, dist) {
       if (d > g) o.S.push({ k: 'l', x: p.x, y: p.y, a: Math.atan2(e.y - p.y, e.x - p.x), L: Math.min(d, 226), w: 5 });
     }
     o.hit = F.filter((q) => q === e || D2(q, p) < g * 2);
-    o.note = has('orbit') ? '環繞後追蹤敵人' : '自動追蹤敵人';
+    o.note = has('orbit') && rsOk('orbit', k) ? '環繞後追蹤敵人' : '自動追蹤敵人';
   }
   if (k === 'ward') {
     o.S.push({ k: 'c', x, y, r: g });
-    if (has('split')) o.S.push({ k: 'c', x, y, r: g * WARD2, sub: 1 });
+    if (has('split') && rsOk('split', k)) o.S.push({ k: 'c', x, y, r: g * WARD2, sub: 1 });
     o.hit = F.filter((e) => D2(e, P) < g + e.r * 0.7);
   }
   if (LTPLAN[k]) LTPLAN[k](o, { g, a, Z, F, t, dir, dist });
@@ -23997,8 +25447,7 @@ function castRun(k, dir, dist) {
   P.cd[k] = now + CFG.cd;
   const n = Math.floor(P.chg) + 1,
     crit = synCast(k, n); // 強化組合：施法時的反應；回傳 1＝這一招必定重擊（臨界）
-  if (!isMg()) P.chg = has('keep') && !crit ? P.chg : Math.max(0, P.chg - 1); // 騎士：施展技能只消耗 1 級連擊
-  else P.chg = has('keep') ? 1 : 0;
+  P.chg = has('keep') && !crit ? P.chg : Math.max(0, P.chg - 1); // 施放只消耗 1 級；法師觸發融合時改為全部消耗（見下方 fuse）
   const rc = rcTake(); // 反擊詠唱（rchant.js）：完美格擋後的這一招追加系別效果
   const rz = RESO.take(k); // 共鳴滿：這一招附帶大招
   const t = NETC ? NETC.t : dir == null ? skT() : null,
@@ -24010,6 +25459,7 @@ function castRun(k, dir, dist) {
     D = dist || 170,
     pt = dir != null && (k === 'ball' || k === 'bolt3') ? ballAt(a, D) : null;
   if (NETON && !NETX) netCast(k, a, dir != null, dist, n, L, fm, rz, t);
+  if (fu && isMg()) P.chg = has('keep') ? 1 : 0; // 法師：融合消耗全部魔力，打出高等級的一擊
   stat.cast++;
   stat.use[k] = (stat.use[k] || 0) + 1;
   if (fu) stat.fuse++;
@@ -24047,13 +25497,15 @@ function castRun(k, dir, dist) {
   // ec＝1：由強化「連發」或「回聲分身」再次施放的（雷核要分得出來）
   const go = (pow, tg, off = 0, z = 1, ec = 0) => {
     if (run !== 'play' || P.hp <= 0) return;
+    const dk = pow; // 傷害比例。符文疊加時連發、分身可能超過 1，pow 仍壓在 1 以下，才不會被當成本體再觸發一輪變化
+    if (P.rl && pow > 0.9 && pow !== 1) pow = 0.9;
     if (tg && (tg.hp <= 0 || tg.hidden) && pow < 1) tg = near(P.x, P.y, skR());
     const A = pow < 1 && tg ? Math.atan2(tg.y - P.y, tg.x - P.x) : a,
       c = {
         k,
         el,
         n,
-        d: CFG.spell[n - 1] * Q.mul * pow * (Q.h === 'ar' ? AR.pow() : Q.h ? khPow() : 1) * (1 + CFG.fuse * fu) * (crit && pow === 1 ? CRITX : 1),
+        d: CFG.spell[n - 1] * Q.mul * dk * (Q.h === 'ar' ? AR.pow() : Q.h ? khPow() : 1) * (1 + CFG.fuse * fu) * (crit && pow === 1 ? CRITX : 1) * lootSkill(k, el, fu),
         crit: crit && pow === 1 ? 1 : 0,
         fu,
         fm,
@@ -24062,10 +25514,11 @@ function castRun(k, dir, dist) {
         t: tg,
         C,
         R: FRMP(el),
-        Z: MUT.Z() * z,
+        Z: MUT.Z(k) * z,
         mk: pow < 1 ? Math.ceil(Q.mk / 2) : Q.mk,
         seen: new Set(),
         pow,
+        dk,
         ec,
         rc: rc && pow === 1 && rcHits.has(el) ? 1 : 0,
         first: 0,
@@ -24094,7 +25547,9 @@ function castRun(k, dir, dist) {
   };
   after(w, () => go(1, t));
   // 連發：0.45 秒後不耗法力再放一次；湊成「回聲分身」時改由分身放
-  if (syn('clone')) synClone(w, a, () => go(MUT.val('echo', 0.4, 0.65), t, 0, 0.85, 1));
+  if (!rsOk('echo', k)) {
+    // 連發符文鑲嵌於其他招式
+  } else if (syn('clone')) synClone(w, a, () => go(MUT.vs({ k }, 'echo', 0.4, 0.65), t, 0, 0.85, 1));
   else if (has('echo')) {
     after(w + 230, () => {
       if (run !== 'play') return;
@@ -24102,7 +25557,7 @@ function castRun(k, dir, dist) {
       FX.ring(P.x, P.y, PERKS.echo.c, 30, 300, 0, 3);
       V.star(...P.gem, 16, 4, FRMP(el), 220);
     });
-    after(w + 450, () => go(MUT.val('echo', 0.4, 0.65), t, 0, 0.85, 1));
+    after(w + 450, () => go(MUT.vs({ k }, 'echo', 0.4, 0.65), t, 0, 0.85, 1));
   }
   return true;
 }
@@ -24725,8 +26180,8 @@ const RUN = {
       if (o.lite) return;
       // 分裂：從爆心彈出小火球，各自落在附近的敵人或四周
       if (MUT.on(c, 'split')) {
-        const N = MUT.val('split', 3, 5),
-          q = MUT.kid(c, 0.14),
+        const N = MUT.vs(c, 'split', 3, 5),
+          q = MUT.kid(c, 0.14 * MUT.over('split', c)),
           r1 = 27 * c.Z ** 0.5,
           L = foes()
             .filter((e) => D2(e, { x: tx, y: ty }) < R0 + 110)
@@ -24762,7 +26217,7 @@ const RUN = {
       }
       // 迴旋：火球從爆心竄出，繞一圈再砸回來
       if (MUT.on(c, 'orbit')) {
-        const q = MUT.kid(c, MUT.val('orbit', 0.5, 0.8)),
+        const q = MUT.kid(c, MUT.vs(c, 'orbit', 0.5, 0.8)),
           a0 = c.a,
           T = 900,
           r1 = r * 0.8,
@@ -24892,7 +26347,7 @@ const RUN = {
               r: D2(tg, { x, y }),
               t0: now,
               n: 0,
-              kid: MUT.kid(c, MUT.val('orbit', 0.5, 0.8) * all),
+              kid: MUT.kid(c, MUT.vs(c, 'orbit', 0.5, 0.8) * all),
             };
             this.life = 1.4;
             SND.hiss();
@@ -24929,17 +26384,17 @@ const RUN = {
           SND.ember();
           V.star(x, y * FY - 14, 15 * c.Z, 6, c.R, 110);
           // 巨大化：大嘴連旁邊的一起咬
-          if (c.pow === 1 && has('giant')) {
+          if (MUT.on(c, 'giant')) {
             area(x, y, 26 * c.Z, (e) => e !== tg && hitS(c, e, per * 0.4, 0, 1));
             if (bites === 1 || bites === N) MUT.heavy(c, x, y);
           }
           // 分裂：第一口就分出小蛇
           if (bites === 1 && MUT.on(c, 'split')) {
-            const M_ = MUT.val('split', 2, 3);
+            const M_ = MUT.vs(c, 'split', 2, 3);
             MUT.pop(c, x, y, 30);
             for (let i = 0; i < M_; i++)
               RUN.snake(
-                MUT.kid(c, (MUT.val('split', 0.4, 0.7) * all) / M_, {
+                MUT.kid(c, (MUT.vs(c, 'split', 0.4, 0.7) * all) / M_, {
                   nb: 3,
                   Z: 0.62 * c.Z ** 0.5,
                   from: { x, y },
@@ -24971,9 +26426,9 @@ const RUN = {
       pin = fzIs(c, 'volt') ? fzPins(c, per) : null, // 雷羽：附著於目標
       sp = fanOf(N, c.Z),
       SZ = 0.8 * c.Z ** 1.2,
-      small = MUT.on(c, 'split') ? MUT.kid(c, (1.44 * MUT.val('split', 0.4, 0.7)) / Math.min(N, MUT.val('split', 6, 9))) : null,
-      home = MUT.on(c, 'orbit') ? MUT.kid(c, MUT.val('orbit', 0.32, 0.55)) : null; // 折返會追敵、幾乎全中，倍率壓低後實際約五成／八成
-    let chips = small ? Math.min(N, MUT.val('split', 6, 9)) : 0; // 小羽片總數有上限，免得羽暴時滿場都是
+      small = MUT.on(c, 'split') ? MUT.kid(c, (1.44 * MUT.vs(c, 'split', 0.4, 0.7)) / Math.min(N, MUT.vs(c, 'split', 6, 9))) : null,
+      home = MUT.on(c, 'orbit') ? MUT.kid(c, MUT.vs(c, 'orbit', 0.32, 0.55)) : null; // 折返會追敵、幾乎全中，倍率壓低後實際約五成／八成
+    let chips = small ? Math.min(N, MUT.vs(c, 'split', 6, 9)) : 0; // 小羽片總數有上限，免得羽暴時滿場都是
     SND.wing();
     for (let i = 0; i < N; i++) {
       const u = N > 1 ? i / (N - 1) - 0.5 : 0,
@@ -25105,8 +26560,8 @@ const RUN = {
       bu = fzIs(c, 'burn'),
       vo = fzIs(c, 'volt'),
       ho = fzIs(c, 'holy'),
-      fork = MUT.on(c, 'split') ? MUT.kid(c, (1.15 * MUT.val('split', 0.4, 0.7)) / (2 * Math.ceil(N / 2))) : null,
-      home = MUT.on(c, 'orbit') ? MUT.kid(c, MUT.val('orbit', 0.5, 0.8)) : null;
+      fork = MUT.on(c, 'split') ? MUT.kid(c, (1.15 * MUT.vs(c, 'split', 0.4, 0.7)) / (2 * Math.ceil(N / 2))) : null,
+      home = MUT.on(c, 'orbit') ? MUT.kid(c, MUT.vs(c, 'orbit', 0.5, 0.8)) : null;
     for (let i = 0; i < N; i++)
       after(i * 85, () => {
         if (P.hp <= 0) return;
@@ -25210,7 +26665,7 @@ const RUN = {
       ho = fzIs(c, 'holy'),
       got = new Set(),
       R0 = GEO.tornado(c.n, c.Z),
-      loop = MUT.on(c, 'orbit') ? MUT.val('orbit', 1250, 2000) : 0, // 迴旋：先繞玩家一圈，多打這段時間
+      loop = MUT.on(c, 'orbit') ? MUT.vs(c, 'orbit', 1250, 2000) : 0, // 迴旋：先繞玩家一圈，多打這段時間
       dur = c.dur || 2900 + loop,
       tr = loop && synTrailer(c, 42),
       lay = MUT.on(c, 'linger') && Object.assign({}, c);
@@ -25218,7 +26673,7 @@ const RUN = {
     if (c.pow === 1) MUT.heavy(c, x, y);
     const mom = { x, y, r: R0 }; // 分裂：小龍捲繞著本體轉
     if (MUT.on(c, 'split'))
-      for (let i = 0; i < lv('split'); i++) RUN.tornado(MUT.kid(c, MUT.val('split', 0.4, 0.35), { Z: c.Z * 0.46, a: c.a + 1.6 + i * Math.PI, kid: i + 1, mom, dur }));
+      for (let i = 0; i < lvS('split', c); i++) RUN.tornado(MUT.kid(c, MUT.vs(c, 'split', 0.4, 0.35), { Z: c.Z * 0.46, a: c.a + 1.6 + i * Math.PI, kid: i + 1, mom, dur }));
     if (!c.kid) fsg(c, 'e', x, y, { at: () => [x, y], ms: dur });
     const T = { x, y, R: R0, h: (74 + c.n * 6) * c.Z ** 0.85, w: R0 * 0.52, dur, loop },
       own = c.fu > 0 && !c.kid && FZTWIST[c.fm] ? FZTWIST[c.fm](c, T) : null; // 專屬融合
@@ -25399,7 +26854,7 @@ const RUN = {
     MUT.heavy(c, x, y);
     MUT.field(c, x, y, R0 * 0.75);
     // 後面還有第二波時，第一下震輕一點，敵人才不會先飛出範圍
-    quake(c, R0, 330 * c.Z ** 0.5 * (has('split') || has('orbit') || has('echo') ? 0.5 : 1));
+    quake(c, R0, 330 * c.Z ** 0.5 * (['split', 'orbit', 'echo'].some((q) => has(q) && rsOk(q, c.k)) ? 0.5 : 1));
     const clearShots = (r) => {
       for (const q of SH)
         if (!q.mine && Math.hypot(q.x - x, q.y - y) < r) {
@@ -25423,12 +26878,12 @@ const RUN = {
           FX.wind(x + Math.cos(a) * r, (y + Math.sin(a) * r) * FY - 8, 4.4, 0.95);
         }
       });
-    if (c.pow === 1 && has('giant')) gale(420, 6, 7 * c.Z, (k) => R0 * ease.out(k));
+    if (MUT.on(c, 'giant')) gale(420, 6, 7 * c.Z, (k) => R0 * ease.out(k));
     // 分裂：往更外圈再掃一到兩道
     if (MUT.on(c, 'split'))
-      for (let i = 0; i < lv('split'); i++)
+      for (let i = 0; i < lvS('split', c); i++)
         after(260 + i * 260, () => {
-          const q = MUT.kid(c, MUT.val('split', 0.4, 0.35));
+          const q = MUT.kid(c, MUT.vs(c, 'split', 0.4, 0.35));
           SND.whip();
           SND.wing();
           gale(380, 5, 9, (k) => lerp(20, R0 * WARD2, ease.out(k)));
@@ -25439,8 +26894,8 @@ const RUN = {
         });
     // 迴旋：風牆往內收，再震一次
     if (MUT.on(c, 'orbit')) {
-      const q = MUT.kid(c, MUT.val('orbit', 0.5, 0.8)),
-        T = 420 + (has('split') ? lv('split') * 260 : 0);
+      const q = MUT.kid(c, MUT.vs(c, 'orbit', 0.5, 0.8)),
+        T = 420 + (has('split') && rsOk('split', c.k) ? lvS('split', c) * 260 : 0);
       after(T, () => {
         SND.hole();
         gale(460, 7, 8, (k) => lerp(R0, 14, ease.io(k)));
@@ -25502,15 +26957,22 @@ const MUT = {
   // 依等級取值：val('split', 3, 5)＝沒有 0、1 級 3、2 級 5
   val: (key, a, b) => [0, a, b][Math.min(2, lv(key))],
   max: (key) => (PERKS[key].m || PERKS[key].b ? 2 : 1),
-  Z: () => MUT.val('giant', 1.2, 1.4) || 1,
-  on: (c, key) => c.pow === 1 && has(key),
+  // 這一招的取值。尋寶時同種符文可疊加：數量、範圍、持續時間以 2 級為上限，超出的部分只提升傷害（b 為 1 以下＝傷害比例），畫面才不會變重
+  vs: (c, key, a, b) => [0, a, b][lvS(key, c)] * (b <= 1 ? MUT.over(key, c) : 1),
+  over: (key, c) => (P.rl && lvS(key, c) > 1 ? rsPt(key, c.k) / 2 : 1),
+  // 召喚類（英靈、狼靈）：連發與分身只追加攻擊次數，疊加超出的強度改為提升召喚物這一次的傷害。g.c＝召喚物的施法物件
+  up(g, c) {
+    if (P.rl && c.pow < 1 && c.dk) g.c.d *= 1 + (MUT.over(c.ec ? 'echo' : c.Z < MUT.Z(c.k) * 0.7 ? 'split' : 'orbit', c) - 1) * 0.35;
+  },
+  Z: (k) => MUT.vs({ k }, 'giant', 1.2, 1.4) || 1,
+  on: (c, key) => c.pow === 1 && lvS(key, c) > 0,
   own: { split: new Set(['ball', 'snake', 'feather', 'blade', 'tornado', 'ward']), orbit: new Set(['ball', 'snake', 'feather', 'blade', 'tornado', 'ward']) },
   kid: (c, k, o) => Object.assign({}, c, { pow: 0.5, d: c.d * k, fu: 0, seen: new Set(), first: 1, laid: 1 }, o),
   // 本體放出後：沒有專屬處理的招式，用小分身代替
   cast(c) {
     if (MUT.on(c, 'split') && !MUT.own.split.has(c.k))
-      for (let i = 0; i < lv('split'); i++) after(220 + i * 160, () => c.again(MUT.val('split', 0.4, 0.35), near(P.x, P.y, skR(), c.t) || c.t, i ? -0.3 : 0.3, 0.6));
-    if (MUT.on(c, 'orbit') && !MUT.own.orbit.has(c.k)) after(750, () => (c.again(MUT.val('orbit', 0.5, 0.8), c.t, 0, 0.8), c.t && c.t.hp > 0 && [-1, 0, 1].forEach((i) => synTrail(c, c.t.x + i * 22, c.t.y + Math.abs(i) * 8))));
+      for (let i = 0; i < lvS('split', c); i++) after(220 + i * 160, () => c.again(MUT.vs(c, 'split', 0.4, 0.35), near(P.x, P.y, skR(), c.t) || c.t, i ? -0.3 : 0.3, 0.6));
+    if (MUT.on(c, 'orbit') && !MUT.own.orbit.has(c.k)) after(750, () => (c.again(MUT.vs(c, 'orbit', 0.5, 0.8), c.t, 0, 0.8), c.t && c.t.hp > 0 && [-1, 0, 1].forEach((i) => synTrail(c, c.t.x + i * 22, c.t.y + Math.abs(i) * 8))));
   },
   // 命中：由 hitS 呼叫
   hit(c, e) {
@@ -25518,14 +26980,14 @@ const MUT = {
       c.first = 1;
       let x = e.x,
         y = e.y;
-      const r = MUT.val('blast', 44, 62) * c.Z,
+      const r = MUT.vs(c, 'blast', 44, 62) * c.Z,
         far = c.k === 'kbash'; // 盾牆衝鋒會把目標推走：爆炸改在目標當下的位置
       if (syn('triple')) far ? after(620, () => synTriple(c, e.x, e.y, r)) : synTriple(c, x, y, r);
       else
       after(320, () => {
         if (far) (x = e.x), (y = e.y);
         V.boom(x, y, 10, r, { el: c.el, c: c.C, R: c.R });
-        area(x, y, r, (q) => dmg(q, c.d * MUT.val('blast', 0.4, 0.65), c.C[0], 1));
+        area(x, y, r, (q) => dmg(q, c.d * MUT.vs(c, 'blast', 0.4, 0.65), c.C[0], 1));
       });
     }
     MUT.field(c, e.x, e.y);
@@ -25545,7 +27007,7 @@ const MUT = {
   },
   // 巨大化的落地：多一圈碎石、裂痕與低頻重擊
   heavy(c, x, y) {
-    const k = c.pow === 1 ? lv('giant') : 0;
+    const k = c.pow === 1 ? lvS('giant', c) : 0;
     if (!k) return;
     SND.slam();
     calmShake(0.9 + k * 0.5);
@@ -25572,7 +27034,7 @@ const MUT = {
     if (c.el === 'sword') return khSwords(c, x, y, R, syn('scorch')); // 劍技是飛劍，不鋪地面（hero-sword.js）
     if (syn('scorch')) return synField(c, x, y, R);
     const T0 = now,
-      dur = MUT.val('linger', 2500, 4000),
+      dur = MUT.vs(c, 'linger', 2500, 4000),
       N = clamp(Math.round(R / 4.4), 9, 20),
       S = Array.from({ length: N }, (_, i) => {
         const r = Math.sqrt((i + 0.6) / N) * R,
@@ -25592,7 +27054,7 @@ const MUT = {
         nt = now + 400;
         tick++;
         area(x, y, R, (q) => {
-          dmg(q, c.d * 0.05, c.C[1], 0, 1);
+          dmg(q, c.d * 0.05 * MUT.over('linger', c), c.C[1], 0, 1);
           if (tick % 2) addMark(q, c.el, 1);
         });
       },
@@ -26502,13 +27964,14 @@ Object.assign(RUN, {
     if (P.core) {
       if (c.ec) {
         // 強化「連發」：雷球旁多一顆副核，重擊後再重擊一次
-        P.core.ec = c.pow;
+        P.core.ec = c.dk;
         const [x, y] = coreXY(P.core);
         V.star(x + 20, y, 16, 6, TH, 180);
         SND.charge(2);
         return;
       }
-      P.core.ex = Math.min(4, P.core.ex + (c.pow > 0.7 ? 2 : 1)); // 迴旋 2 級（pow 0.8）追加 2 道
+      P.core.ex = Math.min(4, P.core.ex + (lvS('orbit', c) > 1 && c.Z > MUT.Z('core') * 0.7 ? 2 : 1)); // 迴旋 2 級（z 0.8，分裂為 0.6）追加 2 道
+      P.core.xk = Math.max(P.core.xk || 1, MUT.over('split', c), MUT.over('orbit', c)); // 符文疊加：小雷的傷害倍率
       return;
     }
     if (c.pow < 1) return small(c, coreTg());
@@ -26770,7 +28233,7 @@ function coreDrop() {
     MUT.field(c, x, y, R0 * 0.8);
     if (fzIs(c, 'holy')) fzShield(1, FZV.core.ms); // 聖核：重擊後的護盾
     if (q.ec) after(420, () => coreAgain(c, q.ec, pw, n, R0, z, e, x, y));
-    for (let i = 0; i < q.ex; i++) after(160 + i * 120, () => small(c, near(x, y, 1e9, i % 2 ? null : e) || coreTg(), 0.12 + pw * 0.16));
+    for (let i = 0; i < q.ex; i++) after(160 + i * 120, () => small(c, near(x, y, 1e9, i % 2 ? null : e) || coreTg(), (0.12 + pw * 0.16) * (q.xk || 1)));
     if (gu)
       foes()
         .slice(0, 8)
@@ -27298,8 +28761,8 @@ RUN.beam = (c) => {
     fm = c.fu ? c.fm : '',
     G = () => (src ? src.gem : P.gem),
     ext = MUT.kid(c, 1), // 融合的追加傷害，不再觸發變化
-    side = MUT.on(c, 'split') ? MUT.kid(c, MUT.val('split', 0.4, 0.7) / (lv('split') > 1 ? 4 : 2)) : null,
-    home = MUT.on(c, 'orbit') ? MUT.kid(c, MUT.val('orbit', 0.5, 0.8)) : null,
+    side = MUT.on(c, 'split') ? MUT.kid(c, MUT.vs(c, 'split', 0.4, 0.7) / (lvS('split', c) > 1 ? 4 : 2)) : null,
+    home = MUT.on(c, 'orbit') ? MUT.kid(c, MUT.vs(c, 'orbit', 0.5, 0.8)) : null,
     TOT = lead + T0 + (home ? BM.back : 0),
     mkAt = [0, 0, 0, 0, 0, 0, 0],
     burnt = new Map(),
@@ -27338,7 +28801,7 @@ RUN.beam = (c) => {
     },
     // 側光：起點在身體兩側，朝主光束上的交會點射
     sides = () => {
-      const N = lv('split') > 1 ? 4 : 2,
+      const N = lvS('split', c) > 1 ? 4 : 2,
         m = at(clamp(aimD, 90, L));
       return Array.from({ length: N }, (_, i) => {
         const s = (i % 2 ? 1 : -1) * (i > 1 ? 50 : 28) * zs,
@@ -27922,9 +29385,9 @@ RUN.judge = (c) => {
     SPR = Math.min(90, 70 * c.Z ** 0.4), // 劍舞半徑
     T0 = now,
     GO = T0 + SWORD.fan + (gu ? SWORD.spin : 0),
-    kid = MUT.on(c, 'orbit') ? MUT.kid(c, MUT.val('orbit', 0.5, 0.8)) : null,
-    NC = MUT.on(c, 'split') ? MUT.val('split', 5, 8) : 0,
-    chip = NC ? MUT.kid(c, MUT.val('split', 0.4, 0.7) / NC) : null,
+    kid = MUT.on(c, 'orbit') ? MUT.kid(c, MUT.vs(c, 'orbit', 0.5, 0.8)) : null,
+    NC = MUT.on(c, 'split') ? MUT.vs(c, 'split', 5, 8) : 0,
+    chip = NC ? MUT.kid(c, MUT.vs(c, 'split', 0.4, 0.7) / NC) : null,
     S = { fires: [], swept: new Map(), last: L[0] ? { x: L[0].x, y: L[0].y } : g0, trail: [], chips: 0 };
   SND.whoosh();
   SND.holy(0.5);
@@ -28416,7 +29879,7 @@ function blessWin(c, x, y, R, main) {
     bu = main && c.fu && c.fm === 'burn',
     gu = main && c.fu && c.fm === 'gust',
     vo = main && c.fu && c.fm === 'volt',
-    orb = MUT.on(c, 'orbit') ? MUT.kid(c, MUT.val('orbit', 0.5, 0.8)) : null,
+    orb = MUT.on(c, 'orbit') ? MUT.kid(c, MUT.vs(c, 'orbit', 0.5, 0.8)) : null,
     lay = main && MUT.on(c, 'linger') ? Object.assign({}, c) : null,
     rim = (i, k = 1) => {
       const a = rot() + (i / BLESS.N) * TAU;
@@ -28701,11 +30164,11 @@ RUN.bless = (c) => {
   });
   // 分裂：附近敵人腳下多開小光紋，只傷害不回血；優先挑本體蓋不到的
   if (MUT.on(c, 'split')) {
-    const q = MUT.kid(c, MUT.val('split', 0.4, 0.35)),
+    const q = MUT.kid(c, MUT.vs(c, 'split', 0.4, 0.35)),
       L = foes()
         .filter((e) => D2(e, { x, y }) < 300)
         .sort((e, f) => D2(e, { x, y }) + (D2(e, { x, y }) < R ? 300 : 0) - D2(f, { x, y }) - (D2(f, { x, y }) < R ? 300 : 0));
-    for (let i = 0; i < lv('split'); i++)
+    for (let i = 0; i < lvS('split', c); i++)
       after(240 + i * 160, () => {
         const e = L[i] && L[i].hp > 0 && !L[i].hidden ? L[i] : near(x, y, 300),
           a = c.a + (i ? -1 : 1) * 0.9,
@@ -29721,10 +31184,10 @@ const fzNest = (c, all) => ({
   hit(x, y, a, e) {
     if (this.on || !MUT.on(c, 'split')) return;
     this.on = 1;
-    fzBrood(c, x, y, a, e, MUT.val('split', 2, 3), MUT.val('split', 0.4, 0.7) * all);
+    fzBrood(c, x, y, a, e, MUT.vs(c, 'split', 2, 3), MUT.vs(c, 'split', 0.4, 0.7) * all);
   },
   end(x, y, a, e) {
-    if (MUT.on(c, 'orbit')) fzBrood(c, x, y, a, e || near(x, y, 260), 1, MUT.val('orbit', 0.5, 0.8) * all, 0.95);
+    if (MUT.on(c, 'orbit')) fzBrood(c, x, y, a, e || near(x, y, 260), 1, MUT.vs(c, 'orbit', 0.5, 0.8) * all, 0.95);
   },
 });
 // 沿用一般炎蛇、只加上反應的三種：per 每次攻擊的傷害、next 選目標、bite 命中後（回傳追加的攻擊次數）、end 結束、draw 外觀
@@ -30319,8 +31782,8 @@ const fzDart = (c, o) =>
   );
 // 強化：命中時分裂小羽、結束時迴旋一輪。all＝整招的傷害比例
 const fzDown = (c, all) => {
-  const n = MUT.on(c, 'split') ? MUT.val('split', 6, 9) : 0,
-    q = n ? MUT.kid(c, (MUT.val('split', 0.4, 0.7) * all) / n) : null;
+  const n = MUT.on(c, 'split') ? MUT.vs(c, 'split', 6, 9) : 0,
+    q = n ? MUT.kid(c, (MUT.vs(c, 'split', 0.4, 0.7) * all) / n) : null;
   let left = n,
     done = 0;
   return {
@@ -30331,7 +31794,7 @@ const fzDown = (c, all) => {
       if (done || !MUT.on(c, 'orbit')) return;
       done = 1;
       SND.whip();
-      const h = MUT.kid(c, (MUT.val('orbit', 0.5, 0.8) * all) / 5);
+      const h = MUT.kid(c, (MUT.vs(c, 'orbit', 0.5, 0.8) * all) / 5);
       for (let i = 0; i < 5; i++) fzDart(h, { x, y, a: a + Math.PI + (i - 2) * 0.5, life: 1.2, v: 400 });
     },
   };
@@ -30802,8 +32265,8 @@ const FZFEATHER = {
 const fzRim = (c, N, all) => {
   const O = P.src || P,
     r = GEO.blade(c.n, c.Z),
-    fork = MUT.on(c, 'split') ? MUT.kid(c, (all * MUT.val('split', 0.4, 0.7)) / (2 * Math.ceil(N / 2))) : null,
-    home = MUT.on(c, 'orbit') ? MUT.kid(c, (all * MUT.val('orbit', 0.5, 0.8)) / N) : null;
+    fork = MUT.on(c, 'split') ? MUT.kid(c, (all * MUT.vs(c, 'split', 0.4, 0.7)) / (2 * Math.ceil(N / 2))) : null,
+    home = MUT.on(c, 'orbit') ? MUT.kid(c, (all * MUT.vs(c, 'orbit', 0.5, 0.8)) / N) : null;
   let left = fork ? Math.ceil(N / 2) : 0,
     n = 0;
   return {
@@ -32799,7 +34262,7 @@ function fzCoreGuard(net) {
 function fzCoreTail(c, q, e, x, y, n, pw, z, wait = 0) {
   const R0 = GEO.core(c.n, c.Z, c.fu, c.fm);
   if (q.ec) after(wait + 420, () => coreAgain(c, q.ec, pw, n, R0, z, e, x, y));
-  for (let i = 0; i < q.ex; i++) after(wait + 160 + i * 120, () => small(c, near(x, y, 1e9, i % 2 ? null : e) || coreTg(), 0.12 + pw * 0.16));
+  for (let i = 0; i < q.ex; i++) after(wait + 160 + i * 120, () => small(c, near(x, y, 1e9, i % 2 ? null : e) || coreTg(), (0.12 + pw * 0.16) * (q.xk || 1)));
 }
 // 帶電的光劍：紫色刃光與纏繞的電弧
 function fzVoltSword(x, y, a, z, o = {}) {
@@ -33819,7 +35282,7 @@ const FZSWORD = {
       sc = c.Z ** 0.6 * (c.pow < 1 ? 0.8 : 1),
       R1 = K.R * sc,
       D = fzDown(c, 1),
-      home = MUT.on(c, 'orbit') ? MUT.kid(c, MUT.val('orbit', 0.5, 0.8)) : null,
+      home = MUT.on(c, 'orbit') ? MUT.kid(c, MUT.vs(c, 'orbit', 0.5, 0.8)) : null,
       S = [new Set(), new Set()],
       s = (c.sg || 0) % 2 ? -1 : 1,
       W = K.wait,
@@ -37011,12 +38474,12 @@ function hpMul() {
     end = B || advElite() || wave > N, // 首領與精英戰
     late = (ADV && ADV.i > 0) || wave > 2 || (end && LV !== 'vamp') ? HPX.late : 1;
   const hd = HARD ? HDV.hp : 1;
-  if (!ADV) return late * hd;
+  if (!ADV) return late * hd * (lootOn() ? lootT().hp : 1);
   const more = clamp(P.perks.length - (end ? N : Math.max(0, wave - 1)), 0, HPX.perkMax);
   return late * hd * (1 + HPX.lv * ADV.i) * (1 + HPX.perk * more) * (advElite() ? HPX.elite : 1);
 }
 // 敵人攻擊倍率：商隊的代價一成五，精英多兩成
-const foeMul = (src) => (ADV && ADV.atkI === ADV.i && ADV.at === 'stage' ? 1.15 : 1) * (src && src.elite && !src.afN ? 1.2 : 1) * (src && src.cl ? HDV.split.dmg : 1) * (src && src.star ? HDV.star[src.star - 1][1] : 1); // cl＝困難的分身
+const foeMul = (src) => (lootOn() ? lootT().atk : 1) * (WVO && WVO.bad ? WVV.hold.atk : 1) * (ADV && ADV.atkI === ADV.i && ADV.at === 'stage' ? 1.15 : 1) * (src && src.elite && !src.afN ? 1.2 : 1) * (src && src.cl ? HDV.split.dmg : 1) * (src && src.star ? HDV.star[src.star - 1][1] : 1); // cl＝困難的分身
 
 // ---------- 存檔 ----------
 const advSum = (T) => {
@@ -37722,10 +39185,10 @@ function menuInit() {
     SND.init();
     SND.pick(true);
     const L = LEVELS[b.dataset.v];
-    if (b.dataset.v === LV) return uiHero('solo');
+    if (b.dataset.v === LV) return lootSolo();
     advTrans('單關練習', L.place, L.boss, null, () => {
       GM.setLevel(b.dataset.v);
-      uiHero('solo');
+      lootSolo();
     });
   };
   $('flist').onclick = (e) => {
@@ -37733,6 +39196,7 @@ function menuInit() {
     if (b) advPick(b.dataset.k);
   };
   wardInit();
+  lootInit();
   uiHeroInit();
   netMenu();
 }
@@ -37745,14 +39209,14 @@ function advInfo() {
     (HARD ? '困難・' : '') +
     (ADV
       ? `第${CN[ADV.i]}關・${advElite() ? '精英戰' : n > L.waves.length ? '首領' : L.waves[Math.max(0, n - 1)].n}${easy ? `・復活${ADV.rev ? '1 次' : '已使用'}` : ''}`
-      : `單關練習・${L.place}`);
+      : `單關練習・${L.place}${lootOn() ? '・等級 ' + ROMAN[LOOT.on - 1] : ''}`);
   for (const [id, v] of [
     ['retry', !ADV && !NETS],
     ['pload', !ADV && !NETS],
     ['giveup', !!ADV],
   ])
     $(id).hidden = !v;
-  if (NETS) $('pzrun').innerHTML = `<b>${STAVES[P.staff].n}</b>雙人連線・${L.place}・${NETON ? `延遲 ${Math.round(NET.rtt / 2)} 毫秒，暫停頁開啟時遊戲仍會繼續` : '隊友已離線'}`;
+  if (NETS) $('pzrun').innerHTML = `<b>${STAVES[P.staff].n}</b>雙人連線・${L.place}${lootOn() ? '・等級 ' + ROMAN[LOOT.on - 1] : ''}・${NETON ? `延遲 ${Math.round(NET.rtt / 2)} 毫秒，暫停頁開啟時遊戲仍會繼續` : '隊友已離線'}`;
   $('quit').textContent = NETS ? '離開連線' : ADV ? '儲存並返回標題' : '返回標題';
 }
 
@@ -38062,7 +39526,7 @@ function watchDraw() {
 function synField(c, x, y, R) {
   R *= 1.2;
   const T0 = now,
-    dur = MUT.val('linger', 2500, 4000),
+    dur = MUT.vs(c, 'linger', 2500, 4000),
     N = clamp(Math.round(R / 4), 12, 22),
     S = Array.from({ length: N }, (_, i) => {
       const r = Math.sqrt((i + 0.5) / N) * R;
@@ -38106,7 +39570,7 @@ function synField(c, x, y, R) {
       nt = now + 400;
       tick++;
       area(x, y, R, (q) => {
-        dmg(q, c.d * MUT.val('linger', ...(q === tg && Math.hypot(q.x - x, q.y - y) < R * 0.55 ? SYNV.core : SYNV.scorch)), c.C[q === tg ? 0 : 1], 0, 1);
+        dmg(q, c.d * MUT.vs(c, 'linger', ...(q === tg && Math.hypot(q.x - x, q.y - y) < R * 0.55 ? SYNV.core : SYNV.scorch)), c.C[q === tg ? 0 : 1], 0, 1);
         if (q === tg ? tick % 2 : tick % 6 === 1) addMark(q, c.el, 1);
       });
     },
@@ -38813,7 +40277,7 @@ function synDie(e) {
 
 // ================= 三重爆：每段之間有裂光往外竄到下一段的半徑，再整圈炸開 =================
 function synTriple(c, x, y, r) {
-  const D = c.d * MUT.val('blast', 0.4, 0.65);
+  const D = c.d * MUT.vs(c, 'blast', 0.4, 0.65);
   let t0 = 0;
   S2V.triple.forEach(([t, k, d], i) => {
     const R = r * k,
@@ -39181,7 +40645,7 @@ function lureDo(q, fn) {
 function lureMob(e) {
   if (e.st !== 'atk') {
     const q = P.shd;
-    e.lur = q && now < q.end && !e.ghost && !e.pile && Math.hypot(e.x - q.x, e.y - q.y) < 260 ? q : null;
+    e.lur = q && now < q.end && !e.ghost && !e.pile && Math.hypot(e.x - q.x, e.y - q.y) < 260 ? q : wvLure(e);
   }
   if (e.lur && e.warn && !e.warn.red) e.warn = null;
   lureSet(e.lur);
@@ -41082,8 +42546,8 @@ function kwBurst(x, y, R, C, ms = 360, n = 9, w = 11) {
   });
 }
 ['split', 'orbit'].forEach((k) => ['kwhirl', 'krush', 'kwaves'].forEach((s) => MUT.own[k].add(s)));
-const kwOrb = (c) => MUT.kid(c, MUT.val('orbit', 0.5, 0.8)),
-  kwSpl = (c) => MUT.kid(c, MUT.val('split', 0.4, 0.35));
+const kwOrb = (c) => MUT.kid(c, MUT.vs(c, 'orbit', 0.5, 0.8)),
+  kwSpl = (c) => MUT.kid(c, MUT.vs(c, 'split', 0.4, 0.35));
 
 // ================= 旋風斬 =================
 const kwSegs = (n) => Math.min(8, 4 + n);
@@ -41229,7 +42693,7 @@ RUN.kwhirl = (c) => {
     }
   });
   if (MUT.on(c, 'split'))
-    for (let i = 0; i < lv('split'); i++)
+    for (let i = 0; i < lvS('split', c); i++)
       after(260 + i * 260, () => {
         if (!kwOk()) return;
         const e = near(P.x, P.y, 260) || c.t,
@@ -41524,7 +42988,7 @@ RUN.krush = (c) => {
   };
   after(END + 240, fin);
   if (MUT.on(c, 'split'))
-    for (let i = 0; i < lv('split'); i++)
+    for (let i = 0; i < lvS('split', c); i++)
       after(230 + i * 170, () => {
         if (!kwOk()) return;
         const e = kwLive(c.t) ? c.t : near(P.x, P.y, 260),
@@ -41687,8 +43151,8 @@ RUN.kwaves = (c) => {
     base = (V_.k / (N - 1 + V_.last)) * (X.k || 1),
     iv = V_.iv,
     back = MUT.on(c, 'orbit') ? kwOrb(c) : null,
-    NC = MUT.on(c, 'split') ? MUT.val('split', 4, 7) : 0,
-    kid = NC ? MUT.kid(c, MUT.val('split', 0.4, 0.7) / NC) : null;
+    NC = MUT.on(c, 'split') ? MUT.vs(c, 'split', 4, 7) : 0,
+    kid = NC ? MUT.kid(c, MUT.vs(c, 'split', 0.4, 0.7) / NC) : null;
   let a = c.a,
     left = NC;
   if (me) {
@@ -42043,8 +43507,8 @@ function ksBlade(X, Y, a, l, R, hot) {
 function khSwords(c, x, y, R, big) {
   if (big) R *= 1.2;
   const T0 = now,
-    dur = MUT.val('linger', 2500, 4000),
-    L2 = lv('linger') > 1 ? 1 : 0,
+    dur = MUT.vs(c, 'linger', 2500, 4000),
+    L2 = lvS('linger', c) > 1 ? 1 : 0,
     N = KSW.n[big ? 1 : 0],
     OR = clamp(R * 0.62, 24, 46), // 盤旋半徑
     cnt = new Map(), // 每個敵人被刺了幾次，輪流攻擊
@@ -42170,7 +43634,7 @@ function khSwords(c, x, y, R, big) {
             s.hit.add(e);
             const me = e === s.e,
               v = s.vol ? KSW.vol : big ? (me ? KSW.core : KSW.coreSide) : me ? KSW.main : KSW.side;
-            dmg(e, c.d * v[L2], c.C[me ? 0 : 1], 0, 1);
+            dmg(e, c.d * v[L2] * MUT.over('linger', c), c.C[me ? 0 : 1], 0, 1);
             if (!s.vol && marks++ % 2 === 0) addMark(e, c.el, 1);
             kwCut(e, s.w, 0);
             if (me) SND.boltHit(0);
@@ -42544,7 +44008,7 @@ RUN.kbash = (c) => {
     if (MUT.on(c, 'orbit')) after(260, () => kwOk() && kbWallGhost(kwOrb(c), P.x + ca * 60, P.y + sa * 60, a + Math.PI, 190, { tr: 1 }));
   });
   if (MUT.on(c, 'split'))
-    for (let i = 0; i < lv('split'); i++)
+    for (let i = 0; i < lvS('split', c); i++)
       after(140 + i * 150, () => {
         if (!kwOk()) return;
         const e = near(P.x, P.y, 280, i ? c.t : null) || c.t,
@@ -42754,7 +44218,7 @@ RUN.kquake = (c) => {
       if (fzIs(c, 'sunder')) kfSpikes(c, x, y, R);
       // 分裂：餘震在附近的敵人腳下再起
       if (MUT.on(c, 'split'))
-        for (let j = 0; j < lv('split'); j++)
+        for (let j = 0; j < lvS('split', c); j++)
           after(300 + j * 200 + (N - 1) * IV, () => {
             if (!kwOk()) return;
             const L = foes()
@@ -43068,7 +44532,7 @@ RUN.kthrow = (c) => {
   if (X && X.toss) X.toss(kzShield(P));
   else kbToss(c, x, y, c.a, { N: me ? N : Math.min(N, 5), k: me ? k : k * 1.1, me, lite: !me, t, fm: me ? fm : '', mk: me ? c.mk : 1, orb, X });
   if (MUT.on(c, 'split'))
-    for (let i = 0; i < lv('split'); i++)
+    for (let i = 0; i < lvS('split', c); i++)
       after(110 + i * 110, () => {
         if (!kwOk()) return;
         const e = near(P.x, P.y, 330, t) || t,
@@ -43612,7 +45076,7 @@ RUN.kpierce = (c) => {
     // 迴旋：槍影自終點折返
     if (MUT.on(c, 'orbit'))
       after(430, () => {
-        const q = MUT.kid(c, MUT.val('orbit', 0.5, 0.8)),
+        const q = MUT.kid(c, MUT.vs(c, 'orbit', 0.5, 0.8)),
           X = x + Math.cos(a) * L,
           Y = y + Math.sin(a) * L;
         SND.whoosh();
@@ -44788,6 +46252,7 @@ RUN.kghost = (c) => {
     const e2 = !me && c.pow > 0.6; // 連發、迴旋 2 級：多追加 1 次攻擊、多延長 1 秒
     g.end = Math.min(now + K.cap, g.end + (me ? K.ms : K.more + (e2 ? 1000 : 0)));
     g.extra.push(c, ...(me ? [c, c] : e2 ? [c] : []));
+    MUT.up(g, c);
     g.nt = Math.min(g.nt, now + 120);
     kgPuff(g.x, g.y, 14);
     V.star(g.x, g.y * FY - 22, 22, 6, KGM, 170);
@@ -52716,8 +54181,8 @@ const AS_R = KEL.shot.R,
 const asOk = () => run === 'play' && P.hp > 0,
   asA = (a) => Math.atan2(Math.sin(a) * FY, Math.cos(a)), // 地面角度 → 畫面角度
   asWrap = (d) => Math.atan2(Math.sin(d), Math.cos(d)),
-  asOrb = (c, k = 1) => MUT.kid(c, MUT.val('orbit', 0.5, 0.8) * k),
-  asSpl = (c, k = 1) => MUT.kid(c, MUT.val('split', 0.4, 0.35) * k);
+  asOrb = (c, k = 1) => MUT.kid(c, MUT.vs(c, 'orbit', 0.5, 0.8) * k),
+  asSpl = (c, k = 1) => MUT.kid(c, MUT.vs(c, 'split', 0.4, 0.35) * k);
 // 飛行中的箭，(x, y)＝箭尖的畫面座標、a＝畫面角度。外觀在 ar-art.js 的 apArrow
 function asArrow(x, y, a, len, R, big) {
   if (typeof apArrow === 'function') return apArrow(x, y, a, len, R, big);
@@ -53020,7 +54485,7 @@ RUN.arain = (c) => {
   asRain(c, s, R, asRainN(c.n), { fix: back || !kpLive(c.t), lite: !me, pre: back ? 190 : null });
   // 分裂：附近的其他敵人頭上另降小型箭雨
   if (MUT.on(c, 'split'))
-    for (let i = 0, not = c.t; i < lv('split'); i++) {
+    for (let i = 0, not = c.t; i < lvS('split', c); i++) {
       const F = foes().filter((e) => D2(e, s) > R * 0.7 && D2(e, s) < 260),
         e = F[i % (F.length || 1)],
         b = c.a + (i ? -1.6 : 1.6),
@@ -53249,7 +54714,7 @@ RUN.asun = (c) => {
         F = foes()
           .filter((e) => !inside({ k: 'l', x, y, a, L, w }, e.x, e.y, e.r * 0.7))
           .sort((e, f) => D2(e, P) - D2(f, P));
-      for (let i = 0; i < lv('split'); i++)
+      for (let i = 0; i < lvS('split', c); i++)
         after(110 + i * 110, () => {
           if (run !== 'play') return;
           const e = F[i],
@@ -53438,8 +54903,8 @@ RUN.aburst = (c) => {
     per = (X.k || 1) * ((K.k * (sn ? K.more * K.mk : 1)) / (N - 1 + K.last)),
     w = GEO.aburst(c.n, c.Z),
     home = MUT.on(c, 'orbit') ? asOrb(c) : null,
-    NC = MUT.on(c, 'split') ? MUT.val('split', 4, 7) : 0,
-    kid = NC ? MUT.kid(c, (MUT.val('split', 0.4, 0.7) * K.k) / NC) : null,
+    NC = MUT.on(c, 'split') ? MUT.vs(c, 'split', 4, 7) : 0,
+    kid = NC ? MUT.kid(c, (MUT.vs(c, 'split', 0.4, 0.7) * K.k) / NC) : null,
     gc = fzIs(c, 'prey') ? { n: 0 } : null; // 鷹襲連珠：命中的箭數
   let a = c.a,
     left = NC;
@@ -54294,7 +55759,7 @@ RUN.amiasma = (c) => {
     if (!X.off) asCloud(c, s.x, s.y, R2, Object.assign({ lite: !me, ms: me ? 0 : 2400, k: me ? 0 : AS_T.mist.k }, X.o));
     // 分裂：毒箭落地時彈出小毒霧
     if (MUT.on(c, 'split'))
-      for (let i = 0; i < lv('split'); i++) {
+      for (let i = 0; i < lvS('split', c); i++) {
         const F = foes().filter((e) => D2(e, s) > R * 0.6 && D2(e, s) < 230),
           e = F[i],
           b = c.a + (i ? -1.7 : 1.7),
@@ -54407,7 +55872,7 @@ function asFangRun(c, x, y, a, o) {
           gfSqueeze(e, L);
           dmg(e, o.wrap.d, AS_VC[1], L ? 1 : 0, L ? 0 : 1);
           if (wr.n % 2) addMark(e, 'toxin', 1);
-          if (has('giant')) area(wr.x, wr.y, wr.er + 24 * c.Z, (f) => f !== e && dmg(f, o.wrap.d * 0.4, AS_VC[1], 0, 1));
+          if (has('giant') && rsOk('giant', c.k)) area(wr.x, wr.y, wr.er + 24 * c.Z, (f) => f !== e && dmg(f, o.wrap.d * 0.4, AS_VC[1], 0, 1));
         }
         if (o.wrap.n <= 0) {
           wr = null;
@@ -54482,13 +55947,13 @@ function asFangRun(c, x, y, a, o) {
           MUT.heavy(c, x, y);
           if (MUT.on(c, 'split')) {
             // 分裂：第一口就孵出小蛇
-            const m = MUT.val('split', 2, 3),
-              kd = MUT.kid(c, (MUT.val('split', 0.4, 0.7) * K.k) / (m * 3));
+            const m = MUT.vs(c, 'split', 2, 3),
+              kd = MUT.kid(c, (MUT.vs(c, 'split', 0.4, 0.7) * K.k) / (m * 3));
             asVBurst(x, y, 30);
             for (let i = 0; i < m; i++) asFangRun(kd, x, y, a + (i - (m - 1) / 2) * 1.8, { n: 3, per: 1, sz: 3.1, kid: 1, dir: i * 2, free: 180, t: near(x, y, 260, e) || e });
           }
         }
-        if (has('giant') && !o.kid) area(x, y, 24 * c.Z, (f) => f !== e && hitS(c, f, o.per * 0.4, 0, 1));
+        if (has('giant') && rsOk('giant', c.k) && !o.kid) area(x, y, 24 * c.Z, (f) => f !== e && hitS(c, f, o.per * 0.4, 0, 1));
         if (o.wrap && o.wrap.n > 0) {
           if (kpLive(e)) {
             bites = 1;
@@ -54677,8 +56142,8 @@ RUN.aerode = (c) => {
       }
       // 分裂：毒珠彈向四周
       if (MUT.on(c, 'split')) {
-        const N = MUT.val('split', 3, 5),
-          q = MUT.kid(c, 0.13),
+        const N = MUT.vs(c, 'split', 3, 5),
+          q = MUT.kid(c, 0.13 * MUT.over('split', c)),
           F = foes().filter((f) => D2(f, s) < R + 120),
           a0 = rnd(0, TAU);
         for (let i = 0; i < N; i++) {
@@ -55313,7 +56778,7 @@ function atSnap(z, e) {
     MUT.heavy(c, x, y);
     // 分裂：崩開的鐵齒彈出小夾
     if (MUT.on(c, 'split')) {
-      const N = MUT.val('split', 2, 3),
+      const N = MUT.vs(c, 'split', 2, 3),
         q = atKid(c, 'split'),
         F = foes().filter((f) => f !== e && Math.hypot(f.x - x, f.y - y) - f.r < 150).sort((f, h) => Math.hypot(f.x - x, f.y - y) - f.r - Math.hypot(h.x - x, h.y - y) + h.r),
         cnt = new Map();
@@ -55637,8 +57102,8 @@ RUN.aroll = (c) => {
     if (fzIs(c, 'punct')) gfShards(c, x, y); // 破片彈
     // 分裂：果莢炸開，彈出小爆彈
     if (MUT.on(c, 'split')) {
-      const N = MUT.val('split', 3, 5),
-        q = MUT.kid(c, 0.14),
+      const N = MUT.vs(c, 'split', 3, 5),
+        q = MUT.kid(c, 0.14 * MUT.over('split', c)),
         F = foes().filter((e) => D2(e, { x, y }) < R + 110);
       for (let i = 0; i < N; i++) {
         const e = F[i % (F.length || 1)],
@@ -55857,7 +57322,7 @@ RUN.abriar = (c) => {
   }
   // 分裂：往其他敵人再射出窄幅的荊棘
   if (MUT.on(c, 'split'))
-    for (let i = 0; i < lv('split'); i++)
+    for (let i = 0; i < lvS('split', c); i++)
       after(200 + i * 150, () => {
         if (!ok()) return;
         const F = foes().filter((e) => atLive(e) && !inside(sh, e.x, e.y, 0) && D2(e, { x, y }) < R * 1.2).sort((p, q) => D2(p, { x, y }) - D2(q, { x, y })),
@@ -56171,7 +57636,7 @@ const ATHR = ramp('#2c140a #5c3018 #8c4e26 #bc7840 #e0a878 #fbe6cc'), // 羽毛�
 const atOk = () => run === 'play' && P.hp > 0,
   atLive = (e) => !!e && e.hp > 0 && !e.gone && !e.hidden && !e.mist,
   atMid = (e) => e.y * FY - e.z - Math.min(24, e.ry * 0.55),
-  atKid = (c, key) => MUT.kid(c, key === 'orbit' ? MUT.val('orbit', 0.5, 0.8) : MUT.val('split', 0.4, 0.35));
+  atKid = (c, key) => MUT.kid(c, key === 'orbit' ? MUT.vs(c, 'orbit', 0.5, 0.8) : MUT.vs(c, 'split', 0.4, 0.35));
 
 // ---------- 像素畫：獵鷹 ----------
 // (x, y)＝畫面座標、s 大小、a＝畫面上的朝向、t＝拍翅時間（毫秒）
@@ -56636,7 +58101,7 @@ RUN.ahawk = (c) => {
     atFlight(c, Object.assign({ N: a, k: k * K.fast, m: 1, orb: MUT.on(c, 'orbit') ? atKid(c, 'orbit') : null }, o));
     atFlight(c, Object.assign({}, o, { N: N - a, k: k * K.fast, m: -1, wait: 130, main: 0 }));
   } else if (!X.off) atFlight(c, Object.assign({ N: me ? N : Math.min(N, 5), k: (me ? k : k * (N / Math.min(N, 5))) * (X.k || 1), m: 1, lite: !me, orb: MUT.on(c, 'orbit') ? atKid(c, 'orbit') : null }, o, X.o));
-  if (MUT.on(c, 'split')) for (let i = 0; i < lv('split'); i++) atFlight(atKid(c, 'split'), { N: 3, k: K.k / 3, s: s * 0.62, t: near(P.x, P.y, K.L, t) || t, m: i ? 1 : -1, wait: 260 + i * 160, lite: 1 });
+  if (MUT.on(c, 'split')) for (let i = 0; i < lvS('split', c); i++) atFlight(atKid(c, 'split'), { N: 3, k: K.k / 3, s: s * 0.62, t: near(P.x, P.y, K.L, t) || t, m: i ? 1 : -1, wait: 260 + i * 160, lite: 1 });
 };
 
 // ================= 狼靈 =================
@@ -56927,6 +58392,7 @@ RUN.awolf = (c) => {
     const e2 = !me && c.pow > 0.5; // 連發 2 級：多追加 1 次攻擊、多延長 1 秒
     g.end = Math.min(now + K.cap, g.end + (me ? K.ms : K.more + (e2 ? 1000 : 0)));
     g.extra += me || e2 ? 2 : 1;
+    MUT.up(g, c);
     g.nt = Math.min(g.nt, now + 100);
     if (MUT.on(c, 'orbit')) g.orb = atKid(c, 'orbit');
     V.star(g.x, g.gy * FY - 18, 20, 5, ATHG, 170);
@@ -56937,7 +58403,7 @@ RUN.awolf = (c) => {
   // 分裂：幼狼
   if (MUT.on(c, 'split')) {
     for (const g of atWolves()) if (g.pup) g.end = now;
-    for (let i = 0; i < lv('split'); i++) atWolfNew(atKid(c, 'split'), O.x - Math.cos(c.a) * 20 + (i ? 26 : -26), O.y + 14, { pup: 1, id: 3 + i, ms: K.ms * 0.8, k: 1 });
+    for (let i = 0; i < lvS('split', c); i++) atWolfNew(atKid(c, 'split'), O.x - Math.cos(c.a) * 20 + (i ? 26 : -26), O.y + 14, { pup: 1, id: 3 + i, ms: K.ms * 0.8, k: 1 });
   }
 };
 
@@ -56962,14 +58428,14 @@ RUN.aplume = (c) => {
     per = (K.shot * (two ? K.dbl : 1) * (X.k || 1)) / (5 + c.n),
     z = 1.3 * c.Z ** 0.5 * (me ? 1 : 0.8) * (two ? 0.85 : 1),
     cnt = new Map(),
-    small = MUT.on(c, 'split') ? MUT.kid(c, (0.76 * MUT.val('split', 0.4, 0.7)) / Math.min(N, MUT.val('split', 5, 8))) : null,
+    small = MUT.on(c, 'split') ? MUT.kid(c, (0.76 * MUT.vs(c, 'split', 0.4, 0.7)) / Math.min(N, MUT.vs(c, 'split', 5, 8))) : null,
     orb = MUT.on(c, 'orbit') ? atKid(c, 'orbit') : null,
     F = Array.from({ length: N }, (_, i) => {
       const in_ = two && i % 2;
       return { i, st: 'orb', in_, b: c.a + ((two ? i >> 1 : i) / (two ? N / 2 : N)) * TAU + (in_ ? 0.3 : 0), t0: T0 + HOLD + i * IV, x: A0.x, y: A0.y, z: 16, a: c.a, e: null, n: 0, tr: [] };
     });
   let tick = 0,
-    chips = small ? MUT.val('split', 5, 8) : 0,
+    chips = small ? MUT.vs(c, 'split', 5, 8) : 0,
     heavy = 0,
     lastE = null;
   SND.wing();
@@ -58856,8 +60322,8 @@ const GZFANG = {
           if (hit.size === 1 && !back) {
             MUT.heavy(c, e.x, e.y);
             if (MUT.on(c, 'split')) {
-              const m2 = MUT.val('split', 2, 3),
-                kd = MUT.kid(c, (MUT.val('split', 0.4, 0.7) * AS_T.fang.k) / (m2 * 3));
+              const m2 = MUT.vs(c, 'split', 2, 3),
+                kd = MUT.kid(c, (MUT.vs(c, 'split', 0.4, 0.7) * AS_T.fang.k) / (m2 * 3));
               for (let i = 0; i < m2; i++) asFangRun(kd, e.x, e.y, a + (i - (m2 - 1) / 2) * 1.8, { n: 3, per: 1, sz: 3.1, kid: 1, dir: i * 2, free: 180, t: e });
             }
           }
@@ -59506,7 +60972,7 @@ function gzTrapPerk(c, e, cnt) {
   cnt.heavy = 1;
   MUT.heavy(c, e.x, e.y);
   if (MUT.on(c, 'split')) {
-    const N = MUT.val('split', 2, 3),
+    const N = MUT.vs(c, 'split', 2, 3),
       q = atKid(c, 'split'),
       m = new Map(),
       F = foes().filter((f) => f !== e && D2(f, e) < 150).sort((f, h) => D2(f, e) - D2(h, e));
@@ -62390,7 +63856,7 @@ function hdPlan(L, g, n) {
   HD.plan = { h: -1, a: -1 };
   const all = L.map((k, i) => i);
   if (g === HD.ag) {
-    const A = all.filter((i) => L[i] !== 'heal' && L[i] !== 'lvworm');
+    const A = all.filter((i) => L[i] !== 'heal' && L[i] !== 'lvworm' && !KIND[L[i]].el);
     if (A.length) HD.plan.a = pick(A);
   }
   if (g === HD.hg) {
@@ -62441,7 +63907,7 @@ function hdAfx(e, k, star) {
     caption('精英・' + q.n, q.d, q.c);
   }
 }
-const hdName = (e) => (e.af ? AFX[e.af].n : '精英') + '・' + e.name;
+const hdName = (e) => (e.af ? AFX[e.af].n : KIND[e.kind].el || '精英') + '・' + e.name;
 
 // ---------- 傷害 ----------
 // dmg() 呼叫：護盾
@@ -63240,6 +64706,7 @@ const NETV = {
   rise: { ms: 3000, r: 46, hp: 0.4 }, // 救起：停留時間、範圍、恢復的生命比例
   rest: 0.3, // 冒險過關後恢復的生命比例
   perkMs: 25000, // 選強化的時限，超過自動選第一個
+  runeMs: 60000, // 更換符文的時限，超過自動進入下一波
   lostMs: 6000, // 多久沒有訊號算斷線
   pres: 80, // 位置、敵人快照、指令的送出間隔（毫秒）
   snap: 120,
@@ -63619,7 +65086,7 @@ function netPres() {
   } else {
     o.p = null;
     Object.assign(o, { h: HERO, l: LOAD, w: recH().staff, a: recH().hat, rd: NET.rdy ? 1 : 0, n: Math.ceil(now) });
-    o.o = NET.ix ? null : [NET.mode, netDf()];
+    o.o = NET.ix ? null : [NET.mode, netDf(), netLt()];
   }
   NET.sent.push(netT());
   try {
@@ -63759,7 +65226,7 @@ async function netOpen(host, code) {
 }
 // 兩端內容（敵人、招式）不同就不能連
 const netSig = () => {
-  const s = ['v3', ...Object.keys(AFX), ...Object.keys(KIND), ...Object.keys(SPELLS), ...Object.keys(PERKS), ...Object.keys(LEVELS).flatMap((l) => Object.keys(LEVELS[l].moves))].join();
+  const s = ['v5', ...Object.keys(WVT), ...Object.keys(AFX), ...Object.keys(KIND), ...Object.keys(SPELLS), ...Object.keys(PERKS), ...Object.keys(LEVELS).flatMap((l) => Object.keys(LEVELS[l].moves))].join();
   let h = 7;
   for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0;
   return h;
@@ -63850,7 +65317,7 @@ const NETI = {
   // 開始：[模式, 關卡, 難度, 時間起點]
   go(c) {
     if (!NET.ix || NET.st !== 'lob' || !(c[1] === 'adv' || c[1] === 'one') || !netOwn(LEVELS, c[2])) return;
-    netBegin(c[1], c[2], netN(c[3], 0, 2), netN(c[4], 0, 1e12));
+    netBegin(c[1], c[2], netN(c[3], 0, 2), netN(c[4], 0, 1e12), c[1] === 'one' && c[2] === 'slime' ? Math.floor(netN(c[5], 0, 5)) : 0);
   },
   lv(c) {
     if (!NET.ix || !NETS || !netOwn(LEVELS, c[2])) return;
@@ -63872,13 +65339,26 @@ function netGo() {
   const mode = NET.mode === 'adv' ? 'adv' : 'one',
     lv = mode === 'adv' ? advRoute()[0] : NET.mode,
     ep = Math.ceil(Math.max(now, NET.card.n) + 4000);
-  netSend(['go', mode, lv, netDf(), ep]);
-  netBegin(mode, lv, netDf(), ep);
+  const lt = netLt();
+  netSend(['go', mode, lv, netDf(), ep, lt]);
+  netBegin(mode, lv, netDf(), ep, lt);
 }
-function netBegin(mode, lv_, df, ep) {
+// 尋寶等級：主機＝自己選的，隊友＝主機公布的；不是史萊姆關就是 0
+const netLt = () => (NET.ix ? (NET.opt && NET.opt[0] === 'slime' && NET.opt[2]) || 0 : NET.mode === 'slime' ? lootLv() : 0);
+// 對方的符文（只影響重播的畫面）：逐項檢查
+const netRl = (o) => {
+  if (!o || typeof o !== 'object') return undefined;
+  const L = {};
+  for (const k of NET.A.load) {
+    L[k] = {};
+    for (const q of LTK) if (netOwn(o, k) && o[k] && netOwn(o[k], q)) L[k][q] = netN(o[k][q], 0, 9);
+  }
+  return L;
+};
+function netBegin(mode, lv_, df, ep, lt = 0) {
   const C = NET.card;
   if (!C) return;
-  NETS = { mode, i: 0, lv: lv_, perks: [], ap: [], hp: 0, mp: 0, tot: { time: 0, perf: 0, kill: 0, cast: 0, fuse: 0, falls: 0, saves: 0 } };
+  NETS = { mode, i: 0, lv: lv_, lt, perks: [], ap: [], hp: 0, mp: 0, tot: { time: 0, perf: 0, kill: 0, cast: 0, fuse: 0, falls: 0, saves: 0 } };
   ADV = null;
   GM.setDiff(df === 1, df === 2);
   NETON = true;
@@ -63899,6 +65379,7 @@ function netStage(k) {
   NET.play = 0;
   NET.rd = [0, 0];
   NET.pd = [0, 0];
+  NET.pkP = null;
   NETS.lv = k;
   NETS.over = 0;
   SND.init();
@@ -63919,13 +65400,17 @@ function netMate() {
   const A = NET.A;
   Object.assign(A, { BT: [], fields: [], kg: null, bl: null, stat: GM.stat0(), s: null, x: 40, y: 70, dead: 0, z: 0 });
   A.P = GM.P0(A.staff);
-  Object.assign(A.P, { x: 40, hat: A.hat, perks: NETS.ap.slice(), hp: A.max, reso: { el: '', n: 0 } });
+  Object.assign(A.P, { x: 40, hat: A.hat, perks: NETS.ap.slice(), rl: NETS.arl, hp: A.max, reso: { el: '', n: 0 } });
   return A;
 }
 // begin() 在 reset() 之後呼叫
 function netBegan() {
   NET.P = P;
-  P.perks = NETS.perks.slice();
+  if (lootOn()) {
+    lootPerks();
+    NETS.perks = P.perks.slice();
+    netSend(['pk', P.perks, P.rl]);
+  } else P.perks = NETS.perks.slice();
   if (NETS.hp) {
     P.hp = Math.min(CFG.hp, NETS.hp);
     P.mp = Math.min(CFG.mpMax, NETS.mp);
@@ -63960,7 +65445,8 @@ function netReady() {
 function netWave() {
   if (NETG) return !!NET.exec;
   NET.hm = netHpMul(wave + 1);
-  netSend(['wv', netR(now), wave + 1, netR(NET.hm, 1e4), NET.wsd = netSeed()]);
+  NET.wt = wvPick(wave + 1);
+  netSend(['wv', netR(now), wave + 1, netR(NET.hm, 1e4), NET.wsd = netSeed(), NET.wt]);
   return true;
 }
 // 敵人生命倍率：和單人同一套規則，再乘雙人倍率。隊友端一律用主機給的
@@ -63971,7 +65457,7 @@ function netHpMul(w = wave) {
     i = NETS.mode === 'adv' ? NETS.i : 0,
     late = i > 0 || w > 2 || (end && LV !== 'vamp') ? HPX.late : 1,
     k = late * (NETON ? NETV.hp : 1) * (HARD ? HDV.hp : 1);
-  if (NETS.mode !== 'adv') return k;
+  if (NETS.mode !== 'adv') return k * (lootOn() ? lootT().hp : 1);
   return k * (1 + HPX.lv * i) * (1 + HPX.perk * clamp(P.perks.length - (end ? N : Math.max(0, w - 1)), 0, HPX.perkMax));
 }
 const netLvI = () => (NETS && NETS.mode === 'adv' ? NETS.i : 0);
@@ -63985,7 +65471,7 @@ function netBoss() {
 // 選完強化：[強化, 演出時間]
 function netPicked(k, ms) {
   NETS.perks = P.perks.slice();
-  netSend(['pk', P.perks]);
+  netSend(['pk', P.perks, P.rl || 0]);
   after(ms, () => {
     if (!NETS) return;
     NET.pd = NET.pd || [0, 0];
@@ -63998,7 +65484,7 @@ function netPerked() {
   if (!NETS || !NET.pd[0] || phase === 'won') return;
   if (NETON && !NET.pd[1]) {
     NET.wait = 'perk';
-    return netWait('等待隊友選擇強化');
+    return netWait(lootOn() ? '等待隊友更換符文' : '等待隊友選擇強化');
   }
   NET.wait = '';
   netWait('');
@@ -64020,12 +65506,19 @@ function netPerked() {
 }
 // 選強化的倒數
 function netPerkT() {
-  const t = netT();
-  if (NET.pkP !== GM.choices()) {
-    NET.pkP = GM.choices();
+  const t = netT(),
+    lt = lootOn(),
+    id = lt ? wave : GM.choices();
+  if (NET.pkP !== id) {
+    NET.pkP = id;
     NET.pkT = t;
   }
-  const q = Math.ceil((NETV.perkMs - (t - NET.pkT)) / 1000);
+  const q = Math.ceil(((lt ? NETV.runeMs : NETV.perkMs) - (t - NET.pkT)) / 1000);
+  if (lt) {
+    if (q <= 0) lootNext();
+    else if (NETON) $('rnh').textContent = `更換符文${q <= 15 ? `（剩餘 ${q} 秒）` : ''}`;
+    return;
+  }
   if (q <= 0) GM.takePerk(GM.choices()[0]);
   else if (NETON) $('perk').firstElementChild.textContent = `選擇強化${q <= 10 ? `（剩餘 ${q} 秒）` : ''}`;
 }
@@ -64079,7 +65572,8 @@ function netOver(w, T) {
     if (NET.card) NET.card.rd = 0;
   }
   run = 'over';
-  GM.endUI({
+  GM.endUI(lootOver(w, {
+    net: 1,
     h: (w ? (S.mode === 'adv' ? '雙人冒險完成' : LEVELS[LV].win) : '挑戰失敗') + (HARD ? '・困難' : ''),
     p: w ? '雙人連線' : `止步於${S.mode === 'adv' ? `第${CN[S.i]}關 ` : ''}${LEVELS[LV].place}・${at}`,
     at: S.mode === 'adv' ? S.i + (w ? 1 : 0) : null,
@@ -64093,7 +65587,7 @@ function netOver(w, T) {
     ],
     perks: P_,
     go: live ? ['返回大廳', netLobby] : ['返回標題', menuTitle],
-  });
+  }));
 }
 
 // ================= 倒下與救起 =================
@@ -64210,7 +65704,8 @@ NETI.pk = (c) => {
   if (!NETS || !NET.A || !Array.isArray(c[1])) return;
   const L = c[1].filter((k) => netOwn(PERKS, k)).slice(0, 60);
   NETS.ap = L;
-  if (NET.A.P) NET.A.P.perks = L.slice();
+  NETS.arl = netRl(c[2]);
+  if (NET.A.P) Object.assign(NET.A.P, { perks: L.slice(), rl: NETS.arl });
 };
 const NETE = {
   // ---------- 主機 → 隊友端 ----------
@@ -64219,6 +65714,7 @@ const NETE = {
     wave = netN(c[2], 1, 20) - 1;
     NET.hm = netN(c[3], 0.1, 50);
     NET.wsd = netN(c[4], 1, 2147483647);
+    NET.wt = netOwn(WVT, c[5]) ? c[5] : '';
     netAt(c[1], () => GM.nextWave());
   },
   cl(c) {
@@ -64888,11 +66384,12 @@ function netSnap(t) {
     NETST.forEach((k, i) => e[k] > 0 && q.push(i, netR(e[k], 10)));
     L.push(q);
   }
-  netEmit('ev', { i: NET.sid, s: (NET.snS = (NET.snS || 0) + 1), t: netR(now), w: wave, b: NET.dgS || 0, e: L, B: B && B.hp > 0 ? [B.ph, B.poise, ...(B.caps == null ? [] : [B.caps])] : 0 });
+  netEmit('ev', { i: NET.sid, s: (NET.snS = (NET.snS || 0) + 1), t: netR(now), w: wave, b: NET.dgS || 0, e: L, B: B && B.hp > 0 ? [B.ph, B.poise, ...(B.caps == null ? [] : [B.caps])] : 0, V: wvOut() });
 }
 NET.snIn = (d) => {
   if (!NET.play || !(d.s > NET.snL) || !Array.isArray(d.e) || run !== 'play') return;
   NET.snL = d.s;
+  if (d.w === wave) netTry(() => wvSync(d.V));
   const t = netN(d.t, 0, 1e12),
     b = netN(d.b, 0, 1e12);
   while (NET.pend.length && NET.pend[0].s <= b) NET.pend.shift();
@@ -65017,7 +66514,7 @@ const netCard = (q) => {
   const S = netOwn(STAVES, q.w) && (STAVES[q.w].h || 'mage') === q.h ? q.w : HEROS[q.h].staff,
     hat = netOwn(HATS, q.a) && (HATS[q.a].h || 'mage') === q.h ? q.a : HEROS[q.h].hat;
   NET.card = { h: q.h, l: q.l.slice(), w: S, a: hat, rd: q.rd ? 1 : 0, n: Number.isFinite(q.n) ? clamp(q.n, 0, 1e11) : 0 };
-  if (NET.ix && Array.isArray(q.o)) NET.opt = [q.o[0] === 'adv' || netOwn(LEVELS, q.o[0]) ? q.o[0] : 'adv', [0, 1, 2].includes(q.o[1]) ? q.o[1] : 0];
+  if (NET.ix && Array.isArray(q.o)) NET.opt = [q.o[0] === 'adv' || netOwn(LEVELS, q.o[0]) ? q.o[0] : 'adv', [0, 1, 2].includes(q.o[1]) ? q.o[1] : 0, [0, 1, 2, 3, 4, 5].includes(q.o[2]) ? q.o[2] : 0];
 };
 function netAlly(s) {
   const A = NET.A,
@@ -65235,7 +66732,7 @@ function netLobby() {
 function netBack() {
   if (!NET.room) return false;
   const v = vis_();
-  if (v === 'hero' || v === 'load') {
+  if (v === 'hero' || v === 'load' || ((v === 'rune' || v === 'eqp') && !NETS)) {
     netLobby();
     return true;
   }
@@ -65306,6 +66803,23 @@ function netLobbyUI(all) {
     b.setAttribute('aria-pressed', b.dataset.v === '102'[o[1]]);
     b.disabled = !host;
   }
+  // 尋寶：選史萊姆關時出現等級列
+  const lt = netLt(),
+    E = $('lloot');
+  E.hidden = o[0] !== 'slime';
+  $('lgr').hidden = $('lrn').hidden = !lt;
+  if (E.children.length < 2)
+    for (let i = 0; i <= 5; i++) {
+      const b = document.createElement('button');
+      b.dataset.v = i;
+      b.textContent = i ? ROMAN[i - 1] : '原版';
+      E.append(b);
+    }
+  for (const b of E.querySelectorAll('button')) {
+    b.setAttribute('aria-pressed', +b.dataset.v === lt);
+    b.classList.toggle('lk', host && +b.dataset.v > LTX.max);
+    b.disabled = !host || +b.dataset.v > LTX.max;
+  }
   const g = $('lgo');
   if (host) {
     g.textContent = on && NET.card && NET.card.rd ? '開始' : on ? '等待隊友準備' : '等待隊友加入';
@@ -65314,6 +66828,7 @@ function netLobbyUI(all) {
     g.textContent = NET.rdy ? '取消準備' : '準備';
     g.disabled = !on;
   }
+  $('lnote').hidden = !E.hidden;
   $('lnote').textContent = host ? '由你選擇關卡與難度' : '由主機選擇關卡與難度';
 }
 // menuInit() 呼叫
@@ -65358,6 +66873,23 @@ function netMenu() {
     if (NET.ix) NET.rdy = 0;
     GM.openLoad('net');
   });
+  on('lgr', () => {
+    if (NET.ix) NET.rdy = 0;
+    lootGearOpen('net');
+  });
+  on('lrn', () => {
+    if (NET.ix) NET.rdy = 0;
+    lootRuneOpen('net');
+  });
+  $('lloot').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (!b || b.disabled || NET.ix) return;
+    SND.pick(true);
+    LTX.lv = +b.dataset.v;
+    lootSave();
+    NET.dirty = 1;
+    netLobbyUI();
+  };
   $('lmode').onclick = (e) => {
     const b = e.target.closest('button');
     if (!b || NET.ix) return;
@@ -65417,6 +66949,8 @@ function netMenu() {
   function reset() {
     const staff = ADV ? ADV.staff : recH().staff;
     gearApply(staff);
+    lootCfg();
+    LOOT.D = [];
     aimOff();
     $('wrap').classList.remove('dead');
     evs = [];
@@ -65440,7 +66974,9 @@ function netMenu() {
     setSlimeRamp(0, 0, 0);
     FX.zoom(1);
     FX.dim(0);
+    WVO = null;
     P = P0(staff);
+    if (LOOT.st) lootPerks();
     LOAD.forEach((k) => {
       P.cd[k] = 0;
     });
@@ -65725,7 +67261,7 @@ function netMenu() {
       if (s && s.hp > 0 && !h.proj) {
         if (s === B) {
           if (!NETG) poiseUp(); // 隊友端：由主機計算
-        } else {
+        } else if (!wvFirm(s)) {
           s.stun = now + 1500;
           push(s, a, 190);
           say(s.x, s.y, 36, '暈眩', '#ffe48a');
@@ -65779,11 +67315,13 @@ function netMenu() {
     iceParry(perf);
     vpParry(perf, h);
     if (HARD) hdParry(perf, h);
+    wvParry(perf, h);
     if (LEVELS[LV].onParry) LEVELS[LV].onParry(perf, h);
   };
   self.foeHurt = (h) => {
     iceHurt(h);
     vpHurt(h);
+    wvHurt(h);
     if (LEVELS[LV].onHurt) LEVELS[LV].onHurt(h);
   };
   function take(h) {
@@ -65830,7 +67368,7 @@ function netMenu() {
     hurt(h.dmg * foeMul(s) * khLow(s) * (isKn() ? khArmor() : isAr() ? AR.armor() : 1) * gzArmor());
   }
   function hurt(d, soft) {
-    d = Math.max(1, Math.round(d * (easy ? CFG.easyDmg : CFG.hardDmg * (HARD ? HDV.dmg : 1))));
+    d = Math.max(1, Math.round(d * lootHurt() * (easy ? CFG.easyDmg : CFG.hardDmg * (HARD ? HDV.dmg : 1))));
     P.hp = Math.max(0, P.hp - d);
     if (!soft) P.flash = 1;
     if (P.hp <= 0) NETON ? netDown() : lose();
@@ -65844,6 +67382,9 @@ function netMenu() {
     show(null);
     paused = false;
     run = 'play';
+    LOOT.on = ADV || LV !== 'slime' ? 0 : NETS ? NETS.lt || 0 : lootLv();
+    LOOT.got = [];
+    LOOT.fresh.clear();
     reset();
     if (ADV) advCarry();
     $('top').firstElementChild.textContent = LEVELS[LV].boss;
@@ -65859,20 +67400,22 @@ function netMenu() {
     if (NETON && !netWave()) return;
     wave++;
     grp = 0;
+    wvInit(NETON ? NET.wt : wvPick(wave));
     if (wave > LEVELS[LV].waves.length) {
       phase = 'fight';
       SND.music(1);
       NETON ? netBoss() : boss();
       return;
     }
-    caption(LEVELS[LV].waves[wave - 1].n, LEVELS[LV].tips[wave - 1], '#ffd27a');
+    if (WVO) caption(LEVELS[LV].waves[wave - 1].n + '・' + WVT[WVO.k].n, WVT[WVO.k].d, WVT[WVO.k].c);
+    else caption(LEVELS[LV].waves[wave - 1].n, LEVELS[LV].tips[wave - 1], '#ffd27a');
     after(700, () => {
       phase = 'fight';
-      if (!NETG) group();
+      if (!NETG) WVO ? wvStart() : group();
     });
   }
   function group() {
-    const L = LEVELS[LV].waves[wave - 1].L[grp++];
+    const L = lootGroup(LEVELS[LV].waves[wave - 1].L[grp++]);
     pendT = now + 1100;
     if (HARD) hdPlan(L, grp - 1, LEVELS[LV].waves[wave - 1].L.length);
     L.forEach((k, i) => spawnAt(k, i, L.length));
@@ -65881,6 +67424,7 @@ function netMenu() {
     if (NETG) return; // 隊友端：等主機通知
     if (advElite()) return advDirector();
     if (phase !== 'fight' || B || now < pendT || wave > LEVELS[LV].waves.length) return;
+    if (WVO) return wvDirector();
     const n = M.filter((e) => e.hp > 0).length,
       pl = M.filter((e) => e.pile).length, // 等著重組的骨堆：清空前要等它們，下一組可以先進場
       L = LEVELS[LV].waves[wave - 1].L;
@@ -65895,11 +67439,13 @@ function netMenu() {
     SH = [];
     HZ = [];
     if (NETS && P.hp <= 0) netRise();
-    const h = Math.min(CFG.hp - P.hp, 25);
+    const h = WVO && WVO.bad ? 0 : Math.min(CFG.hp - P.hp, 25); // 法陣崩毀：不恢復生命
+    WVO = null;
     P.hp += h;
     if (h) say(P.x, P.y, 60 * SC, '+' + h, '#9df26b', 1);
-    caption('波次完成', '選擇強化', '#9df26b');
+    caption('波次完成', lootOn() ? '獲得符文與裝備' : '選擇強化', '#9df26b');
     SND.win();
+    if (lootOn()) return lootMine(lootClear), after(1700, lootWave);
     after(1500, perkScreen);
   }
   function perkScreen(ch, title) {
@@ -65937,7 +67483,7 @@ function netMenu() {
     show('perk');
   }
   function takePerk(k) {
-    if (phase !== 'perk' || !choices.includes(k)) return;
+    if (phase !== 'perk' || lootOn() || !choices.includes(k)) return;
     P.perks.push(k);
     SND.hand(3);
     show(null);
@@ -65977,6 +67523,7 @@ function netMenu() {
       return;
     }
     SND.melt();
+    if (lootOn()) after(1700, () => lootMine(() => lootWin(x0, B ? B.y + 20 : 0)));
     fx(1800, (k) => {
       if (!B) return;
       B.sy = 1 - 0.82 * ease.io(k);
@@ -66150,11 +67697,11 @@ function netMenu() {
     let best = 0;
     try {
       best = +STO.getItem(bestKey(LV)) || 0;
-      if (w && (!best || T < best)) STO.setItem(bestKey(LV), T.toFixed(1));
+      if (w && !lootOn() && (!best || T < best)) STO.setItem(bestKey(LV), T.toFixed(1));
     } catch (e) {}
     const f = mmss,
       n = stat.perf + stat.block + stat.hit;
-    endUI({
+    endUI(lootOver(w, {
       h: w ? LEVELS[LV].win : '挑戰失敗',
       p: w ? (best && T >= best ? `最佳時間 ${f(best)}` : '最佳紀錄更新') : `止步於${B ? '首領' : LEVELS[LV].waves[Math.max(0, wave - 1)].n}`,
       rows: [
@@ -66167,7 +67714,7 @@ function netMenu() {
       ],
       go: ['再次挑戰', begin],
       alt: [HW('更換法術'), () => openLoad('solo')],
-    });
+    }));
   }
   // 結束與小結共用：h 標題、p 副標、rows 數字、perks 強化、at 路線進度、go 主按鈕、alt 次按鈕（有 alt 才有「回標題」）
   function endUI(o) {
@@ -66534,8 +68081,11 @@ function netMenu() {
       khStep(s);
       if (NETON) netAlly(s);
       hazards(s);
+      wvUpd(s);
       director();
     }
+    wvView();
+    lootStep(s);
     aimView();
     FX.guard(HZ.length || calm() ? 1 : 0);
     draw(s);
@@ -66676,6 +68226,7 @@ function netMenu() {
         if (!q.n && now - q.t0 > 900 && now - q.t0 < 4500) T('格擋可加速充能', cx, cy - R - 9 * U, 14 * U, '#dcc4ff');
       }
       iceHud(g, px, py, u, U);
+      wvHud(g, pj, U, T);
       if (NETON) netHud(g, pj, u, U, T);
       if (danger()) T('危險！', px, py - 42 * u, 17 * U, '#ff6a78');
       for (const e of M) {
@@ -66715,8 +68266,8 @@ function netMenu() {
           }
         }
         if (e !== B && !e.ghost && !e.hidden && now > e.born + 400) {
-          const w = (e.af ? 54 : 32) * U,
-            h = (e.af ? 7 : 5) * U,
+          const w = (e.af || KIND[e.kind].el ? 54 : 32) * U,
+            h = (e.af || KIND[e.kind].el ? 7 : 5) * U,
             Y = y + 1 * U;
           g.fillStyle = '#0a0714';
           g.fillRect(x - w / 2 - 2, Y - 2, w + 4, h + 4);
@@ -66919,7 +68470,7 @@ function netMenu() {
     g.strokeStyle = '#ffd23a';
     g.lineWidth = 2 * U;
     g.strokeRect(x - w / 2 - 1, Y - 1, w + 2, h + 2);
-    const s = HARD ? hdName(e) : '精英・' + e.name,
+    const s = hdName(e),
       z = 11 * U;
     g.font = `900 ${z}px "Noto Sans TC",sans-serif`;
     g.textAlign = 'center';
@@ -67037,7 +68588,7 @@ function netMenu() {
   }
 
   // ================= 畫面大小與選單 =================
-  const SCR = ['net', 'lob', 'title', 'hero', 'load', 'perk', 'pz', 'end', 'solo', 'ward', 'help', 'fork'];
+  const SCR = ['net', 'lob', 'title', 'hero', 'load', 'perk', 'pz', 'end', 'solo', 'ward', 'help', 'fork', 'rune', 'eqp', 'ltsel'];
   function show(id) {
     SCR.forEach((k) => {
       $(k).hidden = k !== id;
@@ -67075,6 +68626,8 @@ function netMenu() {
       G.dataset.h = HERO;
     }
     $('lback').hidden = $('lhero').hidden = sw;
+    LOOT.mode = mode;
+    lootMenu();
     $('lhero').replaceChildren(uiFace(HERO), document.createElement('span'));
     $('lhero').lastChild.innerHTML = `<b>${HEROS[HERO].n}</b>更換角色`;
     if (run === 'play' && !sw) {
@@ -67295,7 +68848,7 @@ function netMenu() {
     row.hidden = !K.length;
     row.classList.toggle('many', K.length > 6);
     if (!K.length) {
-      tx.textContent = '尚未獲得強化。每完成一個波次可選擇 1 個。';
+      tx.textContent = lootOn() ? '尚未鑲嵌符文。每完成一個波次可更換符文。' : '尚未獲得強化。每完成一個波次可選擇 1 個。';
       return;
     }
     for (const k of K) {
@@ -67315,8 +68868,9 @@ function netMenu() {
     if (!PERKS[sel].m || sel === 'echo') return;
     tx.append(document.createElement('br'));
     for (const j of LOAD) {
+      if (!rsOk(sel, j)) continue;
       const q = document.createElement('span');
-      q.append(icon(j), MUT.say(sel, j, n));
+      q.append(icon(j), MUT.say(sel, j, lvS(sel, { k: j })));
       tx.append(q);
     }
   }
