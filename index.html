@@ -6,7 +6,7 @@
     <title>星杖巫師・俯視版</title>
     <meta
       name="description"
-      content="俯視角、即時動作的 HD-2D 像素風動作遊戲，橫屏手機與鍵盤滑鼠都能玩。可選法師（四系法術）、騎士（近戰斬擊與盾反）、弓箭手（箭術、毒術、陷阱、獵靈）。走位、格擋、衝刺並施放技能，不同系先後命中會融合。白、金光圈可以格擋，紅色範圍要離開。每波可選一次強化。六關可單獨練習或串成冒險：史萊姆、骷髏騎士、沼澤的腐沼蟾后、冰霜女巫、火山的熔心巨像、吸血鬼伯爵。支援兩支手機以房間代碼雙人連線闖關。"
+      content="俯視角、即時動作的 HD-2D 像素風動作遊戲，橫屏手機與鍵盤滑鼠都能玩。可選法師（四系法術）、騎士（近戰斬擊與盾反）、弓箭手（箭術、毒術、陷阱、獵靈）。走位、格擋、衝刺並施放技能，不同系先後命中會融合。白、金光圈可格擋，紅色範圍須離開。單關設有尋寶等級，掉落裝備與符文，波次包含決鬥、守點、奪寶等目標；冒險於完成波次時選擇 1 個強化。六關可單獨練習或串成冒險：史萊姆、骷髏騎士、沼澤的腐沼蟾后、冰霜女巫、火山的熔心巨像、吸血鬼伯爵。支援兩支手機以房間代碼雙人連線闖關。"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3152,7 +3152,7 @@
         <div id="lvl"></div>
       </section>
       <section class="scr" id="ltsel" hidden>
-        <header><button class="px back" id="ltback">返回</button><h2>史萊姆・選擇等級</h2></header>
+        <header><button class="px back" id="ltback">返回</button><h2 id="lth">選擇等級</h2></header>
         <div id="ltlv"></div>
         <div id="ltfoot"><p id="lttx"></p><button class="big" id="ltgo">下一步</button></div>
       </section>
@@ -3384,7 +3384,7 @@
 // 用法和 localStorage 一樣（STO.getItem／setItem／removeItem）。
 // 每次寫入同時進：記憶體、localStorage、以及玩家自己的 Claude 帳號（artifact 的 db，路徑 data/users/<id>/save，只有本人讀得到）。
 // 開啟遊戲時把帳號裡的和本機的合併：戰績取聯集與最大值、最佳時間取最快、其他取較新的。
-const SKEY = { rec: 'starstaff-top-rec', adv: 'starstaff-top-adv', meta: 'starstaff-meta' };
+const SKEY = { rec: 'starstaff-top-rec', adv: 'starstaff-top-adv', meta: 'starstaff-meta', loot: 'starstaff-loot' };
 const STO = (() => {
   const mem = {},
     ls = (fn) => {
@@ -3434,6 +3434,11 @@ const STO = (() => {
     for (const k of ['win', 'got']) o[k] = Object.assign({}, a[k], b[k]);
     return o;
   }
+  // 尋寶存檔：物品編號只增不減，編號大的＝累積較多，保留那一份；相同時取較新的。已開放等級取最大值
+  function mixLoot(a, b, newer) {
+    const d = (+a.id || 0) - (+b.id || 0);
+    return Object.assign({}, d ? (d > 0 ? a : b) : newer, { max: Math.max(+a.max || 1, +b.max || 1) });
+  }
   function mix(kv) {
     let ch = false;
     for (const k of new Set([...keys(), ...Object.keys(kv)])) {
@@ -3448,6 +3453,7 @@ const STO = (() => {
       const a = parse(v),
         b = parse(c.s);
       if (k === SKEY.rec && a && b) s = JSON.stringify(mixRec(a, b, (+b.pick || 0) > (+a.pick || 0) || (!a.pick && !b.pick && c.t > t) ? b : a));
+      else if (k === SKEY.loot && a && b) s = JSON.stringify(mixLoot(a, b, c.t > t ? b : a));
       else if (/-best$/.test(k) && +a > 0 && +b > 0) s = String(Math.min(+a, +b));
       if (s !== v) put(k, s, Math.max(c.t, t));
       if (s !== c.s) ch = true;
@@ -4308,7 +4314,7 @@ function drawMob(e) {
         }
     });
     if (e.kind === 'wvlord') wvCrown(x, y - ry * 0.9, rx * 0.5, ry * 0.5);
-    if (e.kind === 'hard' || e.kind === 'wvduel') {
+    if (e.kind === 'hard' || e.wvr === 'duel') {
       const t = y - ry * 0.74,
         R = ST;
       ART.poly(
@@ -4336,7 +4342,7 @@ function drawMob(e) {
       );
       ART.line(x - rx * 0.1, t - ry * 0.58, x - rx * 0.1, t + 1, 2, GO, 0.7);
       for (let i = -2; i <= 2; i++) ART.px(x + i * rx * 0.42, t + 2, GO[3]);
-      if (e.kind === 'wvduel') wvCrown(x - rx * 0.05, t - ry * 0.46, rx * 0.5, ry * 0.46);
+      if (e.wvr === 'duel') wvCrown(x - rx * 0.05, t - ry * 0.46, rx * 0.5, ry * 0.46);
       else ART.line(x - rx * 0.1, t - ry * 0.58, x + rx * 0.34, t - ry * 1.0, 3, RD, 0.8);
     }
     if (e.kind === 'acid') {
@@ -4832,7 +4838,7 @@ const say = (x, y, z, s, c, big) => {
 };
 const lv = (k) => P.perks.reduce((n, q) => n + (q === k), 0), // 強化等級：P.perks 可以重複，0＝沒有、1、2
   has = (k) => lv(k) > 0,
-  foes = () => M.filter((e) => e.hp > 0 && !e.gone && !e.hidden && now > e.born + 450),
+  foes = () => M.filter((e) => e.hp > 0 && !e.gone && !e.hidden && !(e.dz > now) && now > e.born + 450),
   near = (x, y, r = 1e9, not) => {
     let b = null,
       q = r;
@@ -11075,7 +11081,7 @@ function ctlRes(e) {
   const gone = Math.max(0, now - (e.ctT || 0) - CTL.wait) / 1000,
     ad = Math.max(0, (e.ctA || 0) - gone * CTL.fade),
     i = ADV ? ADV.i : Math.max(0, ROUTE.indexOf(LV)),
-    base = Math.min(CTL.base, i * CTL.lv + Math.max(0, wave - 1) * CTL.wave + (ctlHeavy[e.kind] ? CTL.heavy : 0) + (e.elite ? CTL.elite : 0));
+    base = Math.min(CTL.base, i * CTL.lv + Math.max(0, wave - 1) * CTL.wave + (ctlHeavy[e.wvk || e.kind] ? CTL.heavy : 0) + (e.elite ? CTL.elite : 0));
   return [Math.min(CTL.max, base + ad), ad];
 }
 // 回傳效果倍率，並累積適應值 add
@@ -11110,7 +11116,9 @@ for (const k of ['wind', 'heat', 'light']) {
 function spawn(kind, x, y) {
   const K = KIND[kind];
   const e = {
-    kind,
+    kind: K.as || kind, // 波次目標借用原有敵人的種類，自己的代號放在 wvk
+    wvk: K.wr ? kind : '',
+    wvr: K.wr || '',
     name: K.name,
     elite: advElite() || !!K.el, // 岔路精英戰的小怪、波次目標：金名牌
     x,
@@ -11292,10 +11300,11 @@ function mobsRun(s, L) {
       continue;
     }
     lureMob(e); // 組合「殘影」：小怪以為玩家還在殘影那裡
-    const f = KIND[e.kind].step || mobStd;
+    const f = mobStep(e);
     HARD ? hdMob(e, s, NETON ? (a, b) => netStep(a, b, f) : f) : NETON ? netStep(e, s, f) : f(e, s);
   }
 }
+const mobStep = (e) => wvK(e).step || KIND[e.kind].step || mobStd;
 // 沒寫 step 的小怪（史萊姆關）
 function mobStd(e, s) {
   const j = Math.sin(e.jig * 22) * e.jig * 0.16,
@@ -11325,8 +11334,8 @@ function mobStd(e, s) {
     if (e.kind === 'mini') go(D > 60 ? 1 : 0.1, D > 60 ? 0.25 : 0.8);
     if (e.kind === 'hard') go(D > 46 ? 1 : 0, 0.15);
     if (e.kind === 'acid') go(D > 200 ? 1 : D < 125 ? -1 : 0, 0.6);
-    if (e.kind === 'wvduel') go(D > 62 ? 1 : 0, 0.3);
-    if (e.kind === 'wvsap') go(D > 14 ? 1 : 0, 0);
+    if (e.wvr === 'duel') go(D > 62 ? 1 : 0, 0.3);
+    if (e.wvr === 'sap') go(D > 14 ? 1 : 0, 0);
     if (e.kind === 'wvlord') go(D < 165 ? -0.9 : D > 250 ? 0.7 : 0, 0.5);
     if (e.kind === 'heal') go(D < 140 ? -0.8 : D > 230 ? 0.8 : 0, 0.4);
     e.x += vx * sp * s * (0.4 + b);
@@ -11339,7 +11348,7 @@ function mobStd(e, s) {
       e.st = 'move';
       e.z = 0;
       e.skew = 0;
-      e.t = now + (e.cmb ? 220 : rnd(1300, 2300) * (KIND[e.kind].q || 1) * (e.kind === 'wvduel' && WVO && WVO.rg ? WVV.duel.rest : 1));
+      e.t = now + (e.cmb ? 220 : rnd(1300, 2300) * (KIND[e.kind].q || 1) * (e.wvr === 'duel' && WVO && WVO.rg ? WVV.duel.rest : 1));
     } else {
       const q = h.t - now;
       if (e.leap && q < 230 && q > 0) {
@@ -11374,7 +11383,7 @@ function mobStd(e, s) {
     }
   walls(e);
 }
-const busy = () => (NETX && NETX.rp ? 0 : M.filter((e) => e.st === 'atk' && e !== B && e.kind !== 'wvsap').length);
+const busy = () => (NETX && NETX.rp ? 0 : M.filter((e) => e.st === 'atk' && e !== B && e.wvr !== 'sap' && e.wvr !== 'tot').length);
 function attack(e, D, a) {
   // 魔王出招中或正要出招時，小怪先等著，格擋節奏才不會撞在一起
   if (B && (B.mv || now >= B.t) && e.kind !== 'heal') {
@@ -11397,11 +11406,11 @@ function attack(e, D, a) {
     });
     return;
   }
-  if (busy() > 1 && e.kind !== 'wvsap') {
+  if (busy() > 1 && e.wvr !== 'sap' && e.wvr !== 'tot') {
     e.t = now + 420;
     return;
   }
-  if (KIND[e.kind].act) return KIND[e.kind].act(e, D, a);
+  if (wvK(e).act) return wvK(e).act(e, D, a);
   if (e.kind === 'acid' || e.kind === 'wvlord') {
     if (D > 300) {
       e.t = now + 500;
@@ -12087,7 +12096,11 @@ function phaseUp() {
 }
 
 // ================= 繪製 =================
+const wvK = (e) => KIND[e.wvk || e.kind]; // 波次目標自己的資料
 function drawFoe(e) {
+  e.wvr ? wvDraw(e, drawFoe0) : drawFoe0(e);
+}
+function drawFoe0(e) {
   if (LEVELS[LV].draw) return LEVELS[LV].draw(e);
   const y = e.y * FY - e.z,
     S_ = Math.max(0.3, 1 - e.z / 260),
@@ -12153,19 +12166,19 @@ KIND.boss = {
 </script>
     <script>
 'use strict';
-// ================= 尋寶試作：史萊姆單關的等級、符文、裝備 =================
-// 只在史萊姆關（單人單關、雙人單關）選擇等級 Ⅰ～Ⅴ 時生效（lootOn）；等級 0＝原版，流程與三選一完全不變。冒險與其他關卡一律不受影響。
+// ================= 尋寶：單關的等級、符文、裝備 =================
+// 在單關（單人、雙人）選擇等級 Ⅰ～Ⅴ 時生效（lootOn）；等級 0＝原版，流程與三選一完全不變。冒險不受影響。
 // 雙人：等級由主機決定（NETS.lt）；掉落、符文、裝備、存檔各自獨立，傷害由各自的手機計算，P.rl 只傳給對方重播畫面用。
 // 符文＝原本六種「法術變化」強化，只作用在鑲嵌的那一招；裝備的傳奇效果＝其餘強化。兩者在 lootApply 寫進 P.perks，效果沿用原本的程式。
 // 每招 3 孔，同種符文可疊加、也可鑲在不同招式。P.rl＝{招式: {符文種類: 強度}}（強度依 LTC.stk 遞減），P.rv＝{招式: 傷害 %}
 // 變化的等級一律用 lvS(種類, c)、MUT.vs(c, 種類, …) 讀，才不會混到別招；lv() 只看「有沒有」（組合、暫停頁）
 const LTL = [
-    null, // hp、atk＝敵人生命與攻擊倍率，il＝裝備等級，w＝裝備稀有度權重，r2＝符文為 2 級的機率，add＝每組多出的敵人
-    { hp: 1, atk: 0.9, il: 1, w: [50, 34, 13, 3, 0], r2: 0.05, add: [] },
-    { hp: 1.6, atk: 1.2, il: 3, w: [38, 36, 20, 5, 1], r2: 0.12, add: [] },
-    { hp: 2.5, atk: 1.45, il: 5, w: [26, 34, 28, 10, 2], r2: 0.2, add: ['mini'] },
-    { hp: 3.9, atk: 1.8, il: 6, w: [16, 31, 34, 15, 4], r2: 0.3, add: ['mini'] },
-    { hp: 5.8, atk: 2.2, il: 8, w: [8, 26, 38, 21, 7], r2: 0.4, add: ['mini', 'acid'] },
+    null, // hp、atk＝敵人生命與攻擊倍率，il＝裝備等級，w＝裝備稀有度權重，r2＝符文為 2 級的機率，add＝每組多出幾名敵人（種類見 WVP 的 add）
+    { hp: 1, atk: 0.9, il: 1, w: [50, 34, 13, 3, 0], r2: 0.05, add: 0 },
+    { hp: 1.6, atk: 1.2, il: 3, w: [38, 36, 20, 5, 1], r2: 0.12, add: 0 },
+    { hp: 2.5, atk: 1.45, il: 5, w: [26, 34, 28, 10, 2], r2: 0.2, add: 1 },
+    { hp: 3.9, atk: 1.8, il: 6, w: [16, 31, 34, 15, 4], r2: 0.3, add: 1 },
+    { hp: 5.8, atk: 2.2, il: 8, w: [8, 26, 38, 21, 7], r2: 0.4, add: 2 },
   ],
   LTC = { drop: 0.07, rune: 0.4, pick: 42, bagG: 40, bagR: 60, pity: 40, sal: [1, 3, 8, 20, 60], salR: [3, 12], up: [5, 10, 20, 35, 60], upK: 0.05, sock: 3, big: 15, stk: [1, 0.7, 0.5] },
   LTR = [
@@ -12235,8 +12248,8 @@ const lootSave = () => {
     return h;
   },
   lootLv = () => (LTX || lootLoad()).lv,
-  lootPick = () => LV === 'slime' && lootLv() > 0, // 選單：這一關會用到裝備
-  lootOn = () => !!LOOT.on && !ADV && LV === 'slime' && run !== 'title',
+  lootPick = () => lootLv() > 0, // 選單：這一關會用到裝備
+  lootOn = () => !!LOOT.on && !ADV && run !== 'title',
   lootMine = (fn) => (NETON ? netMine(fn) : fn()), // 雙人：掉落一律用自己的角色與亂數，不可動用兩端共用的種子
   lootT = () => LTL[LOOT.on] || LTL[1],
   rsPt = (key, k) => (P.rl[k] && P.rl[k][key]) || 0, // 這一招的符文強度：1 級＝1、2 級＝2，疊加遞減
@@ -12308,7 +12321,7 @@ const lootBig = (k) => (P.rl ? Math.round(Math.max(0, rsPt('giant', k) - 2) * LT
   lootDmg = (e) => (LOOT.st ? (1 + LOOT.st.al / 100) * (e === B ? 1 + LOOT.st.bs / 100 : 1) : 1), // dmg()：所有傷害
   lootSkill = (k, el, fu) => (LOOT.st ? (1 + (LOOT.st.sk + ((P.rv && P.rv[k]) || 0) + lootBig(k)) / 100) * (1 + (LOOT.st.el[el] || 0) / 100) * (fu ? 1 + LOOT.st.fu / 100 : 1) : 1),
   lootHurt = () => (LOOT.st ? 1 - LOOT.st.dr / 100 : 1),
-  lootGroup = (L) => (lootOn() && lootT().add.length ? L.concat(lootT().add) : L);
+  lootGroup = (L) => (lootOn() && lootT().add ? L.concat(WVP[LV].add.slice(0, lootT().add)) : L);
 // ---------- 掉落 ----------
 const lootW = (W) => {
   let r = Math.random() * W.reduce((a, b) => a + b, 0);
@@ -12341,8 +12354,9 @@ function lootPut(it, x, y) {
   LOOT.D.push({ it, x: clamp(x + rnd(-16, 16), -BOUND.x + 12, BOUND.x - 12), y: clamp(y + rnd(-8, 12), BOUND.y0 + 12, BOUND.y1 - 8), t: now, fly: 0 });
 }
 function lootDie(e) {
-  if (!lootOn() || e.cl || e.boomed || e === B) return;
-  const el = KIND[e.kind].el && e.kind !== 'wvsap';
+  if (!lootOn() || e.cl || e.boomed || e === B || e.kind === 'swtad') return; // 沼蚪由首領持續召喚，不掉落
+  if (e.wvr === 'thief') return lootPut(Math.random() < 0.5 ? lootRune(LOOT.on) : lootGear(LOOT.on, 1), e.x, e.y);
+  const el = ['duel', 'lord', 'twin'].includes(e.wvr);
   if (el) lootPut(lootRune(LOOT.on), e.x, e.y);
   if (el || Math.random() < LTC.drop) lootPut(Math.random() < LTC.rune ? lootRune(LOOT.on) : lootGear(LOOT.on), e.x, e.y);
 }
@@ -12640,7 +12654,7 @@ function lootGearUI() {
   G.innerHTML = '';
   const V_ = h.G.filter((g) => !LOOT.tab || g.s === LOOT.tab).sort((a, b) => lootVal(b) - lootVal(a) || b.i - a.i);
   for (const g of V_) G.append(lootCell(g, h.E[g.s] === g.i, g.i === LOOT.sel, (q) => ((LOOT.sel = q.i), lootGearUI())));
-  if (!V_.length) G.innerHTML = '<p>尚未獲得此類裝備。於史萊姆關等級 Ⅰ 以上完成波次或擊敗首領時掉落。</p>';
+  if (!V_.length) G.innerHTML = '<p>尚未獲得此類裝備。於單關等級 Ⅰ 以上完成波次或擊敗首領時掉落。</p>';
   const I = $('eqinfo');
   I.innerHTML = '';
   if (sel) {
@@ -12694,9 +12708,9 @@ function lootGearUI() {
   $('eqdust').textContent = `${HEROS[HERO].n}・背包 ${h.G.length}/${LTC.bagG}・星塵 ${LTX.dust}`;
 }
 // ---------- 等級選擇 ----------
-// 單關選完關卡之後：史萊姆關先選等級，其他關卡直接選角色
+// 單關選完關卡之後：先選等級
 function lootSolo() {
-  if (LV !== 'slime') return uiHero('solo');
+  $('lth').textContent = LEVELS[LV].n + '・選擇等級';
   lootLvUI();
   GM.show('ltsel');
 }
@@ -12813,10 +12827,11 @@ let WVO = null,
   WVB = []; // 這一趟各波的類型；上一趟沒出現的類型這一趟必定出現
 const wvIx = () => Math.max(0, Math.min(1, wave - WVP[LV].from));
 function wvPick(w) {
-  if (!WVP[LV] || w < WVP[LV].from || w > LEVELS[LV].waves.length) return '';
+  const adv = NETS ? NETS.mode === 'adv' : !!ADV; // 冒險維持原本的配置：只有史萊姆關、三種類型
+  if ((adv && LV !== 'slime') || !WVP[LV] || w < WVP[LV].from || w > LEVELS[LV].waves.length) return '';
   const i = w - WVP[LV].from;
   if (!i || !WVB[i]) {
-    const K = Object.keys(WVT),
+    const K = adv ? WVOLD : Object.keys(WVT).filter((k) => k !== 'raid' || lootOn()), // 奪寶只在會掉落寶物時出現
       mix = (L) => L.sort(() => Math.random() - 0.5);
     WVB = mix([...mix(K.filter((k) => !WVB.includes(k))), ...mix(K.filter((k) => WVB.includes(k)))].slice(0, 2));
   }
@@ -12839,6 +12854,7 @@ function wvStart() {
   wvSpawn(L);
   O.g = 1;
   O.next = now + (O.k === 'hunt' ? WVV.hunt.first : WVV.hold.gap);
+  wvStart2();
 }
 const wvClear = () => {
   if (NETON) netSend(['cl', netR(now)]);
@@ -12847,22 +12863,25 @@ const wvClear = () => {
 // director() 交給這裡；只有主機與單人會呼叫
 function wvDirector() {
   const O = WVO,
-    L = M.filter((e) => !e.gone && e.hp > 0);
+    L = M.filter((e) => !e.gone && (e.hp > 0 || e.pile)); // 等著重組的骨堆也算
   if (!O.g || now < O.pend) return;
   if (O.fin) {
     // 潰散、淨化：剩下的敵人依序倒下
     if (!L.length) return wvClear();
     if (now >= O.fin) {
       O.fin = now + 90;
+      L[0].re = 1;
+      L[0].pile = null;
       L[0].hp = 0;
       die(L[0]);
     }
     return;
   }
+  if (wvDirect2(L)) return;
   if (O.k === 'duel') return void (L.length || wvClear());
   if (O.k === 'hunt') {
     const V_ = WVV.hunt;
-    if (!L.some((e) => e.kind === WVP[LV].lord)) return void (O.fin = now + 260);
+    if (!L.some((e) => e.wvr === 'lord')) return void (O.fin = now + 260);
     if (now < O.next) return;
     O.next = now + V_.gap;
     if (L.length - 1 > V_.max - V_.n) return;
@@ -12892,17 +12911,18 @@ function wvUpd(s) {
   const O = WVO;
   if (!O || phase !== 'fight' || run !== 'play') return;
   if (!O.t0) O.t0 = now;
+  wvUpd2(s);
   if (O.k === 'duel' && O.brk && now >= O.brk) {
     O.brk = 0;
     O.st = WVV.duel.st;
-    const e = M.find((q) => q.kind === 'wvduel' && q.hp > 0);
+    const e = M.find((q) => q.wvr === 'duel' && q.hp > 0);
     if (e) {
       FX.ring(e.x, e.y, WVT.duel.c, 60, 420);
       say(e.x, e.y, e.ry + 16, '架勢恢復', WVT.duel.c);
     }
   }
   if (O.k === 'duel' && !O.rg && !NETG) {
-    const e = M.find((q) => q.kind === 'wvduel' && q.hp > 0);
+    const e = M.find((q) => q.wvr === 'duel' && q.hp > 0);
     if (e && e.hp <= e.max * WVV.duel.rage) wvRage(e);
   }
   if (O.k === 'hold' && !NETG) for (const e of M.slice()) if (e.boomed && e.hp > 0) (e.hp = 0), die(e); // 自爆後倒下
@@ -12921,7 +12941,7 @@ function wvUpd(s) {
 }
 const wvEz = () => (easy ? WVV.hold.easy : 1) * WVV.hold.loss[NETON ? 'co' : isKn() ? 'kn' : isAr() ? 'ar' : 'mage'];
 // 位於法陣內、能行動的敵人（蝕陣史萊姆只以自爆損傷法陣）
-const wvIn = () => foes().filter((e) => e.kind !== 'wvsap' && !e.ghost && !e.cl && !(e.stun > now) && Math.hypot(e.x - WVO.q.x, e.y - WVO.q.y) < WVV.hold.R);
+const wvIn = () => foes().filter((e) => e.wvr !== 'sap' && !e.ghost && !e.cl && !(e.stun > now) && Math.hypot(e.x - WVO.q.x, e.y - WVO.q.y) < WVV.hold.R);
 function wvSafe() {
   const { x, y } = WVO.q;
   WVO.won = 1;
@@ -12944,7 +12964,7 @@ function wvBreak() {
 // 小怪以為玩家在法陣中央（沿用組合「殘影」的誘敵）；玩家靠近時改為攻擊玩家
 const wvLure = (e) => {
   const O = WVO;
-  return O && O.k === 'hold' && !O.bad && !O.fin && !O.won && phase === 'fight' && (e.kind === 'wvsap' || ((e.kind === 'mini' || e.kind === 'hard') && !e.hu && D2(e, P) > WVV.hold.see)) ? O.q : null;
+  return O && O.k === 'hold' && !O.bad && !O.fin && !O.won && phase === 'fight' && (e.wvr === 'sap' || (WVP[LV].lure.includes(e.kind) && !e.hu && D2(e, P) > WVV.hold.see)) ? O.q : null;
 };
 // 蝕陣史萊姆：不理會玩家，走到法陣中央後自爆。擊敗或暈眩可中斷
 function wvBomb(e, D) {
@@ -12984,7 +13004,7 @@ function wvBurst(e, hit) {
 }
 // ---------- 決鬥 ----------
 // 架勢存在時不會暈眩：連續斬擊不因一次完美格擋或控場法術中斷
-const wvFirm = (e) => !!e && e.kind === 'wvduel' && !!WVO && WVO.k === 'duel' && !(WVO.brk > now);
+const wvFirm = (e) => !!e && e.wvr === 'duel' && !!WVO && WVO.k === 'duel' && !(WVO.brk > now);
 function wvFirmUp(e) {
   let v = 0;
   if (!NETON) e.hp = e.max = Math.round(e.max * WVV.duel.hp[isKn() ? 'kn' : isAr() ? 'ar' : 'mage']);
@@ -13006,16 +13026,16 @@ function wvRage(e) {
 function wvHurt(h) {
   const O = WVO,
     e = h && h.src;
-  if (NETG || !O || O.k !== 'duel' || !e || e.kind !== 'wvduel' || O.brk || O.st >= WVV.duel.st) return;
+  if (NETG || !O || O.k !== 'duel' || !e || e.wvr !== 'duel' || O.brk || O.st >= WVV.duel.st) return;
   O.st++;
   say(e.x, e.y, e.ry + 22, '架勢 +1', WVT.duel.c, 1);
 }
-const wvTake = (e) => (e.kind !== 'wvduel' || !WVO || WVO.k !== 'duel' ? 1 : WVO.st > 0 ? WVV.duel.cut : WVV.duel.vul);
+const wvTake = (e) => (e.wvr !== 'duel' || !WVO || WVO.k !== 'duel' ? 1 : WVO.st > 0 ? WVV.duel.cut : WVV.duel.vul);
 // foeParry() 呼叫：隊友的格擋也會傳到主機，由主機扣架勢
 function wvParry(perf, h) {
   const O = WVO,
     e = h && h.src;
-  if (NETG || !O || O.k !== 'duel' || !e || e.kind !== 'wvduel' || O.st <= 0) return;
+  if (NETG || !O || O.k !== 'duel' || !e || e.wvr !== 'duel' || O.st <= 0) return;
   const n = Math.min(O.st, perf ? WVV.duel.perf : WVV.duel.block);
   O.st -= n;
   if (O.st > 0) return say(e.x, e.y, e.ry + 22, '架勢 −' + n, WVT.duel.c, 1);
@@ -13036,11 +13056,13 @@ function wvStrike(e, D, a) {
   if (D > 330) return void (e.t = now + 160);
   const fol = e.cmb,
     rg = WVO && WVO.rg,
+    st = wvK(e).st || { n: [440, 620], r: [400, 400, 620], fall: [0.25, 0.45] },
     r = Math.random();
+  e.hs = null;
   e.cmb = 0;
   e.st = 'atk';
   if (D > 84) {
-    if (r < (rg ? 0.45 : 0.25)) return wvFall(e, 3);
+    if (r < st.fall[rg ? 1 : 0]) return wvFall(e, 3, st.c);
     const L = Math.min(D + 30, 280);
     e.leap = 1;
     e.cmb = !fol && Math.random() < (rg ? 0.9 : 0.65) ? 1 : 0;
@@ -13070,7 +13092,8 @@ function wvStrike(e, D, a) {
     return;
   }
   // 連斬：各擊的時刻由第一擊推算，兩端相同；轉向在命中前 240 毫秒停止
-  const G = rg ? [400, 400, 620] : [440, 620];
+  const G = rg ? st.r : st.n;
+  e.hs = [];
   let T = 0;
   for (let i = 0; i <= G.length; i++) {
     const end = i === G.length,
@@ -13094,10 +13117,11 @@ function wvStrike(e, D, a) {
     if (i) h.t0 = T;
     T = h.t;
     e.h = h;
+    e.hs.push(h);
   }
 }
 // 落冠：冠影依序鎖定玩家腳下，落下前 420 毫秒固定位置
-function wvFall(e, n) {
+function wvFall(e, n, c = WVT.duel.c) {
   e.leap = 0;
   for (let i = 0; i < n; i++)
     e.h = strike(e, { k: 'c', x: P.x, y: P.y, r: 40 }, 820 + i * 460, {
@@ -13114,20 +13138,21 @@ function wvFall(e, n) {
       fx: (h) => {
         V.star(h.o.x, h.o.y * FY, 34, 8, GOLD, 200);
         V.sparks(h.o.x, h.o.y, 6, 10, ['#ffffff', '#ffe27a'], { v: 120, up: 60 });
-        FX.ring(h.o.x, h.o.y, WVT.duel.c, 44, 260);
+        FX.ring(h.o.x, h.o.y, c, 44, 260);
         SND.slam();
       },
     });
 }
 // ---------- 連線：快照的 V ----------
-const wvOut = () => (!WVO ? 0 : WVO.k === 'duel' ? [WVO.st, Math.round(WVO.brk), WVO.rg] : WVO.k === 'hold' ? [Math.round(WVO.prog), netR(WVO.hp, 10), WVO.bad] : 0);
+const wvOut = () => (!WVO ? 0 : WVO.k === 'duel' ? [WVO.st, Math.round(WVO.brk), WVO.rg] : WVO.k === 'hold' ? [Math.round(WVO.prog), netR(WVO.hp, 10), WVO.bad] : wvOut2());
 function wvSync(v) {
   const O = WVO;
   if (!O || !Array.isArray(v) || phase !== 'fight') return;
+  wvSync2(v);
   if (O.k === 'duel') {
     const st = netN(v[0], 0, 9),
       b = netN(v[1], 0, 1e12),
-      e = M.find((q) => q.kind === 'wvduel' && q.hp > 0);
+      e = M.find((q) => q.wvr === 'duel' && q.hp > 0);
     if (e && v[2] && !O.rg) wvRage(e);
     if (e && st < O.st && st > 0) say(e.x, e.y, e.ry + 22, '架勢 −' + (O.st - st), WVT.duel.c, 1);
     const hit = b > now && !O.brk;
@@ -13156,10 +13181,11 @@ function wvView() {
     FX.rune('wvs', x, y, WVV.hold.R * ease.out(up), c, { n: 6, a: 0.75 + (hot ? 0.3 * Math.sin(now * 0.02) : 0.1 * Math.sin(now * 0.004)) });
     FX.rune('wvt', x, y, 30 * ease.out(up), '#d8f4ff', { n: 4, a: 0.35 + 0.5 * (O.prog / WVV.hold.ms) });
     FX.light(x, y * FY - 6, 170, c, 0.35 + 0.3 * k);
-    for (const e of M) if (e.kind === 'wvsap' && !e.gone && e.hp > 0) FX.rune('wvb' + e.ph_, e.x, e.y, 26, KIND.wvsap.c, { n: 3, a: 0.7 + 0.3 * Math.sin(now * (e.st === 'atk' ? 0.03 : 0.008)) });
+    for (const e of M) if (e.wvr === 'sap' && !e.gone && e.hp > 0) FX.rune('wvb' + e.ph_, e.x, e.y, 26, KIND.wvsap.c, { n: 3, a: 0.7 + 0.3 * Math.sin(now * (e.st === 'atk' ? 0.03 : 0.008)) });
     return;
   }
-  const e = M.find((q) => !q.gone && q.hp > 0 && KIND[q.kind].el);
+  if (O.k !== 'duel' && O.k !== 'hunt') return;
+  const e = M.find((q) => !q.gone && q.hp > 0 && (q.wvr === 'duel' || q.wvr === 'lord'));
   if (!e) return;
   if (O.k === 'duel') O.st > 0 && FX.rune('wvd', e.x, e.y, 30 + O.st * 3, WVT.duel.c, { n: O.st + 2, a: 0.35 + O.st * 0.12 });
   else FX.rune('wvh', e.x, e.y, 34, WVT.hunt.c, { n: 5, a: 0.8 });
@@ -13180,7 +13206,7 @@ function wvHud(g, pj, U, T) {
     w = 190 * U,
     h = 8 * U,
     C = WVT[O.k].c,
-    e = M.find((q) => !q.gone && q.hp > 0 && KIND[q.kind].el),
+    e = M.find((q) => !q.gone && q.hp > 0 && (q.wvr === 'duel' || q.wvr === 'lord')),
     bar = (k, c, N = 1) => {
       g.fillStyle = '#0a0714';
       g.fillRect(X - w / 2 - 2 * U, Y - 2 * U, w + 4 * U, h + 4 * U);
@@ -13199,14 +13225,19 @@ function wvHud(g, pj, U, T) {
     bar(O.st > 0 ? O.st / WVV.duel.st : clamp((O.brk - now) / WVV.duel.brk), O.st > 0 ? C : '#ffffff', O.st > 0 ? WVV.duel.st : 1);
     at = e;
   } else if (O.k === 'hunt') {
-    s = O.fin || (O.t0 && now - O.t0 > 2500 && !e) ? '獵首完成' : '獵首・史萊姆領主';
+    s = O.fin || (O.t0 && now - O.t0 > 2500 && !e) ? '獵首完成' : '獵首・' + KIND[WVP[LV].lord].name;
     bar(e ? e.hp / e.max : now - O.t0 < 2500 ? 1 : 0, C);
     at = e;
+  } else if (O.k !== 'hold') {
+    const q = wvBar2();
+    s = q[0];
+    bar(q[1], q[2], q[3]);
+    at = q[4];
   } else if (O.bad) s = '法陣崩毀・擊敗所有敵人';
   else {
     s = O.won ? '守點完成' : `守點・剩餘 ${Math.ceil((WVV.hold.ms - O.prog) / 1000)} 秒`;
     bar(O.hp / WVV.hold.hp, O.n > 0 && !O.won ? '#ff6a78' : C);
-    at = O.won ? null : M.find((q) => q.kind === 'wvsap' && !q.gone && q.hp > 0) || O.q;
+    at = O.won ? null : M.find((q) => q.wvr === 'sap' && !q.gone && q.hp > 0) || O.q;
   }
   T(s, X, Y - 8 * U, 15 * U, O.bad ? '#ff8a96' : '#fff4d8');
   if (!at) return;
@@ -19945,15 +19976,31 @@ LEVELS.vamp = {
   col: '#ff6a78',
   waves: [
     {
-      n: '血僕',
+      n: '第一波',
       L: [
         ['thrall', 'thrall', 'vbat'],
         ['thrall', 'thrall', 'vbat', 'vbat'],
+        ['thrall', 'thrall', 'thrall', 'vbat'],
+      ],
+    },
+    {
+      n: '第二波',
+      L: [
+        ['butler', 'thrall', 'thrall'],
+        ['butler', 'vbat', 'vbat', 'thrall'],
+        ['butler', 'butler', 'vbat'],
+      ],
+    },
+    {
+      n: '第三波',
+      L: [
         ['butler', 'thrall', 'thrall', 'vbat'],
+        ['butler', 'butler', 'vbat', 'vbat'],
+        ['butler', 'butler', 'thrall', 'thrall', 'vbat', 'vbat'],
       ],
     },
   ],
-  tips: ['擊敗血僕後，將直接迎戰伯爵。光系法術傷害提升 30%'],
+  tips: ['對血族造成的光系傷害提升 30%', '優先擊落血蝠，再對付血僕長', '擊敗所有血僕後，迎戰伯爵'],
   moves: VMV,
   win: '擊敗吸血鬼伯爵',
   spawn: vampBoss,
@@ -25162,6 +25209,432 @@ LEVELS.swamp = {
 </script>
     <script>
 'use strict';
+// ================= 波次類型（二）：各關的決鬥者與首腦、奪寶、破陣、雙生 =================
+// 決鬥、獵首、守點的流程在 loot.js 之後的 wave.js；這裡登記其他五關的敵人與配置，並加入三種新類型。
+// 各關的目標沿用該關原有敵人：as＝借用的種類（spawn 後 e.kind 是它，走路、出招、繪圖都沿用），wr＝角色，e.wvk＝自己的代號
+//   duel 決鬥者、lord 首腦、sap 蝕陣者、twin 雙生、thief 竊寶者、tot 召喚陣
+Object.assign(WVV, {
+  raid: { ms: 25000, run: 2400, rest: 1000 }, // 竊寶者逃離前的時間、每次奔逃與停頓的時間
+  rift: { first: 3200, gap: 5200, max: 5, at: [[0, -145], [-112, 152], [112, 152]], R: 80, dmg: 12 }, // 第一次召喚、間隔、召喚陣以外最多幾名、三座的位置、震擊範圍與傷害
+  twin: { ms: 8000, hp: 0.5 }, // 倒地到復甦的時間、復甦後的生命
+});
+Object.assign(WVT, {
+  raid: { n: '奪寶', d: '25 秒內擊敗竊寶者，每名掉落 1 件寶物', c: '#ffc24a' },
+  rift: { n: '破陣', d: '摧毀 3 座召喚陣，其餘敵人隨即潰散', c: '#ff7ad0' },
+  twin: { n: '雙生', d: '首腦倒地 8 秒後復甦，須及時擊敗另一名', c: '#8affc0' },
+});
+const WVOLD = ['duel', 'hunt', 'hold']; // 冒險只使用這三種
+// 建立一名目標：o.sc＝放大倍率
+function wvMake(id, as, wr, n, o = {}) {
+  const K = KIND[as],
+    sc = o.sc || 1;
+  KIND[id] = Object.assign({}, K, { name: n, el: { duel: '決鬥', lord: '首腦', sap: '自爆', twin: '首腦', thief: '寶物' }[wr], as, wr, c: { duel: '#ffd23a', lord: '#d09aff', sap: '#ff6a78', twin: '#8affc0', thief: '#ffc24a' }[wr], r: K.r * Math.sqrt(sc), rx: (K.rx || K.r) * sc, ry: (K.ry || K.r * 1.08) * sc, born: wvBorn }, o);
+  if (wr === 'duel') Object.assign(KIND[id], { step: wvStep, act: wvStrike, v: o.v || 84, q: 0.4 });
+  if (wr === 'sap') Object.assign(KIND[id], { step: wvStep, act: wvBomb, v: 40 });
+  if (wr === 'thief') Object.assign(KIND[id], { step: wvFlee, v: 104 });
+  if (wr !== 'sap' && wr !== 'thief') ctlHeavy[id] = 1;
+}
+function wvBorn(e) {
+  e.re = 1; // 不重組
+  if (e.wvr === 'duel') wvFirmUp(e);
+}
+KIND.wvduel.wr = 'duel';
+KIND.wvlord.wr = 'lord';
+KIND.wvsap.wr = 'sap';
+KIND.wvtot = { name: '召喚陣', el: '目標', wr: 'tot', hp: 330, r: 17, rx: 15, ry: 46, v: 1, c: '#ff7ad0', R: ramp('#2a0a2c #5c1a5e #a03a94 #f07ac8 #ffc0ea #ffffff'), O: KL, step: wvTotem, act: wvPulse, snd: (v) => SND.crack(v), born: wvBorn };
+wvMake('wvtwin', 'hard', 'twin', '雙生硬殼', { hp: 560, sc: 1.2 });
+wvMake('wvthief', 'mini', 'thief', '竊寶史萊姆', { hp: 190, sc: 1.35 });
+// 各關：[目標種類, 名稱, 其他]；s 近戰小兵、r 遠程、h 重裝
+const wvLevel = (lv, s, r, h, D, L, S, W, T, st) => {
+  const id = (k) => 'wv' + k + '_' + lv;
+  wvMake(id('d'), D[0], 'duel', D[1], Object.assign({ hp: 1500, sc: 1.22, st }, D[2]));
+  wvMake(id('l'), L[0], 'lord', L[1], Object.assign({ hp: 600, sc: 1.2 }, L[2]));
+  wvMake(id('s'), S[0], 'sap', S[1], Object.assign({ hp: 180, sc: 1.1 }, S[2]));
+  wvMake(id('w'), W[0], 'twin', W[1], Object.assign({ hp: 560, sc: 1.12 }, W[2]));
+  wvMake(id('t'), T[0], 'thief', T[1], Object.assign({ hp: 190, sc: 1.1 }, T[2]));
+  const d = id('d'),
+    l = id('l'),
+    x = id('s');
+  WVP[lv] = {
+    from: 2,
+    lord: l,
+    sap: x,
+    at: { x: 0, y: 10 },
+    lure: [s, h],
+    add: [s, r],
+    duel: [[d], [d]],
+    hunt: [[l, s, r, s], [l, h, s, r, s]],
+    call: [[s, s], [s, r]],
+    hold: [
+      [[s, s, s], [x, s], [h, s], [x, s, s], [h, x]],
+      [[s, r, s], [x, h], [x, s, s], [h, r], [x, x, s]],
+    ],
+  };
+  wvMore(lv, s, r, h, id('w'), id('t'));
+};
+function wvMore(lv, s, r, h, w, t) {
+  Object.assign(WVP[lv], { raid: [[t, t, t, s, s], [t, t, t, h, r]], rift: [[s, s], [s, r]], twin: [[w, w], [w, w, r]] });
+}
+Object.assign(WVP.slime, { sap: 'wvsap', lure: ['mini', 'hard'], add: ['mini', 'acid'] });
+wvMore('slime', 'mini', 'acid', 'hard', 'wvtwin', 'wvthief');
+// st＝決鬥的節奏：n 連斬間隔、r 激昂後的間隔、fall 落擊機率（平時、激昂）、c 落擊顏色
+wvLevel('knight', 'bone', 'archer', 'guard', ['guard', '守墓劍衛'], ['archer', '骨弓隊長'], ['bone', '爆骨兵'], ['guard', '雙生墓衛'], ['bone', '竊寶骨兵'], { n: [520, 700], r: [480, 480, 700], fall: [0.2, 0.35], c: '#86ecff' });
+wvLevel('swamp', 'swfrog', 'swshroom', 'swgolem', ['swgolem', '古藤鬥士', { v: 76 }], ['swshroom', '菇靈祭司'], ['swtad', '蝕陣沼蚪', { sc: 1.4 }], ['swgolem', '雙生藤儡'], ['swfrog', '竊寶沼蛙'], { n: [640], r: [540, 700], fall: [0.4, 0.6], c: '#cfa8ff' });
+wvLevel('ice', 'wolf', 'wisp', 'golem', ['golem', '霜甲決鬥者', { v: 80 }], ['wisp', '冰靈祭司'], ['wisp', '蝕陣冰靈'], ['golem', '雙生冰衛'], ['wolf', '竊寶霜狼'], { n: [440, 440, 640], r: [420, 420, 420, 640], fall: [0.25, 0.45], c: '#8ad8ff' });
+wvLevel('lava', 'lvnewt', 'lvlamp', 'lvguard', ['lvguard', '黑曜鬥士', { v: 80 }], ['lvlamp', '燈靈祭司'], ['lvworm', '蝕陣熔蟲', { sc: 1.3 }], ['lvguard', '雙生曜衛'], ['lvnewt', '竊寶火蜥'], { n: [480, 680], r: [400, 480, 400, 680], fall: [0.35, 0.55], c: '#ff9a4a' });
+wvLevel('vamp', 'thrall', 'vbat', 'butler', ['thrall', '血月劍客', { v: 96 }], ['butler', '古堡總管'], ['thrall', '血爆僕從'], ['butler', '雙生僕長'], ['vbat', '竊寶血蝠'], { n: [370, 370, 560], r: [360, 360, 360, 360, 580], fall: [0.25, 0.45], c: '#ff6a78' });
+// ---------- 說明文字 ----------
+const wvTx = (k) => {
+  const Q = WVP[LV];
+  return k === 'hunt' ? `擊敗${KIND[Q.lord].name}，其餘敵人隨即潰散` : k === 'hold' ? `守護法陣 30 秒，${KIND[Q.sap].name}自爆時重創法陣` : WVT[k].d;
+};
+// ---------- 移動 ----------
+// 決鬥者、蝕陣者：走近後交給 attack()，出招由 KIND 的 act 決定
+function wvStep(e, s) {
+  const K = wvK(e),
+    sap = e.wvr === 'sap',
+    dx = P.x - e.x,
+    dy = P.y - e.y,
+    D = Math.hypot(dx, dy) || 1,
+    a = Math.atan2(dy, dx);
+  e.sx = e.sy = 1;
+  e.mk = lerp(e.mk || 0, 0, Math.min(1, s * 9));
+  if (run !== 'play' || e.stun > now || e.down > now || now < e.born + 520) {
+    e.st = 'move';
+    e.h = e.rsv = e.hs = null;
+    e.z = Math.max(0, e.z - s * 170);
+    e.t = Math.max(e.t, now + 450);
+    walls(e);
+    return;
+  }
+  if (Math.abs(dx) > 5 && (e.st !== 'atk' || (e.h && !e.h.done && e.h.t - now > 260))) e.face = dx < 0 ? 1 : -1;
+  if (e.st === 'move') {
+    wvGo(e, s, a, sap ? (D > 14 ? 1 : 0) : D > 62 ? 1 : 0, sap ? 0 : 0.3, K.v);
+    if (now >= e.t && P.hp > 0) attack(e, D, a);
+    if (e.st === 'atk' && !NETON) e.act = 1; // 黑曜衛兵的圖：有值＝揮鎚
+    return;
+  }
+  if (e.hs) e.h = e.hs.find((h) => !h.done) || e.hs[e.hs.length - 1]; // 連斬：動作跟著目前這一擊
+  const h = e.h;
+  if (!h || (h.done && now > h.t + 280)) {
+    e.st = 'move';
+    e.h = e.hs = null;
+    e.z = 0;
+    e.t = now + (e.cmb ? 220 : rnd(1300, 2300) * (K.q || 1) * (WVO && WVO.rg && !sap ? WVV.duel.rest : 1));
+  } else {
+    const q = h.t - now;
+    if (e.leap && q < 230 && q > 0) {
+      const k = 1 - q / 230;
+      e.x = lerp(e.x0, h.o.tx, k);
+      e.y = lerp(e.y0, h.o.ty, k);
+      e.z = Math.sin(k * Math.PI) * 20;
+    } else {
+      e.x0 = e.x;
+      e.y0 = e.y;
+      e.z = Math.max(0, e.z - s * 200);
+    }
+  }
+  sepa(e);
+  walls(e);
+}
+function wvGo(e, s, a, f, r, v) {
+  const vx = Math.cos(a) * f - Math.sin(a) * r * e.side,
+    vy = Math.sin(a) * f + Math.cos(a) * r * e.side,
+    l = Math.max(1, Math.hypot(vx, vy)),
+    x = e.x,
+    y = e.y;
+  e.x += (vx / l) * v * s;
+  e.y += (vy / l) * v * s;
+  if (Math.random() < s * 0.35) e.side *= -1;
+  sepa(e);
+  walls(e);
+  const mv = Math.hypot(e.x - x, e.y - y);
+  e.mk = lerp(e.mk || 0, clamp((mv / Math.max(s, 1e-3) / v) * 1.3), Math.min(1, s * 16));
+  e.wk = (e.wk || 0) + mv * 0.19;
+}
+// 竊寶者：遠離玩家，奔逃一段後停頓；不攻擊
+function wvFlee(e, s) {
+  const slime = !KIND[e.kind].step,
+    b = Math.abs(Math.sin(now * 0.009 + e.ph_));
+  e.sx = slime ? 1.1 - b * 0.2 : 1;
+  e.sy = slime ? 0.85 + b * 0.3 : 1;
+  e.t = 1e12;
+  e.mk = lerp(e.mk || 0, 0, Math.min(1, s * 9));
+  if (e.kind === 'vbat') e.z = lerp(e.z, e.stun > now ? 3 : 20 + Math.sin(now * 0.005 + e.ph_) * 4, Math.min(1, s * 6));
+  if (run !== 'play' || e.stun > now || e.down > now || now < e.born + 450) return walls(e);
+  const V_ = WVV.raid,
+    W_ = V_.run + V_.rest,
+    tired = (now + e.ph_ * 700) % W_ > V_.run, // 停頓：兩端由編號推出相同的節奏
+    L = NETON ? [NET.P, NET.A.P].filter((p) => p.hp > 0) : [P];
+  if (tired) {
+    if (Math.random() < s * 6) V.sparks(e.x, e.y, e.ry, 1, ['#ffffff', '#bfe4ff'], { v: 20, up: 40 });
+    return walls(e);
+  }
+  if (now > (e.flT || 0)) {
+    e.flT = now + 220;
+    let best = -1e9;
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * TAU,
+        x = e.x + Math.cos(a) * 70,
+        y = e.y + Math.sin(a) * 70,
+        d = L.length ? Math.min(...L.map((p) => Math.hypot(p.x - x, p.y - y))) : 200,
+        out = Math.max(0, Math.abs(x) - BOUND.x + 40) + Math.max(0, BOUND.y0 + 40 - y) + Math.max(0, y - BOUND.y1 + 36),
+        hit = PILLARS.some((p) => Math.hypot(p.x - x, p.y - y) < p.r + 26) ? 60 : 0,
+        v = Math.min(d, 230) - out * 1.6 - hit + Math.cos(a - (e.flA || 0)) * 22 - Math.hypot(x, y) * 0.12;
+      if (v > best) (best = v), (e.flN = a);
+    }
+    e.flA = e.flN;
+  }
+  e.face = Math.cos(e.flA) < 0 ? 1 : -1;
+  wvGo(e, s, e.flA, 1, 0, wvK(e).v);
+}
+// 召喚陣：固定不動，玩家靠近時發出紅色震擊
+function wvTotem(e, s) {
+  if (e.hx == null) (e.hx = e.x), (e.hy = e.y);
+  e.x = e.hx;
+  e.y = e.hy;
+  e.kx = e.ky = e.z = 0;
+  if (run !== 'play' || e.stun > now || now < e.born + 520) {
+    e.st = 'move';
+    e.h = null;
+    e.t = Math.max(e.t, now + 700);
+    return;
+  }
+  if (e.st === 'atk') {
+    if (!e.h || (e.h.done && now > e.h.t + 250)) (e.st = 'move'), (e.h = null), (e.t = now + rnd(3600, 5000));
+    return;
+  }
+  if (now >= e.t && P.hp > 0) attack(e, D2(e, P), 0);
+}
+function wvPulse(e, D) {
+  const V_ = WVV.rift;
+  if (D > V_.R + 30) return void (e.t = now + 400);
+  e.st = 'atk';
+  e.h = strike(e, { k: 'c', x: e.x, y: e.y, r: V_.R }, 1150, {
+    red: true,
+    dmg: V_.dmg,
+    fx: () => {
+      SND.nova();
+      FX.ring(e.x, e.y, WVT.rift.c, V_.R, 380);
+      V.star(e.x, e.y * FY - 10, 40, 8, KIND.wvtot.R.slice(2), 200);
+    },
+  });
+}
+// ---------- 流程（wave.js 的 wvStart、wvDirector、wvUpd 呼叫） ----------
+const wvPut = (k, x, y, i) => spawnDo(k, x, y, i, NETON ? netSpawnAt(k, x, y, i) : 0),
+  wvAll = (r) => M.filter((e) => e.wvr === r && !e.gone && e.hp > 0);
+function wvStart2() {
+  if (WVO.k !== 'rift') return;
+  const f = Math.random() < 0.5 ? 1 : -1; // 上下翻轉，位置不固定
+  WVV.rift.at.forEach(([x, y], i) => wvPut('wvtot', x, f > 0 ? y : 12 - y, 10 + i));
+  WVO.next = now + WVV.rift.first;
+}
+// 回傳 true＝已處理
+function wvDirect2(L) {
+  const O = WVO;
+  if (O.k === 'raid' || O.k === 'twin') {
+    if (!L.length) wvClear();
+    return true;
+  }
+  if (O.k !== 'rift') return false;
+  const T = wvAll('tot');
+  if (!T.length) return (O.fin = now + 260), true;
+  if (now < O.next) return true;
+  const V_ = WVV.rift;
+  O.next = now + V_.gap;
+  if (L.length - T.length > V_.max - 1) return true;
+  HD.plan = null;
+  const t = pick(T);
+  O.pend = now + 700;
+  pick(WVP[LV].call).forEach((k, i) => {
+    const a = Math.atan2(-t.y, -t.x) + (i ? 0.7 : -0.7);
+    wvPut(k, t.x + Math.cos(a) * 46, t.y + Math.sin(a) * 40, i);
+  });
+  return true;
+}
+function wvUpd2(s) {
+  const O = WVO;
+  if (O.k === 'raid' && O.prog < WVV.raid.ms && now - O.t0 > 1200) {
+    O.prog = Math.min(WVV.raid.ms, O.prog + s * 1000);
+    if (O.prog >= WVV.raid.ms) wvFled();
+  }
+  if (O.k === 'twin' && !NETG) for (const e of wvAll('twin')) if (e.dz && now >= e.dz) wvRise(e);
+}
+// 時限到：竊寶者遁走，不掉落寶物。兩端各自執行
+function wvFled() {
+  const L = wvAll('thief');
+  WVO.prog = WVV.raid.ms;
+  if (!L.length) return;
+  for (const e of L) {
+    e.hp = 0;
+    e.gone = true;
+    FX.ring(e.x, e.y, WVT.raid.c, 46, 360);
+    V.sparks(e.x, e.y, 16, 14, ['#ffffff', '#ffd77a', '#8a6ad0'], { v: 110, up: 90 });
+  }
+  SND.wing();
+  caption('竊寶者遁走', '寶物未能奪回', '#ff8a96');
+}
+// ---------- 雙生 ----------
+// die() 開頭呼叫。回傳 true＝倒地，還沒真的死
+function wvDown(e) {
+  const O = WVO;
+  if (!O || O.k !== 'twin' || e.wvr !== 'twin' || NETG || (NETX && NETX.k === 'a') || phase !== 'fight') return false;
+  const o = wvAll('twin').find((q) => q !== e);
+  if (!o) return false;
+  if (o.dz > now) {
+    // 兩名都倒下：一起擊敗
+    o.dz = o.imm = 0;
+    o.hp = 0;
+    after(1, () => o.gone || die(o));
+    return false;
+  }
+  e.hp = 1;
+  e.burn = e.gust = e.volt = e.holy = 0;
+  wvLay(e, now + WVV.twin.ms);
+  return true;
+}
+function wvLay(e, t) {
+  e.dz = e.imm = t;
+  e.stun = Math.max(e.stun, t);
+  e.warn = e.h = null;
+  SND.slam();
+  say(e.x, e.y, e.ry + 20, '倒地', WVT.twin.c, 2);
+  FX.ring(e.x, e.y, WVT.twin.c, 70, 420);
+}
+function wvRise(e, hp = 1) {
+  e.dz = e.imm = 0;
+  e.stun = 0;
+  if (hp) e.hp = Math.round(e.max * WVV.twin.hp);
+  e.t = now + 900;
+  SND.roar();
+  say(e.x, e.y, e.ry + 20, '復甦', '#ffffff', 2);
+  FX.ring(e.x, e.y, '#ffffff', 80, 460);
+  V.sparks(e.x, e.y, 14, 16, ['#ffffff', WVT.twin.c], { v: 120, up: 110 });
+}
+// ---------- 連線 ----------
+const wvOut2 = () => {
+  if (WVO.k === 'raid') return [Math.round(WVO.prog)];
+  if (WVO.k !== 'twin') return 0;
+  const e = wvAll('twin').find((q) => q.dz > now);
+  return e ? [e.nid, Math.round(e.dz)] : [0, 0];
+};
+function wvSync2(v) {
+  const O = WVO;
+  if (O.k === 'raid' && O.prog < WVV.raid.ms) O.prog = Math.min(WVV.raid.ms - 1, netN(v[0], 0, 1e6));
+  if (O.k === 'raid' && v[0] >= WVV.raid.ms) wvFled();
+  if (O.k !== 'twin') return;
+  const id = v[0],
+    t = netN(v[1], 0, 1e12);
+  for (const e of wvAll('twin'))
+    if (e.nid === id && t > now) e.dz === t || wvLay(e, t);
+    else if (e.dz) wvRise(e, 0);
+}
+// ---------- 繪製 ----------
+// drawFoe() 呼叫：放大、倒地姿勢，並加上王冠或寶物袋
+function wvDraw(e, fn) {
+  const K = wvK(e),
+    y = e.y * FY - e.z,
+    k0 = SCB,
+    b = e.born;
+  if (e.wvr === 'tot') return wvTotDraw(e, y);
+  if (!K.as) return fn(e);
+  SCB *= K.sc || 1;
+  if (e.dz > now) e.born = now - 110; // 倒地：半身沒入地面
+  try {
+    fn(e);
+  } finally {
+    SCB = k0;
+    e.born = b;
+  }
+  if (e.dz > now) {
+    FX.rune('wvz' + e.ph_, e.x, e.y, 34, WVT.twin.c, { n: 4, a: 0.5 + 0.5 * (1 - (e.dz - now) / WVV.twin.ms) });
+    return;
+  }
+  if (now < b + 480) return;
+  const top = y - e.ry * (e.sy || 1);
+  if (e.wvr === 'thief') {
+    // 背上的寶物袋
+    const x = e.x + e.face * e.rx * 0.7,
+      Y = y - e.ry * 0.62;
+    ART.ell(x, Y, 6.5, 6, GO, (u, v) => 0.55 - u * 0.25 - v * 0.3);
+    ART.ell(x, Y - 6.5, 2.6, 2, GO, () => 0.85);
+    ART.line(x - 3, Y - 5, x + 3, Y - 5, 1, RD, 0.7);
+    ART.end(KL);
+    if (((now / 180) | 0) % 3 === 0) ART.glow(x + ((now / 90) % 9) - 4, Y - 3, GOLD[3]);
+    FX.light(x, Y, 60, '#ffd060', 0.45);
+  } else if (e.wvr !== 'sap') {
+    wvCrown(e.x, top + 4, 8, 8);
+    ART.end(KL);
+  }
+}
+function wvTotDraw(e, y) {
+  const R = KIND.wvtot.R,
+    k = ease.out(seg(now, e.born, e.born + 420)),
+    hot = e.st === 'atk' && e.h && !e.h.done ? seg(now, e.h.t0, e.h.t) : 0,
+    up = 7 + Math.sin(now * 0.003 + e.ph_) * 2,
+    x = e.x + (e.flash > 0.5 ? rnd(-1, 1) : 0),
+    Y = y - up,
+    h = 34 * k;
+  ART.shadow(x, y, 12, 0.8);
+  // 底座
+  ART.poly([[x - 12, y], [x - 9, y - 6], [x + 9, y - 6], [x + 12, y]], R, (u) => 0.42 - u * 0.25);
+  // 懸浮的晶柱
+  ART.poly([[x, Y - h - 8], [x + 7, Y - h * 0.62], [x + 5, Y - 5], [x, Y], [x - 5, Y - 5], [x - 7, Y - h * 0.62]], R, (u, a) => 0.3 + (a < x ? 0.34 : 0.1) + (1 - u) * 0.2 + hot * 0.25);
+  ART.end(KL, { flash: e.flash * 0.45 });
+  for (let i = 0; i < 3; i++) {
+    const a = now * 0.0022 + (i * TAU) / 3;
+    ART.glowDisc(x + Math.cos(a) * 14, Y - h * 0.5 + Math.sin(a) * 5, 1.6 + hot, [R[2], R[3], R[5]]);
+  }
+  FX.rune('wvo' + e.ph_, e.x, e.y, 27, WVT.rift.c, { n: 5, a: 0.7 + hot * 0.6 });
+  FX.light(x, Y - 16, 100, WVT.rift.c, 0.45 + hot * 0.5);
+}
+// LEVELS 的 die() 會另外畫一段倒下的動作：放大的目標也要放大
+function wvDead(e, fn) {
+  if (e.wvr === 'tot') return false;
+  const n = ZN.length,
+    sc = e.wvk && wvK(e).sc,
+    r = fn(e);
+  if (sc)
+    for (const z of ZN.slice(n)) {
+      const d = z.draw;
+      z.draw = function () {
+        SCB = sc;
+        try {
+          d.call(z);
+        } finally {
+          SCB = 1;
+        }
+      };
+    }
+  return r;
+}
+// 上方目標列：[文字, 比例, 顏色, 格數, 箭頭指向]
+function wvBar2() {
+  const O = WVO,
+    C = WVT[O.k].c,
+    early = !O.t0 || now - O.t0 < 1800,
+    near_ = (L) => L.slice().sort((a, b) => D2(a, P) - D2(b, P))[0];
+  if (O.k === 'raid') {
+    const L = wvAll('thief'),
+      q = WVV.raid.ms - O.prog;
+    if (!L.length && !early) return [O.prog >= WVV.raid.ms ? '奪寶・擊敗剩餘敵人' : '奪寶完成・擊敗剩餘敵人', 0, C, 1, null];
+    return [`奪寶・剩餘 ${Math.ceil(q / 1000)} 秒`, q / WVV.raid.ms, q < 8000 ? '#ff6a78' : C, 1, near_(L)];
+  }
+  if (O.k === 'rift') {
+    const L = wvAll('tot'),
+      n = early ? 3 : L.length;
+    return [n ? `破陣・剩餘 ${n} 座召喚陣` : '破陣完成', n / 3, C, 3, near_(L)];
+  }
+  const L = wvAll('twin'),
+    d = L.find((e) => e.dz > now),
+    o = L.find((e) => e !== d);
+  if (!d) return [L.length || early ? '雙生・接連擊敗兩名首腦' : '雙生・擊敗剩餘敵人', L.length || early ? 1 : 0, C, 1, null];
+  return [`雙生・${Math.ceil((d.dz - now) / 1000)} 秒後復甦`, (d.dz - now) / WVV.twin.ms, '#ff6a78', 1, o];
+}
+
+</script>
+    <script>
+'use strict';
 // ================= 傷害與狀態 =================
 const calmShake = (v) => FX.shake((calm() ? Math.min(0.4, v * 0.25) : v) * FXO);
 function dmg(e, d, c = '#ffffff', big = 0, dot = 0) {
@@ -25207,9 +25680,10 @@ const addMark = (e, el, k) => {
   }
 };
 function die(e) {
+  if (e.wvr === 'twin' && wvDown(e)) return; // 雙生：先倒地，另一名也倒下才算擊敗
   if (NETON && netDie(e)) return;
   if (e === B) return winB();
-  if (LEVELS[LV].die && LEVELS[LV].die(e)) return; // 骷髏倒成骨堆，還沒真的死
+  if (LEVELS[LV].die && wvDead(e, LEVELS[LV].die)) return; // 骷髏倒成骨堆，還沒真的死
   e.gone = true;
   stat.kill++;
   lootMine(() => lootDie(e));
@@ -38472,7 +38946,7 @@ function hpMul() {
   if (NETS) return netHpMul();
   const N = LEVELS[LV].waves.length,
     end = B || advElite() || wave > N, // 首領與精英戰
-    late = (ADV && ADV.i > 0) || wave > 2 || (end && LV !== 'vamp') ? HPX.late : 1;
+    late = (ADV && ADV.i > 0) || wave > 2 || end ? HPX.late : 1;
   const hd = HARD ? HDV.hp : 1;
   if (!ADV) return late * hd * (lootOn() ? lootT().hp : 1);
   const more = clamp(P.perks.length - (end ? N : Math.max(0, wave - 1)), 0, HPX.perkMax);
@@ -39125,6 +39599,7 @@ function menuInit() {
   // 帳號存檔讀完：更新戰績；還在標題頁就整頁重畫，已經開打就只更新戰績
   STO.onSync = () => {
     recRead();
+    if (LTX) lootLoad(); // 帳號的存檔讀回來了：換成合併後的內容，之後存檔才不會蓋掉
     if (run !== 'title') return recSave();
     if (SCN[STO.getItem('starstaff-top-level')]) GM.scene(STO.getItem('starstaff-top-level'));
     menuTitle();
@@ -63907,7 +64382,7 @@ function hdAfx(e, k, star) {
     caption('精英・' + q.n, q.d, q.c);
   }
 }
-const hdName = (e) => (e.af ? AFX[e.af].n : KIND[e.kind].el || '精英') + '・' + e.name;
+const hdName = (e) => (e.af ? AFX[e.af].n : wvK(e).el || '精英') + '・' + e.name;
 
 // ---------- 傷害 ----------
 // dmg() 呼叫：護盾
@@ -65226,7 +65701,7 @@ async function netOpen(host, code) {
 }
 // 兩端內容（敵人、招式）不同就不能連
 const netSig = () => {
-  const s = ['v5', ...Object.keys(WVT), ...Object.keys(AFX), ...Object.keys(KIND), ...Object.keys(SPELLS), ...Object.keys(PERKS), ...Object.keys(LEVELS).flatMap((l) => Object.keys(LEVELS[l].moves))].join();
+  const s = ['v6', ...Object.keys(WVT), ...Object.keys(AFX), ...Object.keys(KIND), ...Object.keys(SPELLS), ...Object.keys(PERKS), ...Object.keys(LEVELS).flatMap((l) => Object.keys(LEVELS[l].moves))].join();
   let h = 7;
   for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0;
   return h;
@@ -65317,7 +65792,7 @@ const NETI = {
   // 開始：[模式, 關卡, 難度, 時間起點]
   go(c) {
     if (!NET.ix || NET.st !== 'lob' || !(c[1] === 'adv' || c[1] === 'one') || !netOwn(LEVELS, c[2])) return;
-    netBegin(c[1], c[2], netN(c[3], 0, 2), netN(c[4], 0, 1e12), c[1] === 'one' && c[2] === 'slime' ? Math.floor(netN(c[5], 0, 5)) : 0);
+    netBegin(c[1], c[2], netN(c[3], 0, 2), netN(c[4], 0, 1e12), c[1] === 'one' ? Math.floor(netN(c[5], 0, 5)) : 0);
   },
   lv(c) {
     if (!NET.ix || !NETS || !netOwn(LEVELS, c[2])) return;
@@ -65343,8 +65818,8 @@ function netGo() {
   netSend(['go', mode, lv, netDf(), ep, lt]);
   netBegin(mode, lv, netDf(), ep, lt);
 }
-// 尋寶等級：主機＝自己選的，隊友＝主機公布的；不是史萊姆關就是 0
-const netLt = () => (NET.ix ? (NET.opt && NET.opt[0] === 'slime' && NET.opt[2]) || 0 : NET.mode === 'slime' ? lootLv() : 0);
+// 尋寶等級：主機＝自己選的，隊友＝主機公布的；冒險一律為 0
+const netLt = () => (NET.ix ? (NET.opt && NET.opt[0] !== 'adv' && NET.opt[2]) || 0 : NET.mode !== 'adv' ? lootLv() : 0);
 // 對方的符文（只影響重播的畫面）：逐項檢查
 const netRl = (o) => {
   if (!o || typeof o !== 'object') return undefined;
@@ -65455,7 +65930,7 @@ function netHpMul(w = wave) {
   const N = LEVELS[LV].waves.length,
     end = B || w > N,
     i = NETS.mode === 'adv' ? NETS.i : 0,
-    late = i > 0 || w > 2 || (end && LV !== 'vamp') ? HPX.late : 1,
+    late = i > 0 || w > 2 || end ? HPX.late : 1,
     k = late * (NETON ? NETV.hp : 1) * (HARD ? HDV.hp : 1);
   if (NETS.mode !== 'adv') return k * (lootOn() ? lootT().hp : 1);
   return k * (1 + HPX.lv * i) * (1 + HPX.perk * clamp(P.perks.length - (end ? N : Math.max(0, w - 1)), 0, HPX.perkMax));
@@ -65758,7 +66233,7 @@ const NETE = {
         lureSet(e.lur);
       }
       try {
-        (KIND[e.kind].step || mobStd)(e, s);
+        mobStep(e)(e, s);
       } finally {
         NET.lm = 0;
         lureSet(null);
@@ -66380,7 +66855,7 @@ function netSnap(t) {
   const L = [];
   for (const e of M) {
     if (e.gone || (e.hp <= 0 && !e.pile) || L.length > 24) continue;
-    const q = [e.nid, e === B ? -1 : netKinds().indexOf(e.kind), Math.round(e.x * 10), Math.round(e.y * 10), Math.ceil(e.hp), Math.round(e.max), (e.ntg ? 1 : 0) | (e.side > 0 ? 2 : 0) | (e.pile ? 4 : 0) | (e.st === 'atk' ? 8 : 0) | (e.arm ? 16 : 0) | (netHdOut(e) << 5), e.stun > now ? Math.round(e.stun) : 0, Math.round(e.kx), Math.round(e.ky)];
+    const q = [e.nid, e === B ? -1 : netKinds().indexOf(e.wvk || e.kind), Math.round(e.x * 10), Math.round(e.y * 10), Math.ceil(e.hp), Math.round(e.max), (e.ntg ? 1 : 0) | (e.side > 0 ? 2 : 0) | (e.pile ? 4 : 0) | (e.st === 'atk' ? 8 : 0) | (e.arm ? 16 : 0) | (netHdOut(e) << 5), e.stun > now ? Math.round(e.stun) : 0, Math.round(e.kx), Math.round(e.ky)];
     NETST.forEach((k, i) => e[k] > 0 && q.push(i, netR(e[k], 10)));
     L.push(q);
   }
@@ -66803,10 +67278,10 @@ function netLobbyUI(all) {
     b.setAttribute('aria-pressed', b.dataset.v === '102'[o[1]]);
     b.disabled = !host;
   }
-  // 尋寶：選史萊姆關時出現等級列
+  // 尋寶：選單關時出現等級列
   const lt = netLt(),
     E = $('lloot');
-  E.hidden = o[0] !== 'slime';
+  E.hidden = o[0] === 'adv';
   $('lgr').hidden = $('lrn').hidden = !lt;
   if (E.children.length < 2)
     for (let i = 0; i <= 5; i++) {
@@ -67382,7 +67857,7 @@ function netMenu() {
     show(null);
     paused = false;
     run = 'play';
-    LOOT.on = ADV || LV !== 'slime' ? 0 : NETS ? NETS.lt || 0 : lootLv();
+    LOOT.on = ADV ? 0 : NETS ? NETS.lt || 0 : lootLv();
     LOOT.got = [];
     LOOT.fresh.clear();
     reset();
@@ -67407,7 +67882,7 @@ function netMenu() {
       NETON ? netBoss() : boss();
       return;
     }
-    if (WVO) caption(LEVELS[LV].waves[wave - 1].n + '・' + WVT[WVO.k].n, WVT[WVO.k].d, WVT[WVO.k].c);
+    if (WVO) caption(LEVELS[LV].waves[wave - 1].n + '・' + WVT[WVO.k].n, wvTx(WVO.k), WVT[WVO.k].c);
     else caption(LEVELS[LV].waves[wave - 1].n, LEVELS[LV].tips[wave - 1], '#ffd27a');
     after(700, () => {
       phase = 'fight';
@@ -67519,7 +67994,9 @@ function netMenu() {
     const x0 = B.x,
       T = (now - stat.t0) / 1000;
     if (LEVELS[LV].fall) {
-      after(LEVELS[LV].fall() + 1500, () => over(true, T));
+      const f = LEVELS[LV].fall();
+      if (lootOn()) after(f - 700, () => lootMine(() => lootWin(x0, B ? B.y + 20 : 0)));
+      after(f + 1500, () => over(true, T));
       return;
     }
     SND.melt();
@@ -68266,14 +68743,14 @@ function netMenu() {
           }
         }
         if (e !== B && !e.ghost && !e.hidden && now > e.born + 400) {
-          const w = (e.af || KIND[e.kind].el ? 54 : 32) * U,
-            h = (e.af || KIND[e.kind].el ? 7 : 5) * U,
+          const w = (e.af || e.wvr ? 54 : 32) * U,
+            h = (e.af || e.wvr ? 7 : 5) * U,
             Y = y + 1 * U;
           g.fillStyle = '#0a0714';
           g.fillRect(x - w / 2 - 2, Y - 2, w + 4, h + 4);
           g.fillStyle = '#3a3150';
           g.fillRect(x - w / 2, Y, w, h);
-          g.fillStyle = KIND[e.kind].c || { mini: '#86e868', hard: '#7ca4b4', heal: '#f49ab8', acid: '#c8d42c' }[e.kind];
+          g.fillStyle = wvK(e).c || { mini: '#86e868', hard: '#7ca4b4', heal: '#f49ab8', acid: '#c8d42c' }[e.kind];
           g.fillRect(x - w / 2, Y, (w * e.hp) / e.max, h);
           if (e.elite) plate(e, x, Y, w, h, U);
           marks(e, x, Y - (e.af ? 23 : e.elite ? 19 : 4) * U, U);
