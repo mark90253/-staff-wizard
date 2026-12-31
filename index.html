@@ -1628,10 +1628,10 @@
       }
       #ltlv {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 0.7rem;
         width: 100%;
-        max-width: 50rem;
+        max-width: 58rem;
         justify-self: center;
       }
       #ltlv button {
@@ -1649,6 +1649,9 @@
           900 1.25rem/1.4 'Noto Serif TC',
           serif;
         color: #ffd27a;
+      }
+      #ltlv span {
+        display: inline-block;
       }
       #ltlv [aria-pressed='true'] {
         background: #4a2f92;
@@ -1923,9 +1926,123 @@
         padding: 0 0.1rem;
         font-size: 0.82rem;
       }
+      #rune header .px,
       #eqp header .px {
         font-size: 0.86rem;
         padding: 0 0.6rem;
+      }
+      #rnbat[aria-pressed='true'],
+      #eqbat[aria-pressed='true'] {
+        background: #5a3aa8;
+      }
+      #rnbat:disabled,
+      #eqbat:disabled,
+      .bat button:disabled {
+        opacity: 0.45;
+      }
+      .lc.pk {
+        background: #7a2a3e;
+        box-shadow:
+          inset 0 0 0 0.16rem #ff8a9a,
+          0 0 0.6rem #ff4a6a88;
+      }
+      .lc.pk::after {
+        content: '✓';
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 1.15rem;
+        font-weight: 900;
+        font-size: 0.9rem;
+        line-height: 1.15rem;
+        background: #ff8a9a;
+        color: #2a0410;
+      }
+      .lc.dim {
+        opacity: 0.4;
+      }
+      #eqinfo.bat {
+        display: block;
+      }
+      .bat span {
+        display: block;
+        font-size: 0.78rem;
+      }
+      .chip {
+        display: flex;
+        gap: 0.4rem;
+        margin: 0.45rem 0.15rem 0.55rem;
+      }
+      .ltinfo.bat .chip .px {
+        flex: 1 1 auto;
+        margin: 0;
+        min-height: 2.3rem;
+        padding: 0 0.1rem;
+        font-size: 0.78rem;
+      }
+      .bat .chip [aria-pressed='true'] {
+        background: #5a3aa8;
+      }
+      .ltinfo.bat .go {
+        display: block;
+        width: calc(100% - 0.3rem);
+        margin: 0 0.15rem 0.15rem;
+        min-height: 2.5rem;
+        font-size: 0.92rem;
+      }
+      /* ---------- 捲動 ---------- */
+      .sc,
+      .sc * {
+        touch-action: none !important;
+      }
+      .sc {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: none !important;
+      }
+      .sc::-webkit-scrollbar {
+        display: none;
+      }
+      #rnbag,
+      #eqbag,
+      #ispell,
+      #iother,
+      #pkb,
+      #load #fu {
+        padding-right: 0.8rem;
+      }
+      .ltinfo {
+        flex: 0 1 auto;
+        max-height: 64%;
+      }
+      #rails > div {
+        position: absolute;
+        width: 2rem;
+        margin-left: -1.1rem;
+        touch-action: none;
+        cursor: pointer;
+      }
+      #rails > div::before,
+      #rails i {
+        content: '';
+        position: absolute;
+        left: 0.5rem;
+        width: 0.4rem;
+        border-radius: 0.2rem;
+      }
+      #rails > div::before {
+        top: 0;
+        bottom: 0;
+        background: #ffffff1c;
+      }
+      #rails i {
+        top: 0;
+        background: #9a88e8;
+      }
+      #rails .on i {
+        left: 0.4rem;
+        width: 0.6rem;
+        background: #ffd27a;
       }
       /* ---------- 岔路 ---------- */
       #fork {
@@ -3064,7 +3181,7 @@
   <style>#cui{display:none!important}</style>
   <script src="peerjs.min.js"></script>
   <script src="p2p.js"></script>
-</head>
+  </head>
   <body>
     <div id="wrap" class="off">
       <canvas id="g"></canvas><canvas id="ov"></canvas>
@@ -3157,12 +3274,12 @@
         <div id="ltfoot"><p id="lttx"></p><button class="big" id="ltgo">下一步</button></div>
       </section>
       <section class="scr" id="rune" hidden>
-        <header><button class="px back" id="rnback">返回</button><h2 id="rnh">符文鑲嵌</h2><span id="rndust"></span><button class="big" id="rngo">進入下一波</button></header>
+        <header><button class="px back" id="rnback">返回</button><h2 id="rnh">符文鑲嵌</h2><span id="rndust"></span><button class="px" id="rnbat">批次分解</button><button class="big" id="rngo">進入下一波</button></header>
         <div class="ltc"><div id="rnsock"></div></div>
         <div class="ltc"><div class="ltbag" id="rnbag"></div><div class="ltinfo" id="rninfo"></div></div>
       </section>
       <section class="scr" id="eqp" hidden>
-        <header><button class="px back" id="eqback">返回</button><h2>裝備</h2><button class="px" id="eqrune">符文鑲嵌</button><span id="eqdust"></span><button class="px" id="eqall">分解</button></header>
+        <header><button class="px back" id="eqback">返回</button><h2>裝備</h2><button class="px" id="eqrune">符文鑲嵌</button><span id="eqdust"></span><button class="px" id="eqall">分解</button><button class="px" id="eqbat">批次分解</button></header>
         <div class="ltc"><div id="eqslot"></div><p id="eqsum"></p></div>
         <div class="ltc"><div class="ltbag" id="eqbag"></div><div class="ltinfo" id="eqinfo"></div></div>
       </section>
@@ -3533,6 +3650,7 @@ const STO = (() => {
   api.ready = open();
   return api;
 })();
+
 
 </script>
     <script>
@@ -4382,6 +4500,7 @@ function drawMob(e) {
   });
 }
 
+
 </script>
     <script>
 'use strict';
@@ -4431,6 +4550,7 @@ const fxDim = (c, o) => {
   const m = Math.round(o * 256);
   return (0xff000000 | (((c & 0xff00ff) * m) >>> 8 & 0xff00ff) | (((c & 0xff00) * m) >>> 8 & 0xff00)) >>> 0;
 };
+
 
 </script>
     <script>
@@ -4638,7 +4758,7 @@ const CRYR = CRY.b,
     ramp('#1a3ad8 #5aa8ff #c8f0ff #ffffff'),
   ];
 const TIER = ['#d8452c', '#ff7a2c', '#ffb03a', '#ffe48a', '#8cd2ff'],
-  ROMAN = 'ⅠⅡⅢⅣⅤ';
+  ROMAN = 'ⅠⅡⅢⅣⅤⅥⅦ';
 const KIND = {
   mini: { name: '小史萊姆', hp: 75, r: 11, v: 62, R: ramp('#0d3a2c #14573a #1f8648 #41bd55 #86e868 #d8ffa0'), O: hx('#05170f') },
   hard: { name: '硬殼', hp: 270, r: 17, v: 50, R: ramp('#16202c #2c4256 #4a6c82 #7ca4b4 #b8dce0 #ffffff'), O: hx('#0a1018') },
@@ -4890,6 +5010,7 @@ const caption = (t, s, c) => {
   };
 
 let CAPT = 0;
+
 
 </script>
     <script>
@@ -5281,6 +5402,7 @@ function khStub() {
   }
 }
 
+
 </script>
     <script>
 'use strict';
@@ -5516,6 +5638,7 @@ if (STO.getItem('starstaff-top-hero') === 'ar') {
   HERO = 'ar';
   LOAD = loadRead();
 }
+
 
 </script>
     <script>
@@ -6184,6 +6307,7 @@ const GRAVE = ({ S, U, P, cvTex, ph, addM, geoB, mesh, halo, glowT, occ }) => {
   S.add(fill);
 };
 
+
 </script>
     <script>
 'use strict';
@@ -6756,6 +6880,7 @@ const FROST = ({ S, U, P, cvTex, ph, addM, geoB, mesh, halo, glowT, occ }) => {
   S.add(fill);
 };
 
+
 </script>
     <script>
 'use strict';
@@ -7182,6 +7307,7 @@ const CASTLE = ({ S, U, P, C, cvTex, ph, addM, geoB, mesh, halo, glowT, occ }) =
 };
 // 新關卡的場景：SCENE3.xxx = function (o) {…}，參數同 CASTLE（lava.js、swamp.js）
 const SCENE3 = {};
+
 
 </script>
     <script>
@@ -7651,6 +7777,7 @@ SCENE3.lava = function ({ S, U, P, cvTex, ph, addM, geoB, mesh, halo, glowT, occ
   fill.position.set(3, 7, 12);
   S.add(fill);
 };
+
 
 </script>
     <script>
@@ -8247,6 +8374,7 @@ SCENE3.swamp = function ({ S, U, P, C, cvTex, ph, addM, geoB, mesh, halo, glowT,
   fill.position.set(3, 7, 12);
   S.add(fill);
 };
+
 
 </script>
     <script>
@@ -9826,6 +9954,7 @@ vec4 g=texture2D(tN,vec2(u.x,1.0-u.y));vec4 gl=texture2D(tG,u);vec4 a=texture2D(
   };
 })();
 
+
 </script>
     <script>
 'use strict';
@@ -10622,6 +10751,7 @@ const SND = (() => {
   });
 })();
 
+
 </script>
     <script>
 'use strict';
@@ -10889,6 +11019,7 @@ const WG = ramp('#0f6a6c #23b096 #9af5cc #ffffff'),
   GOLD = ramp('#8a4a08 #ffa82c #ffe08a #ffffff'),
   WHT = ramp('#4a5a8a #a8c4ff #e8f2ff #ffffff'),
   RDR = ramp('#6a0c1c #d8304a #ff9a9a #ffffff');
+
 
 </script>
     <script>
@@ -12163,11 +12294,12 @@ KIND.boss = {
   },
 };
 
+
 </script>
     <script>
 'use strict';
 // ================= 尋寶：單關的等級、符文、裝備 =================
-// 在單關（單人、雙人）選擇等級 Ⅰ～Ⅴ 時生效（lootOn）；等級 0＝原版，流程與三選一完全不變。冒險不受影響。
+// 在單關（單人、雙人）選擇等級 Ⅰ～Ⅶ 時生效（lootOn）；等級 0＝原版，流程與三選一完全不變。冒險不受影響。
 // 雙人：等級由主機決定（NETS.lt）；掉落、符文、裝備、存檔各自獨立，傷害由各自的手機計算，P.rl 只傳給對方重播畫面用。
 // 符文＝原本六種「法術變化」強化，只作用在鑲嵌的那一招；裝備的傳奇效果＝其餘強化。兩者在 lootApply 寫進 P.perks，效果沿用原本的程式。
 // 每招 3 孔，同種符文可疊加、也可鑲在不同招式。P.rl＝{招式: {符文種類: 強度}}（強度依 LTC.stk 遞減），P.rv＝{招式: 傷害 %}
@@ -12175,12 +12307,14 @@ KIND.boss = {
 const LTL = [
     null, // hp、atk＝敵人生命與攻擊倍率，il＝裝備等級，w＝裝備稀有度權重，r2＝符文為 2 級的機率，add＝每組多出幾名敵人（種類見 WVP 的 add）
     { hp: 1, atk: 0.9, il: 1, w: [50, 34, 13, 3, 0], r2: 0.05, add: 0 },
-    { hp: 1.6, atk: 1.2, il: 3, w: [38, 36, 20, 5, 1], r2: 0.12, add: 0 },
-    { hp: 2.5, atk: 1.45, il: 5, w: [26, 34, 28, 10, 2], r2: 0.2, add: 1 },
-    { hp: 3.9, atk: 1.8, il: 6, w: [16, 31, 34, 15, 4], r2: 0.3, add: 1 },
-    { hp: 5.8, atk: 2.2, il: 8, w: [8, 26, 38, 21, 7], r2: 0.4, add: 2 },
+    { hp: 1.6, atk: 1.2, il: 3, w: [38.5, 36, 20, 5, 0.5], r2: 0.12, add: 0 },
+    { hp: 2.5, atk: 1.45, il: 5, w: [27, 34, 28, 10, 1], r2: 0.2, add: 1 },
+    { hp: 3.9, atk: 1.8, il: 6, w: [17, 31.5, 34, 15, 2.5], r2: 0.3, add: 1 },
+    { hp: 5.8, atk: 2.2, il: 8, w: [10, 27, 38, 21, 4], r2: 0.4, add: 2 },
+    { hp: 8, atk: 2.6, il: 10, w: [5, 23, 41, 26, 5], r2: 0.5, add: 2 },
+    { hp: 11, atk: 2.95, il: 12, w: [0, 18, 44, 32, 6], r2: 0.6, add: 3 },
   ],
-  LTC = { drop: 0.07, rune: 0.4, pick: 42, bagG: 40, bagR: 60, pity: 40, sal: [1, 3, 8, 20, 60], salR: [3, 12], up: [5, 10, 20, 35, 60], upK: 0.05, sock: 3, big: 15, stk: [1, 0.7, 0.5] },
+  LTC = { drop: 0.07, rune: 0.4, pick: 42, bagG: 40, bagR: 60, pity: 70, sal: [1, 3, 8, 20, 60], salR: [3, 12], up: [5, 10, 20, 35, 60], upK: 0.05, sock: 3, big: 15, stk: [1, 0.7, 0.5] },
   LTR = [
     { n: '普通', c: '#c8c8d8', x: 0 },
     { n: '魔法', c: '#6aa0ff', x: 1 },
@@ -12214,7 +12348,8 @@ const LTL = [
     ds: { t: '衝刺冷卻時間縮短', r: [5, 12], u: '%', cap: 40, m: 1 },
   },
   LTKEY = 'starstaff-loot',
-  LOOT = { on: 0, D: [], got: [], st: null, sel: 0, tab: '', from: '', fresh: new Set() };
+  LOOT = { on: 0, D: [], got: [], st: null, sel: 0, tab: '', from: '', fresh: new Set(), bat: null }; // bat＝批次分解已勾選的物品編號（null＝未進入批次模式）
+const LTMAX = LTL.length - 1; // 最高等級
 let LTX = null; // 存檔：lv 選擇的等級、max 已開放、id、dust 星塵、R 符文、H 各職業 {G 裝備, E 穿戴, S 招式→符文, p 保底}
 const lootNew = () => ({ v: 1, lv: 1, max: 1, id: 1, dust: 0, R: [], H: {} });
 function lootLoad() {
@@ -12225,8 +12360,8 @@ function lootLoad() {
   const o = lootNew();
   if (q && q.v === 1) {
     Object.assign(o, q);
-    o.lv = clamp(Math.floor(+o.lv) || 0, 0, 5);
-    o.max = clamp(Math.floor(+o.max) || 1, 1, 5);
+    o.lv = clamp(Math.floor(+o.lv) || 0, 0, LTMAX);
+    o.max = clamp(Math.floor(+o.max) || 1, 1, LTMAX);
     o.R = (Array.isArray(q.R) ? q.R : []).filter((r) => r && LTK.includes(r.k));
     o.H = q.H && typeof q.H === 'object' ? q.H : {};
   }
@@ -12321,7 +12456,7 @@ const lootBig = (k) => (P.rl ? Math.round(Math.max(0, rsPt('giant', k) - 2) * LT
   lootDmg = (e) => (LOOT.st ? (1 + LOOT.st.al / 100) * (e === B ? 1 + LOOT.st.bs / 100 : 1) : 1), // dmg()：所有傷害
   lootSkill = (k, el, fu) => (LOOT.st ? (1 + (LOOT.st.sk + ((P.rv && P.rv[k]) || 0) + lootBig(k)) / 100) * (1 + (LOOT.st.el[el] || 0) / 100) * (fu ? 1 + LOOT.st.fu / 100 : 1) : 1),
   lootHurt = () => (LOOT.st ? 1 - LOOT.st.dr / 100 : 1),
-  lootGroup = (L) => (lootOn() && lootT().add ? L.concat(WVP[LV].add.slice(0, lootT().add)) : L);
+  lootGroup = (L) => (lootOn() && lootT().add ? L.concat(Array.from({ length: lootT().add }, (_, i) => WVP[LV].add[i % WVP[LV].add.length])) : L);
 // ---------- 掉落 ----------
 const lootW = (W) => {
   let r = Math.random() * W.reduce((a, b) => a + b, 0);
@@ -12498,23 +12633,89 @@ function lootCell(it, use, sel, fn) {
   b.setAttribute('aria-label', lootName(it));
   b.append(lootIcon(it));
   b.insertAdjacentHTML('beforeend', (lootIsR(it) ? `<em>+${it.v}%</em>` : it.p ? `<em>+${it.p}</em>` : '') + (LOOT.fresh.has(it.i) ? '<u>新</u>' : '') + (it.L ? '<s>鎖</s>' : '') + (use ? '<i>用</i>' : ''));
+  if (LOOT.bat) b.classList.add(LOOT.bat.has(it.i) ? 'pk' : lootFree(it) ? 'pf' : 'dim');
   b.onclick = () => {
     SND.init();
     SND.pick(true);
+    if (LOOT.bat) return lootTick(it);
     LOOT.fresh.delete(it.i);
     fn(it);
   };
   return b;
 }
+// ---------- 批次分解（裝備頁、符文頁共用） ----------
+const lootFree = (it) => !it.L && !lootUsed(it), // 鎖定與使用中的物品不能勾選
+  lootView = (R) => (R ? LTX.R : lootH().G.filter((g) => !LOOT.tab || g.s === LOOT.tab)).filter(lootFree),
+  lootRedraw = () => ($('rune').hidden ? lootGearUI() : lootRuneUI());
+function lootTick(it) {
+  if (!lootFree(it)) return;
+  LOOT.bat.has(it.i) ? LOOT.bat.delete(it.i) : LOOT.bat.add(it.i);
+  lootRedraw();
+}
+// 標題列的切換鈕與下方的操作面板。回傳 true＝目前為批次模式
+function lootBatUI(R) {
+  const b = $(R ? 'rnbat' : 'eqbat'),
+    I = $(R ? 'rninfo' : 'eqinfo');
+  b.textContent = LOOT.bat ? '結束批次' : '批次分解';
+  b.setAttribute('aria-pressed', !!LOOT.bat);
+  b.disabled = !LOOT.bat && !lootView(R).length;
+  b.onclick = () => {
+    SND.init();
+    SND.pick(true);
+    LOOT.bat = LOOT.bat ? null : new Set();
+    LOOT.sel = 0;
+    lootRedraw();
+  };
+  I.classList.toggle('bat', !!LOOT.bat);
+  if (!LOOT.bat) return false;
+  const V_ = lootView(R);
+  // 切換部位後，看不到的物品一律取消勾選
+  LOOT.bat = new Set(V_.filter((q) => LOOT.bat.has(q.i)).map((q) => q.i));
+  const S = V_.filter((q) => LOOT.bat.has(q.i)),
+    hi = S.filter((q) => (R ? q.l > 1 : q.r > 2)).length;
+  I.innerHTML = `<b>已選擇 ${S.length} ${R ? '顆' : '件'}・星塵 +${S.reduce((n, q) => n + lootDust(q), 0)}</b><span>點選物品可勾選或取消。使用中${R ? '' : '與鎖定'}的物品無法選取。</span>`;
+  const C = document.createElement('div');
+  C.className = 'chip';
+  const chip = (tx, col, fn) => {
+    const L = V_.filter(fn),
+      all = L.length > 0 && L.every((q) => LOOT.bat.has(q.i)),
+      c = lootBtn('', `${tx} ${L.length}`, () => {
+        for (const q of L) all ? LOOT.bat.delete(q.i) : LOOT.bat.add(q.i);
+        lootRedraw();
+      });
+    c.style.color = col;
+    c.disabled = !L.length;
+    c.setAttribute('aria-pressed', all);
+    C.append(c);
+  };
+  if (R) for (const l of [1, 2]) chip(`${l} 級`, '#fff1cf', (q) => q.l === l);
+  else LTR.forEach((t, r) => chip(t.n, t.c, (q) => q.r === r));
+  chip('全部', '#ffd27a', () => true);
+  const go = lootBtn('', S.length ? `分解所選（${S.length}）` : '尚未選擇物品', (x) =>
+    lootSure(x, `再次點擊以分解${hi ? `，含${R ? ' 2 級' : '史詩以上'} ${hi} ${R ? '顆' : '件'}` : ` ${S.length} ${R ? '顆' : '件'}`}`, () => {
+      S.forEach(lootSal);
+      LOOT.bat = new Set();
+      SND.hand(2);
+      lootSave();
+      lootRedraw();
+    }),
+  );
+  go.classList.add('go');
+  go.disabled = !S.length;
+  I.append(C, go);
+  return true;
+}
 // ---------- 符文鑲嵌頁 ----------
 // from：load＝選招頁進入；wave＝波次之間（按「進入下一波」繼續）
 function lootRuneOpen(from) {
   LOOT.from = from;
+  LOOT.bat = null;
   if (!LTX) lootLoad();
   const nw = LTX.R.filter((r) => LOOT.fresh.has(r.i));
   LOOT.sel = nw.length ? nw[nw.length - 1].i : 0;
   lootRuneUI();
   GM.show('rune');
+  lootSee('rnbag');
 }
 // r＝null：取下。同一顆符文只能在一個孔，移到新位置時原本的孔空出
 function lootSock(k, i, r) {
@@ -12564,6 +12765,7 @@ function lootRuneUI() {
       if (sel && !mine) b.classList.add('can');
       b.onclick = () => {
         SND.init();
+        if (LOOT.bat) return;
         if (sel) return lootSock(k, i, mine ? null : sel);
         SND.pick(true);
         if (r) LOOT.fresh.delete(r.i), (LOOT.sel = r.i), lootRuneUI();
@@ -12573,11 +12775,14 @@ function lootRuneUI() {
     d.append(GM.icon(k), t, q);
     S.append(d);
   }
-  const G = $('rnbag');
+  const G = $('rnbag'),
+    sy = G.scrollTop;
   G.innerHTML = '';
   for (const r of LTX.R.slice().sort((a, b) => LTK.indexOf(a.k) - LTK.indexOf(b.k) || lootVal(b) - lootVal(a)))
     G.append(lootCell(r, act.has(r.i), r.i === LOOT.sel, (q) => ((LOOT.sel = LOOT.sel === q.i ? 0 : q.i), lootRuneUI())));
   if (!LTX.R.length) G.innerHTML = '<p>尚未獲得符文。完成波次必定掉落 1 顆符文。</p>';
+  $('rndust').textContent = `符文 ${LTX.R.length}/${LTC.bagR}・星塵 ${LTX.dust}`;
+  if (lootBatUI(1)) return void (G.scrollTop = sy);
   const I = $('rninfo');
   I.innerHTML = sel
     ? `<b style="color:${PERKS[sel.k].c}">${lootName(sel)}</b><span>${MUT.desc(sel.k, sel.l)}；鑲嵌的${HW('法術')}傷害 +${sel.v}%。${act.has(sel.i) ? '再次點選符文孔可取下。' : ''}</span>`
@@ -12593,7 +12798,7 @@ function lootRuneUI() {
         }),
       ),
     );
-  $('rndust').textContent = `符文 ${LTX.R.length}/${LTC.bagR}・星塵 ${LTX.dust}`;
+  G.scrollTop = sy;
 }
 // 波次之間：原本的三選一改為這一頁
 function lootWave() {
@@ -12616,11 +12821,13 @@ function lootNext() {
 // ---------- 裝備頁 ----------
 function lootGearOpen(from) {
   LOOT.from = from;
+  LOOT.bat = null;
   LOOT.tab = '';
   const nw = lootH().G.filter((g) => LOOT.fresh.has(g.i)).sort((a, b) => lootVal(b) - lootVal(a));
   LOOT.sel = nw.length ? nw[0].i : 0;
   lootGearUI();
   GM.show('eqp');
+  lootSee('eqbag');
 }
 function lootGearUI() {
   const h = lootH(),
@@ -12639,6 +12846,7 @@ function lootGearUI() {
       SND.init();
       SND.pick(true);
       LOOT.tab = LOOT.tab === s ? '' : s;
+      $('eqbag').scrollTop = 0;
       LOOT.sel = g && LOOT.tab ? g.i : LOOT.sel;
       lootGearUI();
     };
@@ -12650,14 +12858,17 @@ function lootGearUI() {
   for (const e in t.el) L.push(lootTx('el', t.el[e], e));
   for (const g of t.g) L.push(`傳奇效果：${PERKS[g].n}`);
   $('eqsum').textContent = L.length ? L.join('・') : '尚未裝備任何物品';
-  const G = $('eqbag');
+  const G = $('eqbag'),
+    sy = G.scrollTop;
   G.innerHTML = '';
   const V_ = h.G.filter((g) => !LOOT.tab || g.s === LOOT.tab).sort((a, b) => lootVal(b) - lootVal(a) || b.i - a.i);
   for (const g of V_) G.append(lootCell(g, h.E[g.s] === g.i, g.i === LOOT.sel, (q) => ((LOOT.sel = q.i), lootGearUI())));
   if (!V_.length) G.innerHTML = '<p>尚未獲得此類裝備。於單關等級 Ⅰ 以上完成波次或擊敗首領時掉落。</p>';
-  const I = $('eqinfo');
-  I.innerHTML = '';
-  if (sel) {
+  const I = $('eqinfo'),
+    bat = lootBatUI(0);
+  if (!bat) I.innerHTML = '';
+  if (bat);
+  else if (sel) {
     const w = worn(sel.s),
       col = (g, t_) => `<div><b style="color:${lootCol(g)}">${lootName(g)}</b><small>${t_}${LTR[g.r].n}・裝備等級 ${g.il}</small>${lootLines(g).map(([x, m]) => `<p class="m${m}">${x}</p>`).join('')}</div>`;
     I.innerHTML = col(sel, w === sel ? '使用中・' : '') + (w && w !== sel ? col(w, '目前裝備・') : '');
@@ -12694,6 +12905,7 @@ function lootGearUI() {
     I.append(A);
   } else I.innerHTML = '<p>選擇裝備以查看屬性。</p>';
   const J = h.G.filter((g) => g.r < 2 && !g.L && h.E[g.s] !== g.i);
+  $('eqall').hidden = bat;
   $('eqall').disabled = !J.length;
   delete $('eqall').dataset.sure;
   $('eqall').textContent = `分解普通與魔法（${J.length}）`;
@@ -12706,6 +12918,7 @@ function lootGearUI() {
       lootGearUI();
     });
   $('eqdust').textContent = `${HEROS[HERO].n}・背包 ${h.G.length}/${LTC.bagG}・星塵 ${LTX.dust}`;
+  G.scrollTop = sy;
 }
 // ---------- 等級選擇 ----------
 // 單關選完關卡之後：先選等級
@@ -12718,12 +12931,12 @@ function lootLvUI() {
   if (!LTX) lootLoad();
   const G = $('ltlv');
   G.innerHTML = '';
-  for (let i = 0; i <= 5; i++) {
+  for (let i = 0; i <= LTMAX; i++) {
     const b = document.createElement('button'),
       ok = i <= LTX.max;
     b.setAttribute('aria-pressed', LTX.lv === i);
     b.disabled = !ok;
-    b.innerHTML = i ? `<b>等級 ${ROMAN[i - 1]}</b>${ok ? `敵人生命 ${Math.round(LTL[i].hp * 100)}%・攻擊 ${Math.round(LTL[i].atk * 100)}%<br>裝備等級 ${LTL[i].il}・傳奇 ${LTL[i].w[4]}%` : `通過等級 ${ROMAN[i - 2]} 後開放`}` : '<b>原版</b>每波選擇強化<br>不掉落裝備與符文';
+    b.innerHTML = i ? `<b>等級 ${ROMAN[i - 1]}</b>${ok ? `<span>敵人生命 ${Math.round(LTL[i].hp * 100)}%・</span><span>攻擊 ${Math.round(LTL[i].atk * 100)}%</span><br>裝備等級 ${LTL[i].il}・傳奇 ${LTL[i].w[4]}%` : `通過等級 ${ROMAN[i - 2]} 後開放`}` : '<b>原版</b>每波選擇強化<br>不掉落裝備與符文';
     b.onclick = () => {
       SND.init();
       SND.pick(true);
@@ -12745,7 +12958,7 @@ function lootOver(w, o) {
   if (!lootOn()) return o;
   for (const d of LOOT.D.splice(0)) if (w) lootTake(d.it, 1);
   o.p = w ? `已通過等級 ${ROMAN[LOOT.on - 1]}` : `等級 ${ROMAN[LOOT.on - 1]}・${o.p}`;
-  if (w && LOOT.on >= LTX.max && LTX.max < 5) {
+  if (w && LOOT.on >= LTX.max && LTX.max < LTMAX) {
     LTX.max++;
     const n = LTX.max;
     o.p = `已開放等級 ${ROMAN[n - 1]}`;
@@ -12760,6 +12973,7 @@ function lootOver(w, o) {
 }
 function lootInit() {
   lootLoad();
+  scInit();
   const on = (id, fn) => {
     $(id).onclick = () => {
       SND.init();
@@ -12779,6 +12993,148 @@ function lootInit() {
   on('eqrune', () => lootRuneOpen('load'));
   on('lgear', () => lootGearOpen('load'));
   on('lrune', () => lootRuneOpen('load'));
+}
+
+// ================= 頁面捲動 =================
+// 選單的捲動一律由這裡處理：直拿手機時畫面轉 90 度，瀏覽器的觸控捲動方向會對不上，格子按鈕也會擋住捲動。
+// 整個清單（含按鈕上）都可拖曳，放手後帶慣性；右側捲軸可直接拖曳。新增捲動頁面時把 id 加進 SCL。
+const SCL = ['fu', 'pkb', 'ispell', 'iother', 'rnbag', 'rninfo', 'eqbag', 'eqsum', 'eqinfo'],
+  SCRL = { L: [], d: null, fly: 0, block: 0 };
+// 開啟頁面時，讓選取中的物品出現在畫面內
+function lootSee(id) {
+  const G = $(id),
+    c = G.querySelector('.sel');
+  G.scrollTop = c ? c.offsetTop - G.offsetTop - (G.clientHeight - c.offsetHeight) / 2 : 0;
+}
+function scInit() {
+  const wrap = $('wrap'),
+    layer = document.createElement('div'),
+    ly = (e) => (wrap.classList.contains('rot') ? innerWidth - e.clientX : e.clientY),
+    lx = (e) => (wrap.classList.contains('rot') ? e.clientY : e.clientX);
+  layer.id = 'rails';
+  wrap.append(layer);
+  for (const id of SCL) {
+    const el = $(id),
+      r = document.createElement('div');
+    el.classList.add('sc');
+    r.innerHTML = '<i></i>';
+    r.hidden = true;
+    layer.append(r);
+    SCRL.L.push({ el, r, t: r.firstChild });
+  }
+  let ask = 0;
+  const lay = () => {
+      ask = 0;
+      for (const o of SCRL.L) {
+        const { el, r, t } = o,
+          h = el.clientHeight,
+          m = el.scrollHeight - h;
+        r.hidden = !el.offsetParent || h < 8 || m < 3;
+        if (r.hidden) continue;
+        let x = 0,
+          y = 0;
+        for (let q = el; q && q !== wrap; q = q.offsetParent) (x += q.offsetLeft), (y += q.offsetTop);
+        o.m = m;
+        o.th = Math.max(Math.min(36, h * 0.6), (h * h) / el.scrollHeight);
+        o.k = (h - o.th) / m;
+        r.style.cssText = `left:${x + el.offsetWidth}px;top:${y}px;height:${h}px`;
+        t.style.height = o.th + 'px';
+        t.style.transform = `translateY(${clamp(el.scrollTop, 0, m) * o.k}px)`;
+      }
+    },
+    upd = () => ask || (ask = requestAnimationFrame(lay));
+  const mo = new MutationObserver(upd),
+    ro = new ResizeObserver(upd);
+  for (const { el } of SCRL.L) {
+    mo.observe(el, { childList: true, subtree: true, characterData: true });
+    mo.observe(el, { attributes: true, attributeFilter: ['hidden'] });
+    ro.observe(el);
+    el.addEventListener('scroll', upd, { passive: true });
+  }
+  for (const s of document.querySelectorAll('.scr')) mo.observe(s, { attributes: true, attributeFilter: ['hidden'] });
+  addEventListener('resize', upd);
+  const stop = () => {
+    cancelAnimationFrame(SCRL.fly);
+    SCRL.fly = 0;
+  };
+  wrap.addEventListener(
+    'pointerdown',
+    (e) => {
+      SCRL.block = 0;
+      if (SCRL.d || e.button > 0) return;
+      const bar = SCRL.L.find((o) => o.r.contains(e.target)),
+        el = bar ? bar.el : e.target.closest('.sc'),
+        run_ = SCRL.fly;
+      stop();
+      if (!el) return;
+      const o = bar || SCRL.L.find((q) => q.el === el);
+      if (o.r.hidden) return;
+      const y = ly(e);
+      SCRL.d = { o, id: e.pointerId, bar: !!bar, y, x: lx(e), s: el.scrollTop, on: !!bar, v: 0, py: y, pt: e.timeStamp };
+      if (run_) SCRL.block = 1; // 慣性捲動中點一下＝停止，不觸發按鈕
+      if (bar) {
+        // 點在軌道上：滑塊直接移到手指位置
+        const r = o.r.getBoundingClientRect(),
+          p = wrap.classList.contains('rot') ? r.right - e.clientX : e.clientY - r.top,
+          at = el.scrollTop * o.k;
+        if (p < at || p > at + o.th) el.scrollTop = SCRL.d.s = (p - o.th / 2) / o.k;
+        o.r.classList.add('on');
+        e.preventDefault();
+      }
+    },
+    true,
+  );
+  addEventListener('pointermove', (e) => {
+    const d = SCRL.d;
+    if (!d || d.id !== e.pointerId) return;
+    const y = ly(e);
+    if (!d.on) {
+      if (Math.abs(y - d.y) < 6 || Math.abs(y - d.y) < Math.abs(lx(e) - d.x) * 0.6) return;
+      d.on = true;
+      d.y = d.py = y;
+      SCRL.block = 1;
+      d.o.r.classList.add('on');
+    }
+    d.o.el.scrollTop = d.bar ? d.s + (y - d.y) / d.o.k : d.s + d.y - y;
+    const dt = e.timeStamp - d.pt;
+    if (dt > 0) {
+      d.v = lerp(d.v, (d.py - y) / dt, Math.min(1, dt / 40));
+      d.py = y;
+      d.pt = e.timeStamp;
+    }
+  });
+  for (const k of ['pointerup', 'pointercancel'])
+    addEventListener(k, (e) => {
+      const d = SCRL.d;
+      if (!d || d.id !== e.pointerId) return;
+      SCRL.d = null;
+      d.o.r.classList.remove('on');
+      if (!d.on || d.bar || e.timeStamp - d.pt > 110 || Math.abs(d.v) < 0.08) return;
+      let v = clamp(d.v, -3.5, 3.5),
+        t = performance.now(),
+        s = d.o.el.scrollTop;
+      const go = (n) => {
+        const dt = Math.min(40, Math.max(0, n - t));
+        t = n;
+        s += v * dt;
+        v *= Math.exp(-dt / 320);
+        d.o.el.scrollTop = s;
+        SCRL.fly = Math.abs(v) > 0.02 && s > 0 && s < d.o.m && d.o.el.offsetParent ? requestAnimationFrame(go) : 0;
+      };
+      SCRL.fly = requestAnimationFrame(go);
+    });
+  // 拖曳結束時手指下的按鈕不算點擊
+  wrap.addEventListener(
+    'click',
+    (e) => {
+      if (!SCRL.block || !e.detail) return;
+      SCRL.block = 0;
+      e.preventDefault();
+      e.stopPropagation();
+    },
+    true,
+  );
+  upd();
 }
 
 </script>
@@ -13257,6 +13613,7 @@ function wvHud(g, pj, U, T) {
   g.fillStyle = C;
   g.fill();
 }
+
 
 </script>
     <script>
@@ -14072,6 +14429,7 @@ function drawWreck(o) {
   ART.end(KL, { flash: o.flash || 0 });
   ART.xo();
 }
+
 
 </script>
     <script>
@@ -15714,6 +16072,7 @@ LEVELS.knight = {
   setPh: (ph) => kform(['foot', 'horse', 'headless'][ph - 1]),
 };
 
+
 </script>
     <script>
 'use strict';
@@ -16303,6 +16662,7 @@ function drawFrostFace(x, y) {
   ART.xo();
   drawWitch({ x: x - 2, y: y + 41, f: 1, t: 900, form: 1, gl: 0.5, p: Object.assign({}, WREST, { hx: 14, hy: -36 }) });
 }
+
 
 </script>
     <script>
@@ -18033,6 +18393,7 @@ LEVELS.ice = {
   },
 };
 
+
 </script>
     <script>
 'use strict';
@@ -18453,6 +18814,7 @@ function drawVampFace(x, y) {
   ART.xo();
   drawVamp({ x: x - 1, y: y + 41, f: 1, t: 900, form: 1, gl: 0, p: Object.assign({}, VREST, { hx: 14, hy: -34, cv: 0.1 }) });
 }
+
 
 </script>
     <script>
@@ -20032,6 +20394,7 @@ LEVELS.vamp = {
   },
 };
 
+
 </script>
     <script>
 'use strict';
@@ -20591,6 +20954,7 @@ function drawColossusFace(x, y) {
   ART.xo();
   drawColossus({ x: x - 11, y: y + 58, f: 1, t: 900, form: 2, sh: 4, gl: 0, p: Object.assign({}, LVREST) });
 }
+
 
 </script>
     <script>
@@ -22491,6 +22855,7 @@ LEVELS.lava = {
   },
 };
 
+
 </script>
     <script>
 'use strict';
@@ -23139,6 +23504,7 @@ function drawSwFace(x, y) {
   ART.xo();
   drawSwQueen({ big: 0.66, x: x - 13, y: y + 22, f: 1, t: 900, form: 1, caps: 15, p: Object.assign({}, SWREST, { hx: 24 }) });
 }
+
 
 </script>
     <script>
@@ -25206,6 +25572,7 @@ LEVELS.swamp = {
   },
 };
 
+
 </script>
     <script>
 'use strict';
@@ -25631,6 +25998,7 @@ function wvBar2() {
   if (!d) return [L.length || early ? '雙生・接連擊敗兩名首腦' : '雙生・擊敗剩餘敵人', L.length || early ? 1 : 0, C, 1, null];
   return [`雙生・${Math.ceil((d.dz - now) / 1000)} 秒後復甦`, (d.dz - now) / WVV.twin.ms, '#ff6a78', 1, o];
 }
+
 
 </script>
     <script>
@@ -27414,6 +27782,7 @@ function zonesUpd(s) {
   }
 }
 
+
 </script>
     <script>
 'use strict';
@@ -27954,6 +28323,7 @@ function perkIcon(k) {
   (X[k] || (AR.ico && AR.ico[k] ? () => AR.ico[k](p, D, L, A) : X.mark))(); // 弓箭手的圖示在 ar-atk.js
   return c;
 }
+
 
 </script>
     <script>
@@ -28880,6 +29250,7 @@ function thIcon(k, q, C, D) {
   }
 }
 
+
 </script>
     <script>
 'use strict';
@@ -29023,6 +29394,7 @@ function holyBody(e, Y) {
     holyFeather(x, y, -1.2 + Math.cos(a) * 0.5, 7, 1.6);
   }
 }
+
 
 </script>
     <script>
@@ -29622,6 +29994,7 @@ LTICON.beam = (q, C, D) => {
   p(5, 15, C[3]);
 };
 
+
 </script>
     <script>
 'use strict';
@@ -30154,6 +30527,7 @@ LTICON.judge = (q, C) => {
   p(10, 0, 2, 4, rose);
   p(10, 4, 2, 2, C[3]);
 };
+
 
 </script>
     <script>
@@ -30983,6 +31357,7 @@ function dawnRun(c, pw) {
     }
   });
 }
+
 
 </script>
     <script>
@@ -37110,6 +37485,7 @@ function fzPlan(k, o, { g, a, Z, F, t }) {
   }
 }
 
+
 </script>
     <script>
 'use strict';
@@ -37525,6 +37901,7 @@ function rcTell(L, sm) {
   );
 }
 
+
 </script>
     <script>
 'use strict';
@@ -37917,6 +38294,7 @@ function boltAura() {
         ART.glow(x + u, Y + v, R[2]);
   }
 }
+
 
 </script>
     <script>
@@ -38471,6 +38849,7 @@ function cloud(g, t) {
   }
 }
 
+
 </script>
     <script>
 'use strict';
@@ -38927,6 +39306,7 @@ function wardUI() {
       ? ''
       : `<p class="nd">解鎖條件：${q.q}</p><div class="pg"><div class="bar"><i class="v" style="transform:scaleX(${Math.min(1, a / b)})"></i></div>${Math.min(a, b)} / ${b}</div>`);
 }
+
 
 </script>
     <script>
@@ -39694,6 +40074,7 @@ function advInfo() {
   if (NETS) $('pzrun').innerHTML = `<b>${STAVES[P.staff].n}</b>雙人連線・${L.place}${lootOn() ? '・等級 ' + ROMAN[LOOT.on - 1] : ''}・${NETON ? `延遲 ${Math.round(NET.rtt / 2)} 毫秒，暫停頁開啟時遊戲仍會繼續` : '隊友已離線'}`;
   $('quit').textContent = NETS ? '離開連線' : ADV ? '儲存並返回標題' : '返回標題';
 }
+
 
 </script>
     <script>
@@ -40485,6 +40866,7 @@ function synInfo(sel) {
   }
 }
 
+
 </script>
     <script>
 'use strict';
@@ -40873,6 +41255,7 @@ function syn2Aura() {
   if (s2CritOn()) s2CritDraw();
 }
 const syn2Buf = () => (s2FlowOn() ? '<span class="w">≈ 法力湧流</span>' : '') + (P.calm ? '<span class="w">靜水 −50%</span>' : '') + (s2CritOn() ? '<span class="t">臨界</span>' : '');
+
 
 </script>
     <script>
@@ -41283,6 +41666,7 @@ function syn3Step() {}
 function syn3Aura() {
   lureMarks();
 }
+
 
 </script>
     <script>
@@ -42115,6 +42499,7 @@ function khMageFace(x, y) {
   ART.xo();
 }
 
+
 </script>
     <script>
 'use strict';
@@ -42866,6 +43251,7 @@ const khAura = (s) => {
     synDot(gx, gy, 4 + 6 * p + Math.sin(now * 0.02) * 1.2, Q);
   }
 };
+
 
 </script>
     <script>
@@ -44164,6 +44550,7 @@ function khSwords(c, x, y, R, big) {
   ZN.push(z);
 }
 
+
 </script>
     <script>
 'use strict';
@@ -45231,6 +45618,7 @@ Object.assign(MUT.text.blast, { kbash: '首次命中時爆炸', kquake: '震擊�
 Object.assign(MUT.text.orbit, { kbash: '盾影折返並再次衝撞', kquake: '震波收回並再次震擊', kthrow: '環繞最後的目標連續攻擊' });
 Object.assign(MUT.text.linger, { kbash: ['震盪領域 2.5 秒', '震盪領域 4 秒'], kquake: ['震盪領域 2.5 秒', '震盪領域 4 秒'], kthrow: ['震盪領域 2.5 秒', '震盪領域 4 秒'] });
 
+
 </script>
     <script>
 'use strict';
@@ -46138,6 +46526,7 @@ Object.assign(MUT.text.split, { kpierce: ['追加 1 道槍影', '追加 2 道槍
 Object.assign(MUT.text.blast, { kpierce: '首次命中時爆炸', kleap: '落地後再次爆炸', kring: '首次命中時爆炸' });
 Object.assign(MUT.text.orbit, { kpierce: ['槍影折返，造成 50% 傷害', '槍影折返，造成 80% 傷害'], kleap: '長槍再次落下', kring: '槍陣再次刺出' });
 Object.assign(MUT.text.linger, { kpierce: ['槍勢領域 2.5 秒', '槍勢領域 4 秒'], kleap: ['槍勢領域 2.5 秒', '槍勢領域 4 秒'], kring: ['槍勢領域 2.5 秒', '槍勢領域 4 秒'] });
+
 
 </script>
     <script>
@@ -47099,6 +47488,7 @@ Object.assign(MUT.text.blast, { kroar: '首次命中時爆炸', kchain: '首次�
 Object.assign(MUT.text.orbit, { kroar: '戰吼再次迴響', kchain: '鎖鏈再次射出', kghost: ['英靈追加 1 次攻擊，持續時間 +2 秒', '英靈追加 2 次攻擊，持續時間 +3 秒'] });
 MUT.text.echo.kghost = MUT.text.orbit.kghost;
 Object.assign(MUT.text.linger, { kroar: ['戰魂領域 2.5 秒', '戰魂領域 4 秒'], kchain: ['戰魂領域 2.5 秒', '戰魂領域 4 秒'], kghost: ['戰魂領域 2.5 秒', '戰魂領域 4 秒'] });
+
 
 </script>
     <script>
@@ -52069,6 +52459,7 @@ function kfPlan(k, o, { g, a, Z, F, t }) {
   if (k === 'kghost') o.note = `英靈抵擋 ${KFV.guard.n} 次攻擊`;
 }
 
+
 </script>
     <script>
 'use strict';
@@ -52586,6 +52977,7 @@ function khTrail(q, el, R, at, g, t) {
       ELP.dread(x, y - 2, (3.8 + Math.sin(now * 0.01 + i)) * g);
     });
 }
+
 
 </script>
     <script>
@@ -53586,6 +53978,7 @@ AR.face = (x, y) => {
   ART.end(AP_LN);
   ART.xo();
 };
+
 
 </script>
     <script>
@@ -54632,6 +55025,7 @@ AR.ico = {
     p(13, 4, 3, 3, 1);
   },
 };
+
 
 </script>
     <script>
@@ -55752,6 +56146,7 @@ Object.assign(MUT.text.split, { arain: ['追加 1 處小型箭雨', '追加 2 �
 Object.assign(MUT.text.blast, { arain: '首次命中時爆炸', asun: '首次命中時爆炸', aburst: '首次命中時爆炸' });
 Object.assign(MUT.text.orbit, { arain: ['箭矢再次落下，造成 50% 傷害', '箭矢再次落下，造成 80% 傷害'], asun: ['光箭折返，造成 50% 傷害', '光箭折返，造成 80% 傷害'], aburst: ['箭矢折返，造成 50% 傷害', '箭矢折返，造成 80% 傷害'] });
 Object.assign(MUT.text.linger, { arain: ['箭刃領域 2.5 秒', '箭刃領域 4 秒'], asun: ['箭刃領域 2.5 秒', '箭刃領域 4 秒'], aburst: ['箭刃領域 2.5 秒', '箭刃領域 4 秒'] });
+
 
 </script>
     <script>
@@ -56986,6 +57381,7 @@ Object.assign(MUT.text.blast, { amiasma: '首次命中時爆炸', afang: '首次
 Object.assign(MUT.text.orbit, { amiasma: '結束時收攏並爆發', afang: '結束時纏繞目標', aerode: '毒液收攏後再次爆裂' });
 Object.assign(MUT.text.linger, { amiasma: ['毒霧消散後，領域持續 2.5 秒', '毒霧消散後，領域持續 4 秒'], afang: ['劇毒領域 2.5 秒', '劇毒領域 4 秒'], aerode: ['劇毒領域 2.5 秒', '劇毒領域 4 秒'] });
 
+
 </script>
     <script>
 'use strict';
@@ -58091,6 +58487,7 @@ Object.assign(MUT.text.split, { atrap: ['首次觸發時彈出 2 個小型陷阱
 Object.assign(MUT.text.blast, { atrap: '首次觸發時追加爆炸', aroll: '爆炸後再次爆炸', abriar: '首次命中時爆炸' });
 Object.assign(MUT.text.orbit, { atrap: '首次觸發後，鏈夾環繞目標連續攻擊', aroll: '爆彈環繞爆心後再次爆炸', abriar: '荊棘收回並再次攻擊' });
 Object.assign(MUT.text.linger, { atrap: ['陷阱領域 2.5 秒', '陷阱領域 4 秒'], aroll: ['陷阱領域 2.5 秒', '陷阱領域 4 秒'], abriar: ['陷阱領域 2.5 秒', '陷阱領域 4 秒'] });
+
 
 </script>
     <script>
@@ -59474,6 +59871,7 @@ Object.assign(MUT.text.blast, { ahawk: '首次命中時爆炸', awolf: '狼靈�
 Object.assign(MUT.text.orbit, { ahawk: '獵鷹環繞最後的目標連續攻擊', awolf: '狼靈環繞首個目標連續撕咬', aplume: '翎羽環繞最後的目標連續攻擊' });
 Object.assign(MUT.text.linger, { ahawk: ['獵靈領域 2.5 秒', '獵靈領域 4 秒'], awolf: ['獵靈領域 2.5 秒', '獵靈領域 4 秒'], aplume: ['獵靈領域 2.5 秒', '獵靈領域 4 秒'] });
 MUT.text.echo.awolf = ['狼靈追加 1 次攻擊，持續時間 +2 秒', '狼靈追加 2 次攻擊，持續時間 +3 秒'];
+
 
 </script>
     <script>
@@ -63707,6 +64105,7 @@ function gfPlan(k, o, { g, a, Z, F, t, dir, dist }) {
   if (k === 'aplume') o.note = '環繞時清除敵方飛彈';
 }
 
+
 </script>
     <script>
 'use strict';
@@ -64255,6 +64654,7 @@ function aaTrail(q, el, R, at, g, t, L) {
     });
   }
 }
+
 
 </script>
     <script>
@@ -65163,6 +65563,7 @@ function hdChip(e) {
   e.textContent = q.n + (B.af === 'shield' ? (B.afs ? ` ×${B.afs}` : '・已擊破') : B.rg ? '・發動' : '');
 }
 
+
 </script>
     <script>
 'use strict';
@@ -65701,7 +66102,7 @@ async function netOpen(host, code) {
 }
 // 兩端內容（敵人、招式）不同就不能連
 const netSig = () => {
-  const s = ['v6', ...Object.keys(WVT), ...Object.keys(AFX), ...Object.keys(KIND), ...Object.keys(SPELLS), ...Object.keys(PERKS), ...Object.keys(LEVELS).flatMap((l) => Object.keys(LEVELS[l].moves))].join();
+  const s = ['v7', ...Object.keys(WVT), ...Object.keys(AFX), ...Object.keys(KIND), ...Object.keys(SPELLS), ...Object.keys(PERKS), ...Object.keys(LEVELS).flatMap((l) => Object.keys(LEVELS[l].moves))].join();
   let h = 7;
   for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0;
   return h;
@@ -65792,7 +66193,7 @@ const NETI = {
   // 開始：[模式, 關卡, 難度, 時間起點]
   go(c) {
     if (!NET.ix || NET.st !== 'lob' || !(c[1] === 'adv' || c[1] === 'one') || !netOwn(LEVELS, c[2])) return;
-    netBegin(c[1], c[2], netN(c[3], 0, 2), netN(c[4], 0, 1e12), c[1] === 'one' ? Math.floor(netN(c[5], 0, 5)) : 0);
+    netBegin(c[1], c[2], netN(c[3], 0, 2), netN(c[4], 0, 1e12), c[1] === 'one' ? Math.floor(netN(c[5], 0, LTMAX)) : 0);
   },
   lv(c) {
     if (!NET.ix || !NETS || !netOwn(LEVELS, c[2])) return;
@@ -67284,7 +67685,7 @@ function netLobbyUI(all) {
   E.hidden = o[0] === 'adv';
   $('lgr').hidden = $('lrn').hidden = !lt;
   if (E.children.length < 2)
-    for (let i = 0; i <= 5; i++) {
+    for (let i = 0; i <= LTMAX; i++) {
       const b = document.createElement('button');
       b.dataset.v = i;
       b.textContent = i ? ROMAN[i - 1] : '原版';
@@ -67382,6 +67783,7 @@ function netMenu() {
     netLobbyUI();
   };
 }
+
 
 </script>
     <script>
@@ -69696,6 +70098,7 @@ function netMenu() {
     },
   };
 }
+
 
 </script>
   </body>
