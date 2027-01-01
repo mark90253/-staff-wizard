@@ -1269,6 +1269,39 @@
         white-space: nowrap;
         pointer-events: none;
       }
+      #nhold {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 0.5rem;
+        background: #0a0714b8;
+        color: #ffe9b0;
+        text-align: center;
+      }
+      #nhold b {
+        font-size: 1.3rem;
+        font-weight: 900;
+      }
+      #nhold p {
+        margin: 0;
+      }
+      #nhold button {
+        padding: 0.5rem 1.6rem;
+        margin-top: 0.3rem;
+      }
+      #nlog {
+        position: absolute;
+        left: calc(var(--l, 0px) + 1.2rem);
+        bottom: 0.7rem;
+        margin: 0;
+        font-size: 0.86rem;
+        color: #cbbfe8;
+        bottom: calc(var(--b, 0.8rem) + 1.9rem);
+        max-width: 21rem;
+        color: #ffd27a;
+      }
       /* ---------- 單關、說明 ---------- */
       #solo,
       #help {
@@ -3291,7 +3324,7 @@
     </style>
   <style>#cui{display:none!important}</style>
   <script src="peerjs.min.js"></script>
-  <script src="p2p.js"></script>
+  <script src="p2p.js?v=13"></script>
   </head>
   <body>
     <div id="wrap" class="off">
@@ -3333,6 +3366,7 @@
           <p id="tsub">俯視版・四名冒險者</p>
         </div>
         <p id="sv" aria-live="polite"></p>
+        <p id="nlog" hidden></p>
         <div id="cui"><claude-share></claude-share><claude-comment></claude-comment><claude-people></claude-people></div>
         <div class="menu">
           <div class="route" id="trt"></div>
@@ -3622,6 +3656,11 @@
         </div>
       </section>
       <div id="nwait" aria-live="polite" hidden></div>
+      <div id="nhold" aria-live="polite" hidden>
+        <b>連線中斷，正在重新連線</b>
+        <p>遊戲已暫停，剩餘 <span id="nhs">60</span> 秒</p>
+        <button class="px" id="nhq">不等待</button>
+      </div>
       <div id="trans" hidden>
         <span id="ta"></span><b id="tb"></b><span id="tc"></span>
         <div class="route" id="tr"></div>
@@ -3907,6 +3946,13 @@ const ART = (() => {
       if (ek) x = ax + (x - ax) / ek;
       return on ? ox + ((x - ox) / iz) * f : x;
     };
+  // 以下所有描點都只跑畫面內的範圍：數值異常（時間跳動、對方位置飛出）時圖形可能大到天文數字，
+  // 沒有這道限制會讓整頁卡死，手機瀏覽器接著強制重新載入
+  const X0 = (v) => Math.max(Math.floor(v), OX - 2),
+    X1 = (v) => Math.min(v, OX + AW + 2),
+    Y0 = (v) => Math.max(Math.floor(v), OY - 2),
+    Y1 = (v) => Math.min(v, OY + AH + 2),
+    NMAX = 3000;
   function poly(Q, R, fn) {
     const P = on || ek ? Q.map((p) => [TX(p[0]), TY(p[1])]) : Q;
     let a = 1e9,
@@ -3915,7 +3961,8 @@ const ART = (() => {
       a = Math.min(a, p[1]);
       b = Math.max(b, p[1]);
     }
-    for (let y = Math.ceil(a - 0.5); y <= b; y++) {
+    b = Y1(b);
+    for (let y = Math.max(Math.ceil(a - 0.5), OY - 2); y <= b; y++) {
       const X = [];
       for (let i = 0; i < P.length; i++) {
         const p = P[i],
@@ -3926,8 +3973,9 @@ const ART = (() => {
       X.sort((m, n) => m - n);
       for (let i = 0; i + 1 < X.length; i += 2) {
         const l = Math.round(X[i]),
-          r = Math.round(X[i + 1]);
-        for (let x = l; x <= r; x++) {
+          r = Math.round(X[i + 1]),
+          xe = X1(r);
+        for (let x = Math.max(l, OX - 2); x <= xe; x++) {
           let u = (x - l) / Math.max(1, r - l);
           if (f < 0) u = 1 - u;
           P0(x, y, tone(R, fn ? fn(u, ix(x), iy(y)) : 0.5, x, y));
@@ -3940,8 +3988,8 @@ const ART = (() => {
     cy = TY(cy);
     rx *= z;
     ry *= z;
-    for (let y = Math.floor(cy - ry); y <= cy + ry; y++)
-      for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
+    for (let y = Y0(cy - ry), ye = Y1(cy + ry); y <= ye; y++)
+      for (let x = X0(cx - rx), xe = X1(cx + rx); x <= xe; x++) {
         const u = ((x - cx) / rx) * f,
           v = (y - cy) / ry;
         if (u * u + v * v <= 1) P0(x, y, tone(R, fn ? fn(u, v) : 0.55 - u * 0.25 - v * 0.4, x, y));
@@ -3953,7 +4001,7 @@ const ART = (() => {
     ay = TY(ay);
     by = TY(by);
     w = Math.max(1, Math.round(w * (z < 1 ? z + 0.12 : z)));
-    const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) * 1.3)),
+    const n = Math.min(NMAX, Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) * 1.3))),
       st = Math.abs(bx - ax) < Math.abs(by - ay);
     for (let i = 0; i <= n; i++) {
       const k = i / n,
@@ -4002,8 +4050,8 @@ const ART = (() => {
     cx = TX(cx);
     cy = TY(cy);
     r *= z;
-    for (let y = Math.floor(cy - r); y <= cy + r; y++)
-      for (let x = Math.floor(cx - r); x <= cx + r; x++) {
+    for (let y = Y0(cy - r), ye = Y1(cy + r); y <= ye; y++)
+      for (let x = X0(cx - r), xe = X1(cx + r); x <= xe; x++) {
         const d = Math.hypot(x - cx, y - cy) / r;
         if (d <= 1) g0(x, y, R[Math.min(R.length - 1, Math.floor((1 - d) * R.length))]);
       }
@@ -4013,7 +4061,7 @@ const ART = (() => {
     bx = TX(bx);
     ay = TY(ay);
     by = TY(by);
-    const n = Math.ceil(Math.hypot(bx - ax, by - ay)) || 1;
+    const n = Math.min(NMAX, Math.ceil(Math.hypot(bx - ax, by - ay)) || 1);
     for (let i = 0; i <= n; i++) {
       const x = lerp(ax, bx, i / n),
         y = lerp(ay, by, i / n);
@@ -4039,8 +4087,8 @@ const ART = (() => {
     cy = ey(cy);
     rx = Math.min(400, rx * (ek || 1)); // 上限：數值異常時不讓畫面卡死
     const ry = rx * 0.42;
-    for (let y = Math.floor(cy - ry); y <= cy + ry; y++)
-      for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
+    for (let y = Y0(cy - ry), ye = Y1(cy + ry); y <= ye; y++)
+      for (let x = X0(cx - rx), xe = X1(cx + rx); x <= xe; x++) {
         const d = Math.hypot((x - cx) / rx, (y - cy) / ry);
         if (d < 1) {
           const a = x - OX,
@@ -27789,7 +27837,7 @@ const RUN = {
             y = v + Math.sin(a) * w,
             sy = y * FY - 12 - Math.sin(k * Math.PI) * 26;
           fireball(q, x, sy, r1, t);
-          tr(x, y);
+          if (tr) tr(x, y);
           FX.light(x, sy + 16, 100, c.C[1], 0.8);
           if (Math.random() < 0.6) V.ember(x, y, y * FY - sy, { r: r1 * 0.45, life: 0.4 });
         });
@@ -28260,7 +28308,7 @@ const RUN = {
             r = lerp(40, 78, seg(t, 0, 300));
           x = P.x + Math.cos(a) * r;
           y = P.y + Math.sin(a) * r;
-          tr(x, y);
+          if (tr) tr(x, y);
         } else if (e && skIn(e, 30)) {
           const a = Math.atan2(e.y - y, e.x - x),
             v = Math.min(D2(e, { x, y }), 78 * s);
@@ -69653,7 +69701,9 @@ const NETV = {
   rest: 0.3, // 冒險過關後恢復的生命比例
   perkMs: 25000, // 選強化的時限，超過自動選第一個
   runeMs: 60000, // 更換符文的時限，超過自動進入下一波
-  lostMs: 6000, // 多久沒有訊號算斷線
+  lostMs: 6000, // 大廳：多久沒有訊號算斷線
+  holdMs: 2500, // 遊戲中：多久沒有訊號就暫停等待重新連線
+  waitMs: 60000, // 遊戲中：最多等多久
   pres: 80, // 位置、敵人快照、指令的送出間隔（毫秒）
   snap: 120,
   cmd: 60,
@@ -69927,7 +69977,9 @@ function netPing(d) {
     const t = netT(),
       rtt = t - netN(d.t, 0, 1e12);
     if (rtt < 0 || rtt > 3000 || d.e !== NET.ep) return;
-    NET.ps.push({ t, rtt, o: netN(d.n, 0, 1e12) + rtt / 2 - t });
+    const o1 = netN(d.n, 0, 1e12) + rtt / 2 - t;
+    if (NET.off != null && Math.abs(o1 - NET.off) > 900 + rtt / 2) (NET.ps = []), (NET.off = null); // 有一方停住過：舊的對時作廢
+    NET.ps.push({ t, rtt, o: o1 });
     if (NET.ps.length > 14) NET.ps.shift();
     const S = NET.ps.slice().sort((a, b) => a.rtt - b.rtt),
       L = S.slice(0, Math.min(3, S.length)),
@@ -69962,14 +70014,16 @@ function netClock(ms) {
 // 主迴圈：畫面卡住時補足時間，兩邊的時間才不會越差越多
 function netLoop(raw, step) {
   if (raw > 1200) {
-    NET.seen = Math.max(NET.seen, netT() - 2500); // 剛從背景回來：先給對方一點時間回應
-    if (!NETG && NET.play) {
-      now += raw;
+    NET.seen = Math.max(NET.seen, netT() - 1500); // 剛從背景回來：先給對方一點時間回應
+    if (NETG) (NET.ps = []), (NET.off = null); // 停住期間的對時不準，重新對時前不追趕
+    if (!NETG && NET.play && !NET.hold) {
+      now += Math.min(raw, NETV.holdMs); // 更久的話對方已暫停等待，不必再往前
       netClear();
       netSend(['js']);
     }
     raw = 16;
   }
+  if (NET.hold) return; // 等待重新連線：兩邊都停住
   const n = Math.min(6, Math.ceil(raw / 45));
   for (let i = 0; i < n && NETON; i++) step(raw / n);
 }
@@ -70001,7 +70055,10 @@ function netTick() {
   const t = netT();
   if (netLive() && NET.peer) {
     if (NET.leftT && t - NET.leftT > 2500) return netLost();
-    if (t - NET.seen > NETV.lostMs) return netLost();
+    const gap = t - NET.seen;
+    if (gap > (NETS ? NETV.waitMs : NETV.lostMs)) return netLost();
+    if (NETS && NETON && run !== 'over') netHold(t, gap);
+    if (t - (NET.lgT || 0) > 2000) (NET.lgT = t), netLog_(1);
     if (NET.ix === 1 && t - NET.pingT > (NET.ps.length < 6 ? 180 : NETV.ping)) {
       NET.pingT = t;
       netEmit('ping', { i: NET.sid, t: netR(t, 10), l: Math.round(NET.rtt), j: Math.round(NET.jit) });
@@ -70017,8 +70074,57 @@ function netTick() {
   }
   if (NET.st === 'lob' && t - (NET.uiT || 0) > 500) netLobbyUI();
   if (NET.st === 'find' && t > NET.findT) netFound(1);
-  if (NETS && phase === 'perk') netPerkT();
+  if (NETS && phase === 'perk' && !NET.hold) netPerkT();
 }
+// 遊戲中短暫斷線（切到別的 App、換網路）：兩邊暫停，等連線恢復後接著玩；超過 waitMs 才結束
+function netHold(t, gap) {
+  const on = NET.hold ? gap > 700 : gap > NETV.holdMs;
+  if (on) {
+    if (!NET.hold) {
+      NET.hold = t - gap;
+      NET.drops = (NET.drops || 0) + 1;
+      if (G3 && SND.music) SND.music(0);
+    }
+    $('nhold').hidden = false;
+    $('nhq').textContent = NET.ix ? '離開房間' : '改為單人繼續';
+    $('nhs').textContent = Math.max(0, Math.ceil((NETV.waitMs - gap) / 1000));
+  } else if (NET.hold) {
+    const d = t - NET.hold;
+    NET.hold = 0;
+    $('nhold').hidden = true;
+    if (NET.pkT) NET.pkT += d;
+    NET.ps = [];
+    if (NETG) NET.off = null; // 時鐘重新對時
+    if (NET.play) netClear();
+    SND.music(B ? B.ph : 1);
+    caption('連線已恢復', '', '#7dffb0');
+  }
+}
+// 連線紀錄：遊戲中每 2 秒記一次。頁面被瀏覽器重新載入時不會正常收尾，下次開啟就能分辨是斷線還是重新載入
+const NETLG = 'starstaff-top-net';
+function netLog_(on) {
+  try {
+    if (on && NETS) localStorage.setItem(NETLG, JSON.stringify({ t: Date.now(), h: HERO, lv: LV, w: wave, ix: NET.ix, n: NET.drops || 0 }));
+    else if (!on) localStorage.removeItem(NETLG);
+  } catch (e) {}
+}
+function netLogRead() {
+  let o = null;
+  try {
+    o = JSON.parse(localStorage.getItem(NETLG));
+    localStorage.removeItem(NETLG);
+  } catch (e) {}
+  if (!o || !(Date.now() - o.t < 180000)) return;
+  const e = $('nlog');
+  e.textContent = `上次雙人遊玩時，頁面被${o.ph ? '關閉或重新整理' : '瀏覽器強制重新載入'}（${(HEROS[o.h] || {}).n || ''}・${(LEVELS[o.lv] || {}).n || ''}・第 ${o.w} 波）`;
+  e.hidden = false;
+}
+addEventListener('pagehide', () => {
+  try {
+    const o = JSON.parse(localStorage.getItem(NETLG));
+    if (o) localStorage.setItem(NETLG, JSON.stringify(Object.assign(o, { ph: 1 })));
+  } catch (e) {}
+});
 // ---------- presence：自己的位置與狀態 ----------
 function netPres() {
   const o = { v: NET.sig, ro: NET.ix ? 'g' : 'h', to: NET.peer || '', i: NET.sid || 0, k: NET.inS };
@@ -70078,7 +70184,7 @@ function netPeers(c) {
   if (NET.st === 'find') netFound(0);
   if (NET.st === 'open') {
     // 主機：有人帶著同一版本來敲門
-    const p = L.find((p) => !p.sameTab && p.kind !== 'agent' && p.presence && p.presence.ro === 'g' && p.presence.to === NET.me);
+    const p = L.find((p) => !p.sameTab && !p.stale && p.kind !== 'agent' && p.presence && p.presence.ro === 'g' && p.presence.to === NET.me);
     if (!p) return;
     if (p.presence.v !== NET.sig) return netMsg('隊友的遊戲版本不同，請雙方重新整理頁面。');
     NET.peer = p.peer;
@@ -70089,7 +70195,7 @@ function netPeers(c) {
 // 隊友：在房間裡找主機
 function netFound(end) {
   const L = NET.room.peers(),
-    h = L.find((p) => !p.sameTab && p.presence && p.presence.ro === 'h');
+    h = L.find((p) => !p.sameTab && !p.stale && p.presence && p.presence.ro === 'h');
   if (!h) {
     if (!end) return;
     netLeave(1);
@@ -70172,7 +70278,7 @@ async function netOpen(host, code) {
 }
 // 兩端內容（敵人、招式）不同就不能連
 const netSig = () => {
-  const s = ['v12', ...Object.keys(WVT), ...Object.keys(AFX), ...Object.keys(KIND), ...Object.keys(SPELLS), ...Object.keys(PERKS), ...Object.keys(LEVELS).flatMap((l) => Object.keys(LEVELS[l].moves))].join();
+  const s = ['v13', ...Object.keys(WVT), ...Object.keys(AFX), ...Object.keys(KIND), ...Object.keys(SPELLS), ...Object.keys(PERKS), ...Object.keys(LEVELS).flatMap((l) => Object.keys(LEVELS[l].moves))].join();
   let h = 7;
   for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0;
   return h;
@@ -70197,7 +70303,9 @@ function netLeave(quiet) {
   NETS = null;
   Math.random = NETRND;
   if (NET.P && P !== NET.P && NET.A && P === NET.A.P) P = NET.P;
-  Object.assign(NET, { st: '', room: null, peer: '', sid: 0, A: null, play: 0, card: null });
+  Object.assign(NET, { st: '', room: null, peer: '', sid: 0, A: null, play: 0, card: null, hold: 0, drops: 0 });
+  $('nhold').hidden = true;
+  netLog_(0);
   netWait('');
   if (r) netTry(() => setTimeout(() => r.leave && r.leave(), quiet ? 0 : 200));
 }
@@ -70238,7 +70346,9 @@ function netAlone() {
   const w = NET.wait;
   const r = NET.room;
   clearInterval(NET.tm);
-  Object.assign(NET, { st: '', room: null, peer: '', sid: 0, A: null });
+  Object.assign(NET, { st: '', room: null, peer: '', sid: 0, A: null, hold: 0, drops: 0 });
+  $('nhold').hidden = true;
+  netLog_(0);
   if (r) netTry(() => r.leave());
   if (ov) {
     NETS = null;
@@ -71789,6 +71899,8 @@ function netMenu() {
     };
   };
   on('bnet', () => netShow());
+  on('nhq', () => (NET.ix === 1 ? (netLeave(), menuTitle()) : netLost()));
+  netLogRead();
   on('nback', menuTitle);
   on('lout', menuTitle);
   on('nopen', () => netOpen(1));
