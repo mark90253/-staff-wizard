@@ -41,6 +41,7 @@
         -webkit-touch-callout: none;
         -webkit-tap-highlight-color: transparent;
         overscroll-behavior: none;
+        touch-action: none;
       }
       #wrap {
         position: fixed;
@@ -73981,6 +73982,50 @@ function netMenu() {
       if (e.pointerType === 'mouse') KEY.fire = false;
     });
   gc.addEventListener('contextmenu', (e) => e.preventDefault());
+  // ---------- 防止瀏覽器放大畫面 ----------
+  // iOS Safari 會忽略 user-scalable=no，連點、雙指與長按都可能放大，因此直接攔下觸控的預設動作。
+  // 戰鬥操作只用 pointer 事件，不受影響；選單按鈕靠 click，連點時由這裡補發。
+  {
+    const no = (e) => e.cancelable && e.preventDefault(),
+      PL = { passive: false, capture: true },
+      PAD = '#g,#bP,#bD,#bA,#s0,#s1,#s2',
+      txt_ = (q) => q.closest && q.closest('input,textarea');
+    let lt = -1e9, // 上一次手指離開的時刻
+      s0 = null;
+    document.addEventListener('touchstart', (e) => {
+      const q = e.target, f = e.changedTouches[0];
+      s0 = e.touches.length === 1 ? { q, x: f.clientX, y: f.clientY } : null;
+      if (q.closest && q.closest(PAD)) no(e);
+    }, PL);
+    document.addEventListener('touchmove', (e) => {
+      const f = e.changedTouches[0];
+      if (s0 && Math.hypot(f.clientX - s0.x, f.clientY - s0.y) > 10) s0.mv = 1;
+      if (!txt_(e.target)) no(e);
+    }, PL);
+    document.addEventListener('touchend', (e) => {
+      const fast = e.timeStamp - lt < 500, q = e.target, t = s0;
+      lt = e.timeStamp;
+      if (!fast || txt_(q) || !e.cancelable) return;
+      const had = e.defaultPrevented;
+      e.preventDefault();
+      s0 = null;
+      if (had || !t || t.mv || t.q !== q || q.closest(PAD)) return;
+      if (SCRL.block) return void (SCRL.block = 0); // 剛拖曳或停住慣性捲動，不算點擊
+      q.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: t.x, clientY: t.y }));
+    }, PL);
+    for (const k of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) document.addEventListener(k, no, PL);
+    // 萬一仍被放大（例如輔助使用設定），自動還原
+    const vv = window.visualViewport, mt = document.querySelector('meta[name=viewport]');
+    let vt = 0;
+    if (vv && mt) vv.addEventListener('resize', () => {
+      clearTimeout(vt);
+      if (vv.scale > 1.02) vt = setTimeout(() => {
+        const c = mt.content;
+        mt.content = c + ', minimum-scale=1';
+        setTimeout(() => (mt.content = c), 60);
+      }, 250);
+    });
+  }
   addEventListener('keydown', (e) => {
     const c = e.code;
     if (c === 'Escape' || c === 'KeyP') {
