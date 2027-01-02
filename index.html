@@ -3455,7 +3455,7 @@
         </ul>
         <ul>
           <li>
-            <i style="--c: #d9c9ff"></i><span><b>移動</b><span data-h="mg">拖曳畫面左側以移動，並自動射擊附近的敵人。</span><span data-h="ps">拖曳畫面左側以移動，並自動攻擊：距離較遠時射出飛刃，靠近敵人時改為揮刀。衝刺或施展技能時召回飛刃，再次造成傷害。完美格擋後，下一次攻擊為回刃，並可觸發反擊效果。</span><span data-h="ar">拖曳畫面左側以移動，並自動射擊附近的敵人；站定時射擊速度提升。完美格擋後，下一次攻擊為回擊箭，下一次施展技能時觸發反擊效果。</span><span data-h="kn">拖曳畫面左側以移動，靠近敵人時自動斬擊。完美格擋後，下一次攻擊為盾反，下一次施展技能時觸發反擊效果。</span></span>
+            <i style="--c: #d9c9ff"></i><span><b>移動</b><span data-h="mg">拖曳畫面左側以移動，並自動射擊附近的敵人。</span><span data-h="ps">拖曳畫面左側以移動，並自動攻擊：射出飛刃攻擊中距離的敵人，靠近時揮刀並同時射出飛刃。衝刺或施展技能時召回飛刃，再次造成傷害。完美格擋後，下一次攻擊為回刃，並可觸發反擊效果。</span><span data-h="ar">拖曳畫面左側以移動，並自動射擊附近的敵人；站定時射擊速度提升。完美格擋後，下一次攻擊為回擊箭，下一次施展技能時觸發反擊效果。</span><span data-h="kn">拖曳畫面左側以移動，靠近敵人時自動斬擊。完美格擋後，下一次攻擊為盾反，下一次施展技能時觸發反擊效果。</span></span>
           </li>
           <li>
             <i style="--c: #5ab8ff"></i><span><b data-w>施放法術</b>點擊自動瞄準；按住顯示範圍，拖曳指定方向。</span>
@@ -3565,7 +3565,7 @@
                 <i style="--c: #f4fcff"></i><span><b>回刃</b>　完美格擋後 1.5 秒內，下一次攻擊改為召回所有飛刃，傷害加倍，並以十字斬攻擊周圍敵人</span>
               </li>
               <li data-h="ps">
-                <i style="--c: #8fe0ff"></i><span><b>震刃（由遠而近）</b>　揮刀命中插有飛刃的敵人時，震出全部飛刃並造成額外傷害。刀戰與獸魂技能同樣可引爆插在敵人身上的飛刃</span>
+                <i style="--c: #8fe0ff"></i><span><b>震刃（由遠而近）</b>　揮刀命中插有飛刃的敵人時，震出全部飛刃並造成額外傷害；揮刀時射出的飛刃威力減半。刀戰與獸魂技能同樣可引爆插在敵人身上的飛刃</span>
               </li>
               <li data-h="ps">
                 <i style="--c: #ff8850"></i><span><b>斬意（由近而遠）</b>　每次揮刀命中累積 1 層，最多 4 層，持續 6 秒。拉開距離後的下一次射擊，或施展飛刃、念力技能時，每層射出 1 把貫穿飛刃</span>
@@ -5841,14 +5841,15 @@ if (STO.getItem('starstaff-top-hero') === 'ar') {
 // ================= 念刃師：資料、規則登記（做法在 psi-atk.js） =================
 // 登記方式同弓箭手（archer.js），用 h: 'ps' 區分；全域名稱用 pv 開頭。融合一律用前一招代號當鍵
 // 飛刃 P.pb：home 身邊、fly 射出、in 插在敵人身上、gnd 插在地上、back 召回中
-HEROS.ps = { n: '念刃師', t: '遠近雙式', d: '遠距離射出飛刃，近距離揮斬長刀，並可互相強化。施展飛刃、念力、刀戰與獸魂技能，完美格擋後可發動回刃。', rate: [4, 3, 4], bars: ['生命', '心力', '刃勢'], load: ['prain', 'pblink', 'pclaw'], key: 'starstaff-top-load-ps', staff: 'pstd', hat: 'pband' };
+HEROS.ps = { n: '念刃師', t: '遠近雙式', d: '射出飛刃攻擊中距離的敵人，近距離揮斬長刀並同時射出飛刃。攻擊距離介於騎士與弓箭手之間，生命較低。施展飛刃、念力、刀戰與獸魂技能，完美格擋後可發動回刃。', rate: [2, 3, 4], bars: ['生命', '心力', '刃勢'], load: ['prain', 'pblink', 'pclaw'], key: 'starstaff-top-load-ps', staff: 'pstd', hat: 'pband' };
 const isPs = () => HERO === 'ps';
 const PV = {
-  hp: 100, mp: 45, regen: 1, range: 170, cast: 120,
-  atk: { ms: 320, dmg: [6, 6, 6, 8], v: 640, mp: [1.5, 1.5, 1.5, 3.8], chg: 0.1 }, // 遠：飛刃
-  nr: 52, // 這個距離以內改為揮刀（已在揮刀時多留 16，避免來回切換）
+  hp: 85, mp: 45, regen: 1, range: 170, cast: 120,
+  atk: { ms: 320, dmg: [6, 6, 6, 8], v: 640, range: 115, mp: [1.5, 1.5, 1.5, 3.8], chg: 0.1 }, // 飛刃。range：射程（騎士斬擊約 62～74、弓箭手 165）；上面的 PV.range 只給技能用
+  close: { d: 0.5, k: 0.5, wait: 150 }, // 揮刀時同時射出的飛刃：命中、拔出傷害的倍率；揮出後多久射出
+  nr: 52, // 這個距離以內揮刀並同時射出飛刃（已在揮刀時多留 16，避免來回切換）
   sw: { dmg: [7, 7, 7, 12.5], r: [66, 66, 70, 84], half: [1.2, 1.2, 1.05, 1.4], t: [0.95, 0.95, 1, 1.35], mp: [1.9, 1.9, 1.9, 4.4] }, // 近：長刀四段
-  yi: { max: 4, ms: 6000, dmg: 9, L: 235, fly: 330 }, // 斬意：拉開後每層 1 把貫穿飛刃
+  yi: { max: 4, ms: 6000, dmg: 9, L: 160, fly: 330 }, // 斬意：拉開後每層 1 把貫穿飛刃
   zhen: 1.7, boom: 1.25, // 震刃、刀戰與獸魂招式引爆插刃的倍率
   parry: { gain: 12, bgain: 5 },
   pow: 0.72, // 技能傷害的總倍率
@@ -6064,7 +6065,6 @@ if (STO.getItem('starstaff-top-hero') === 'ps') {
   HERO = 'ps';
   LOAD = loadRead();
 }
-
 </script>
     <script>
 'use strict';
@@ -66229,16 +66229,17 @@ function pvRecall(k = 1, r = 0, only = null) {
     if (only && (b.e !== only || b.st !== 'in')) continue;
     n++;
     b.hit = [];
+    const bk = M_ * (b.nr ? PV.close.k : 1);
     if (b.st === 'in' && pvLive(b.e)) {
       const e = b.e;
       b.hit.push(e);
-      dmg(e, (PV.pull * (1 + PV.multi * ((cnt.get(e) || 1) - 1)) + (e.scar || 0) * PV.scar) * M_, rip ? '#ffffff' : KEL.edge.C[1], rip ? 1 : 0);
+      dmg(e, (PV.pull * (1 + PV.multi * ((cnt.get(e) || 1) - 1)) + (e.scar || 0) * PV.scar) * bk, rip ? '#ffffff' : KEL.edge.C[1], rip ? 1 : 0);
       V.sparks(e.x, e.y, 14, 2, KEL.edge.C, { v: 90, to: P, life: 0.4 });
       if (rip && has('blast') && rsOkAny('blast') && syn('psev')) area(e.x, e.y, 34, (q) => dmg(q, 8, KEL.edge.C[1])), n < 4 && FX.ring(e.x, e.y, '#ffc090', 34, 200, 0, 3);
     }
     b.st = 'back';
     b.t = now;
-    b.k = M_;
+    b.k = bk;
     b.wide = syn('pflow') ? 2.2 : 1;
   }
   if (n) SND.whoosh();
@@ -66254,9 +66255,11 @@ function pvZhen(e) {
   for (let i = 0; i < rn && T.length; i++) {
     const b = L[i], q = T[i % T.length];
     dmg(e, PV.pull * pvPk(), KEL.edge.C[1]);
-    Object.assign(b, { st: 'fly', t: now, tg: q, a: pvA(e, q), left: 220, hit: [e], heavy: false, gn: 1, bn: 0, rn: 0, el: '', d: PV.atk.dmg[0], vl: {} });
+    Object.assign(b, { st: 'fly', t: now, tg: q, a: pvA(e, q), left: 220, hit: [e], nr: 0, heavy: false, gn: 1, bn: 0, rn: 0, el: '', d: PV.atk.dmg[0], vl: {} });
   }
+  const far = L.some((b) => !b.nr);
   pvRecall(PV.zhen, 0, e);
+  if (!far) return; // 只有近身射出的飛刃：不加演出，避免每刀都閃
   SND.clank(0.4);
   pxSig(29, e.x, e.y, 30 + n * 5, 420, PXP.E, 6 + n * 2);
   V.star(e.x, e.y * FY - e.ry * 0.6, 14 + n * 4, 6 + n, PXR.E, 170);
@@ -66304,6 +66307,7 @@ function pvSlash(n, t, a, ms) {
     if (hv) SND.shing();
     FX.light(O.x + Math.cos(a) * 30, O.y * FY - 10, 90, PXP.S[2], 0.5);
   });
+  after(PV.close.wait + w0, () => ok() && pvClose(t));
   after(90 + w0, () => {
     if (!ok()) return;
     const x = O.x, y = O.y, L = foes().filter((e) => !e.mist && inside({ k: 's', x, y, a, r: R, half }, e.x, e.y, e.r * 0.7));
@@ -66340,14 +66344,21 @@ function pvThrow(n, t, a) {
   const heavy = n === 3, H = P.pb.filter((b) => b.st === 'home'), N = Math.min(H.length, heavy ? (syn('pthou') ? 4 : 2) : 1), vl = { g: 0 };
   for (let i = 0; i < N; i++) {
     const b = H[i], q = a + (i - (N - 1) / 2) * 0.16;
-    Object.assign(b, { st: 'fly', t: now, a: q, tg: t, left: PV.range + 40, hit: [], heavy, n, vl, el: pvInfuse(n), rn: lv('pric'), d: PV.atk.dmg[n] * (heavy && P.staff === 'pheavy' ? 1.8 : 1) });
+    Object.assign(b, { st: 'fly', t: now, a: q, tg: t, left: PV.atk.range + 30, hit: [], nr: 0, heavy, n, vl, el: pvInfuse(n), rn: lv('pric'), d: PV.atk.dmg[n] * (heavy && P.staff === 'pheavy' ? 1.8 : 1) });
   }
   if (t) pvFire('throw', t, a);
   SND.aaLoose(heavy);
 }
+// 揮刀時同時射出 1 把：傷害較低，不恢復心力，也不觸發攻擊類效果（揮刀本身已觸發）
+function pvClose(t) {
+  const b = P.pb && P.pb.find((b) => b.st === 'home'), e = pvLive(t) ? t : pvNear(P.x, P.y, PV.atk.range)[0];
+  if (!b || !e) return;
+  Object.assign(b, { st: 'fly', t: now, a: pvA(P, e), tg: e, left: PV.atk.range + 30, hit: [], nr: 1, gn: 1, heavy: false, n: 0, vl: {}, el: '', rn: lv('pric'), d: PV.atk.dmg[0] * PV.close.d });
+  SND.aaLoose(false);
+}
 function pvStrike(b, e) {
   b.hit.push(e);
-  if (!b.bn) pvFire('hit', e), b.heavy && !b.gn && pvFire('next', e, '', '');
+  if (!b.bn && !b.nr) pvFire('hit', e), b.heavy && !b.gn && pvFire('next', e, '', '');
   const guard = !b.heavy && !(e.stun > now) && (e.arm ? AA.armK : e.kind === 'hard' || e.kind === 'guard' ? AA.guardK : 1);
   dmg(e, b.d * (b.bn ? 0.5 : 1) * (guard || 1), guard && guard < 1 ? '#b8c4d8' : KEL.edge.C[b.heavy ? 0 : 1], b.heavy && !b.bn ? 1 : 0);
   if (!b.bn && !b.gn) {
@@ -66483,7 +66494,7 @@ const PS = {
     if (casting() || P.dashT > now || P.hurtT > now || now - P.parT < 140 || !P.pb) return;
     const rip = P.ripT > now && now >= P.ripAt;
     if (!rip && now < P.boltT) return;
-    const t = aimT(rip ? 260 : PV.range);
+    const t = aimT(rip ? 260 : PV.atk.range);
     if (!t) return;
     const a = Math.atan2(t.y - P.y, t.x - P.x), ms = pvMs();
     if (now - P.lastB > 1200) P.combo = 0;
@@ -66907,7 +66918,6 @@ function pvField(c, x, Y, R, S, t, g) {
     else ART.glowLine(x + u - h * 0.6, Y + v * FY, x + u + h * 0.6, Y + v * FY - h, 1, Q[h > 6 ? 3 : 2]);
   }
 }
-
 </script>
     <script>
 'use strict';
@@ -70278,7 +70288,7 @@ async function netOpen(host, code) {
 }
 // 兩端內容（敵人、招式）不同就不能連
 const netSig = () => {
-  const s = ['v13', ...Object.keys(WVT), ...Object.keys(AFX), ...Object.keys(KIND), ...Object.keys(SPELLS), ...Object.keys(PERKS), ...Object.keys(LEVELS).flatMap((l) => Object.keys(LEVELS[l].moves))].join();
+  const s = ['v15', ...Object.keys(WVT), ...Object.keys(AFX), ...Object.keys(KIND), ...Object.keys(SPELLS), ...Object.keys(PERKS), ...Object.keys(LEVELS).flatMap((l) => Object.keys(LEVELS[l].moves))].join();
   let h = 7;
   for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0;
   return h;
@@ -73084,7 +73094,7 @@ function netMenu() {
       rgA = 0;
       return;
     }
-    const r = isAr() ? aaRange() : isPs() ? PV.range : CFG.bolt.range;
+    const r = isAr() ? aaRange() : isPs() ? PV.atk.range : CFG.bolt.range;
     rgR = rgR ? lerp(rgR, r, 0.25) : r;
     rgA = lerp(rgA, near(P.x, P.y, r) ? KRG.farOn : KRG.farOff, 0.15);
     FX.aim({ k: 'c', x: P.x, y: P.y, r: rgR, sub: 1 }, KRG.c, rgA);
@@ -74332,8 +74342,6 @@ function netMenu() {
     },
   };
 }
-
-
 </script>
   </body>
 </html>
