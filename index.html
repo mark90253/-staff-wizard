@@ -420,36 +420,6 @@
         --c1: #5ab0e8;
         font-size: 0.95rem;
       }
-      #bR {
-        right: calc(var(--r) + 8.6rem);
-        bottom: calc(var(--b) + 10.2rem);
-        width: 4.3rem;
-        height: 4.3rem;
-        --c: #1c4a6a;
-        --c1: #7ab8dc;
-        font-size: 1.05rem;
-      }
-      #bR em {
-        position: absolute;
-        right: -0.2rem;
-        top: -0.1rem;
-        font:
-          600 0.9rem/1.35rem 'Pixelify Sans',
-          monospace;
-        min-width: 1.35rem;
-        background: #2a5ac8;
-        border-radius: 0.7rem;
-        box-shadow: 0 0 0 0.12rem #0a0714;
-      }
-      #bR.no {
-        filter: saturate(0.3) brightness(0.65);
-      }
-      #bR.go {
-        --c: #2c7cae;
-        --c1: #e4f6ff;
-        --e: #dff4ff;
-        animation: pu 0.5s infinite alternate;
-      }
       .sp {
         width: 4.7rem;
         height: 4.7rem;
@@ -651,8 +621,7 @@
         --e: #fff;
         transform: scale(1.14);
       }
-      #pad.aim #bA,
-      #pad.aim #bR {
+      #pad.aim #bA {
         visibility: hidden;
       }
       .dead #pad,
@@ -3385,7 +3354,7 @@
       <div id="sys" class="hud"><button id="bFull" hidden>全螢幕</button><button id="bMute" aria-label="音效">音</button><button id="bPause">暫停</button></div>
       <div id="pad" class="hud">
         <button id="bA" class="b" hidden>攻擊</button><button id="bP" class="b">格擋<kbd>K</kbd></button><button id="bD" class="b">衝刺<kbd>空白</kbd></button
-        ><button id="bR" class="b" data-h="ps">收刃<em>6</em><kbd>R</kbd></button><button id="s0" class="b sp"></button><button id="s1" class="b sp"></button><button id="s2" class="b sp"></button>
+        ><button id="s0" class="b sp"></button><button id="s1" class="b sp"></button><button id="s2" class="b sp"></button>
         <div id="cx" class="b" hidden>取消</div>
       </div>
       <div id="cap" aria-live="polite"><b></b><span></span></div>
@@ -3486,7 +3455,7 @@
         </ul>
         <ul>
           <li>
-            <i style="--c: #d9c9ff"></i><span><b>移動</b><span data-h="mg">拖曳畫面左側以移動，並自動射擊附近的敵人。</span><span data-h="ps">拖曳畫面左側以移動，並自動攻擊：距離較遠時射出飛刃，靠近敵人時改為揮刀。飛刃用盡後只能揮刀，發動「收刃」可召回所有飛刃，再次造成傷害。完美格擋後，下一次攻擊為回刃，並可觸發反擊效果。</span><span data-h="ar">拖曳畫面左側以移動，並自動射擊附近的敵人；站定時射擊速度提升。完美格擋後，下一次攻擊為回擊箭，下一次施展技能時觸發反擊效果。</span><span data-h="kn">拖曳畫面左側以移動，靠近敵人時自動斬擊。完美格擋後，下一次攻擊為盾反，下一次施展技能時觸發反擊效果。</span></span>
+            <i style="--c: #d9c9ff"></i><span><b>移動</b><span data-h="mg">拖曳畫面左側以移動，並自動射擊附近的敵人。</span><span data-h="ps">拖曳畫面左側以移動，並自動攻擊：距離較遠時射出飛刃，靠近敵人時改為揮刀。衝刺或施展技能時召回飛刃，再次造成傷害。完美格擋後，下一次攻擊為回刃，並可觸發反擊效果。</span><span data-h="ar">拖曳畫面左側以移動，並自動射擊附近的敵人；站定時射擊速度提升。完美格擋後，下一次攻擊為回擊箭，下一次施展技能時觸發反擊效果。</span><span data-h="kn">拖曳畫面左側以移動，靠近敵人時自動斬擊。完美格擋後，下一次攻擊為盾反，下一次施展技能時觸發反擊效果。</span></span>
           </li>
           <li>
             <i style="--c: #5ab8ff"></i><span><b data-w>施放法術</b>點擊自動瞄準；按住顯示範圍，拖曳指定方向。</span>
@@ -3495,7 +3464,7 @@
             <i style="--c: #7af0c4"></i><span><b>融合與共鳴</b><span data-h="mg">一般法術命中後成為起手，持續 5 秒。目標帶有起手附加的狀態時，施放他系法術觸發融合並消耗起手；同系法術命中可累積共鳴，發動終極法術。</span><span data-h="ps">一般技能命中後成為起手，持續 5 秒。目標帶有起手附加的狀態時，施放他流派技能觸發融合並消耗起手；同流派技能命中可累積共鳴，發動終極技。</span><span data-h="ar">一般技能命中後成為起手，持續 5 秒。目標帶有起手附加的狀態時，施放他流派技能觸發融合並消耗起手；同流派技能命中可累積共鳴，發動終極技。</span><span data-h="kn">一般技能命中後成為起手，持續 5 秒。目標帶有起手附加的狀態時，施放他流派技能觸發融合並消耗起手；同流派技能命中可累積共鳴，發動終極技。</span></span>
           </li>
         </ul>
-        <p class="keys" data-w>鍵盤操作：WASD 移動／滑鼠瞄準／K 或右鍵格擋／空白鍵衝刺<span data-h="ps">／R 收刃</span>／1～3 施法／P 暫停</p>
+        <p class="keys" data-w>鍵盤操作：WASD 移動／滑鼠瞄準／K 或右鍵格擋／空白鍵衝刺／1～3 施法／P 暫停</p>
       </section>
       <section class="scr" id="hero" hidden>
         <header><button class="px back" id="cback">返回</button><h2>選擇角色</h2></header>
@@ -3575,7 +3544,7 @@
                 <i style="--c: #ffd23a"></i><span><b>反擊戰技</b>　完美格擋後 1.5 秒內，下一次施展技能時觸發反擊效果。劍技：首次命中時追加 1 次斬擊。盾技：擊退周圍敵人並附加震盪。槍技：附加破甲，並累積首領的架勢。戰魂：首次命中時恢復 4 點生命</span>
               </li>
               <li data-h="ps">
-                <i style="--c: #b0d4ec"></i><span><b>刃痕（飛刃）</b>　每層提升收刃與震刃時的傷害，最多 8 層</span>
+                <i style="--c: #b0d4ec"></i><span><b>刃痕（飛刃）</b>　每層提升飛刃召回與震刃時的傷害，最多 8 層</span>
               </li>
               <li data-h="ps">
                 <i style="--c: #f098dc"></i><span><b>沉滯（念力）</b>　每層降低移動速度 4%，累積至 10 層時重壓並造成傷害</span>
@@ -3590,13 +3559,13 @@
                 <i style="--c: #f8b8ec"></i><span><b>刃勢</b>　飛刃與揮刀命中可累積刃勢，提升下一次技能的傷害。施展技能或受到傷害時下降 1 級</span>
               </li>
               <li data-h="ps">
-                <i style="--c: #b0d4ec"></i><span><b>飛刃與收刃</b>　射出的飛刃停留在敵人身上或地面，不會自動返回。發動收刃召回所有飛刃，拔出時造成傷害並切割沿途敵人；同一敵人身上的飛刃越多，傷害越高。衝刺可拾回附近地面的飛刃</span>
+                <i style="--c: #b0d4ec"></i><span><b>飛刃與召回</b>　飛刃插在敵人身上或地面，衝刺、施展技能時召回，4 秒後自動飛回；召回時切割沿途敵人</span>
               </li>
               <li data-h="ps">
                 <i style="--c: #f4fcff"></i><span><b>回刃</b>　完美格擋後 1.5 秒內，下一次攻擊改為召回所有飛刃，傷害加倍，並以十字斬攻擊周圍敵人</span>
               </li>
               <li data-h="ps">
-                <i style="--c: #8fe0ff"></i><span><b>震刃（由遠而近）</b>　第四段揮刀命中插有飛刃的敵人時，震出其身上所有飛刃，傷害高於收刃</span>
+                <i style="--c: #8fe0ff"></i><span><b>震刃（由遠而近）</b>　揮刀命中插有飛刃的敵人時，震出全部飛刃並造成額外傷害。刀戰與獸魂技能同樣可引爆插在敵人身上的飛刃</span>
               </li>
               <li data-h="ps">
                 <i style="--c: #ff8850"></i><span><b>斬意（由近而遠）</b>　每次揮刀命中累積 1 層，最多 4 層，持續 6 秒。拉開距離後的下一次射擊，或施展飛刃、念力技能時，每層射出 1 把貫穿飛刃</span>
@@ -5872,21 +5841,21 @@ if (STO.getItem('starstaff-top-hero') === 'ar') {
 // ================= 念刃師：資料、規則登記（做法在 psi-atk.js） =================
 // 登記方式同弓箭手（archer.js），用 h: 'ps' 區分；全域名稱用 pv 開頭。融合一律用前一招代號當鍵
 // 飛刃 P.pb：home 身邊、fly 射出、in 插在敵人身上、gnd 插在地上、back 召回中
-HEROS.ps = { n: '念刃師', t: '遠近雙式', d: '遠距離射出飛刃，近距離揮斬長刀，並可互相強化。飛刃用盡後須以收刃召回。施展飛刃、念力、刀戰與獸魂技能，完美格擋後可發動回刃。', rate: [4, 3, 4], bars: ['生命', '心力', '刃勢'], load: ['prain', 'pblink', 'pclaw'], key: 'starstaff-top-load-ps', staff: 'pstd', hat: 'pband' };
+HEROS.ps = { n: '念刃師', t: '遠近雙式', d: '遠距離射出飛刃，近距離揮斬長刀，並可互相強化。施展飛刃、念力、刀戰與獸魂技能，完美格擋後可發動回刃。', rate: [4, 3, 4], bars: ['生命', '心力', '刃勢'], load: ['prain', 'pblink', 'pclaw'], key: 'starstaff-top-load-ps', staff: 'pstd', hat: 'pband' };
 const isPs = () => HERO === 'ps';
 const PV = {
   hp: 100, mp: 45, regen: 1, range: 170, cast: 120,
-  atk: { ms: 320, far: 1.42, dmg: [6, 6, 6, 8], v: 640, mp: [1.5, 1.5, 1.5, 3.8], chg: 0.1 }, // 遠：飛刃。far：射出飛刃的間隔倍率（揮刀不受影響）
+  atk: { ms: 320, dmg: [6, 6, 6, 8], v: 640, mp: [1.5, 1.5, 1.5, 3.8], chg: 0.1 }, // 遠：飛刃
   nr: 52, // 這個距離以內改為揮刀（已在揮刀時多留 16，避免來回切換）
   sw: { dmg: [7, 7, 7, 12.5], r: [66, 66, 70, 84], half: [1.2, 1.2, 1.05, 1.4], t: [0.95, 0.95, 1, 1.35], mp: [1.9, 1.9, 1.9, 4.4] }, // 近：長刀四段
   yi: { max: 4, ms: 6000, dmg: 9, L: 235, fly: 330 }, // 斬意：拉開後每層 1 把貫穿飛刃
-  zhen: 2.2, boom: 1.25, // 第四段揮刀震刃、攫爪扯回飛刃的倍率
+  zhen: 1.7, boom: 1.25, // 震刃、刀戰與獸魂招式引爆插刃的倍率
   parry: { gain: 12, bgain: 5 },
   pow: 0.72, // 技能傷害的總倍率
   off: 0.65, // 主要目標以外的敵人
   n: 6, // 飛刃數量
-  pull: 5.2, path: 2.5, scar: 0.55, multi: 0.14, // 拔出傷害、召回沿途傷害、每層刃痕追加、同一敵人每多插一把的加成
-  dash: 150, vback: 760, brand: 4, // 衝刺拾回地面飛刃的距離、召回速度、烙刃每把最多附加的刃痕。飛刃不會自動飛回
+  pull: 4.2, path: 2.5, scar: 0.55, multi: 0.08, // 拔出傷害、召回沿途傷害、每層刃痕追加、同一敵人每多插一把的加成
+  stay: 4000, ground: 2200, dash: 150, vback: 760, // 自動飛回的時間、衝刺召回的距離、召回速度
   rip: { ms: 1500, k: 2, r: 88, d: 11 },
   max: 12, // 幻刃同時存在的上限；超過的直接結算傷害，不畫
   boss: 8000, // 赤影連斬累積架勢的冷卻
@@ -6055,7 +6024,7 @@ const PVULT = {
 };
 Object.assign(PERKS, {
   pmore: { b: 1, h: 'ps', n: '增刃', d: '飛刃數量與斬意上限各增加 1', d2: '飛刃數量與斬意上限各增加 2', c: '#b0d4ec' },
-  pback: { b: 1, h: 'ps', n: '銳返', d: '收刃與震刃的傷害提升 30%', d2: '收刃與震刃的傷害提升 60%', c: '#8af0ff' },
+  pback: { b: 1, h: 'ps', n: '銳返', d: '飛刃召回與震刃的傷害提升 30%', d2: '飛刃召回與震刃的傷害提升 60%', c: '#8af0ff' },
   pric: { b: 1, h: 'ps', n: '彈刃', d: '飛刃命中後彈射 1 次；震刃時 1 把飛刃彈向另一名敵人', d2: '彈射次數與震刃彈射數量提升至 2', c: '#7ac4ff' },
   pimbue: { b: 1, h: 'ps', n: '附念', d: '第二、四段飛刃與揮刀附加攜帶技能的狀態', d2: '每段攻擊皆附加狀態', c: '#ff9ad8' },
   prapid: { b: 1, h: 'ps', n: '迅刃', d: '飛刃與揮刀的攻擊速度提升 15%', d2: '飛刃與揮刀的攻擊速度提升 30%', c: '#ffe08a' },
@@ -6066,10 +6035,10 @@ Object.assign(PERKS, {
 });
 Object.assign(KSTAVES, {
   pstd: { n: '制式刀刃', d: '無特殊效果', c: '#b0d4ec', q: '初始解鎖', need: () => [1, 1], h: 'ps' },
-  plight: { n: '輕羽刃', d: '攻擊速度 +25%', b: '收刃與震刃傷害 −15%', c: '#6fe8bc', q: '通過任一關卡', need: (r) => [winN(r), 1], h: 'ps' },
+  plight: { n: '輕羽刃', d: '攻擊速度 +25%', b: '召回與震刃傷害 −15%', c: '#6fe8bc', q: '通過任一關卡', need: (r) => [winN(r), 1], h: 'ps' },
   pheavy: { n: '重鋒刃', d: '第四段重擊傷害 +80%', b: '攻擊速度 −20%', c: '#ff9a5a', q: '累計完美格擋 150 次', need: (r) => [r.perf, 150], h: 'ps' },
   pswamp: { n: '腐沼刃', d: '第四段重擊附加 2 層獸印', b: '生命上限 −15', c: '#a8c060', q: '擊敗沼澤首領', need: (r) => [r.win.swamp ? 1 : 0, 1], h: 'ps' },
-  pember: { n: '熔火刃', d: '收刃與震刃傷害 +20%', b: '移動速度 −8%', c: '#ff7a3a', q: '擊敗熔岩首領', need: (r) => [r.win.lava ? 1 : 0, 1], h: 'ps' },
+  pember: { n: '熔火刃', d: '召回與震刃傷害 +20%', b: '移動速度 −8%', c: '#ff7a3a', q: '擊敗熔岩首領', need: (r) => [r.win.lava ? 1 : 0, 1], h: 'ps' },
   pmoon: { n: '血月刃', d: '回刃命中時恢復 3 點生命，每次格擋 1 次', b: '技能消耗的心力 +10%', c: '#ff6a78', q: '擊敗吸血鬼伯爵', need: (r) => [r.win.vamp ? 1 : 0, 1], h: 'ps' },
 });
 Object.assign(KHATS, {
@@ -6095,6 +6064,7 @@ if (STO.getItem('starstaff-top-hero') === 'ps') {
   HERO = 'ps';
   LOAD = loadRead();
 }
+
 </script>
     <script>
 'use strict';
@@ -66248,14 +66218,13 @@ const pvCount = () => {
   for (const b of P.pb || []) if (b.st === 'in') m.set(b.e, (m.get(b.e) || 0) + 1);
   return m;
 };
-// 召回。k 傷害倍率、r 只召回多近的（0＝全部）、only 只召回此敵人身上的、g 只召回地面上的；回傳召回幾把
-function pvRecall(k = 1, r = 0, only = null, g = 0) {
+// 召回。k 傷害倍率、r 只召回多近的（0＝全部）；回傳召回幾把
+function pvRecall(k = 1, r = 0, only = null) {
   if (!P.pb) return 0;
   const cnt = pvCount(), M_ = pvPk() * k, rip = k > 1.5;
   let n = 0;
   for (const b of P.pb) {
     if (b.st !== 'in' && b.st !== 'gnd') continue;
-    if (g && b.st !== 'gnd') continue;
     if (r && Math.hypot(b.x - P.x, b.y - P.y) > r) continue;
     if (only && (b.e !== only || b.st !== 'in')) continue;
     n++;
@@ -66276,21 +66245,7 @@ function pvRecall(k = 1, r = 0, only = null, g = 0) {
   return n;
 }
 const rsOkAny = () => true;
-// 收刃鍵：召回所有離身的飛刃，飛行中的也一併折返
-const pvHome = () => (P.pb || []).filter((b) => b.st === 'home').length;
-function pvBtn() {
-  if (!P.pb || P.hp <= 0 || now < (P.pvBt || 0)) return 0;
-  let f = 0;
-  for (const b of P.pb) if (b.st === 'fly') f++, Object.assign(b, { st: 'back', t: now, k: pvPk(), wide: syn('pflow') ? 2.2 : 1 });
-  const n = pvRecall(1) + f;
-  if (!n) return 0;
-  P.pvBt = now + 250;
-  P.pvPs = now;
-  SND.shing();
-  FX.ring(P.x, P.y, KEL.edge.C[1], 30, 220, 0, 3);
-  return n;
-}
-// 震刃：第四段揮刀命中插有飛刃的敵人，把飛刃全部震出
+// 震刃：揮刀命中插有飛刃的敵人，把飛刃全部震出
 function pvZhen(e) {
   const L = P.pb.filter((b) => b.st === 'in' && b.e === e), n = L.length;
   if (!n) return;
@@ -66361,7 +66316,7 @@ function pvSlash(n, t, a, ms) {
       addMark(e, 'slash', hv ? 2 : 1);
       if (el) addMark(e, el, hv ? 2 : 1);
       if (hv && O.staff === 'pswamp') addMark(e, 'brute', 2);
-      if (hv) pvZhen(e);
+      pvZhen(e);
       pvFire('slash', e, hv);
       if (hv && i === 0) pvFire('next', e, '', '');
     });
@@ -66418,7 +66373,7 @@ function pvStrike(b, e) {
       return;
     }
   }
-  if (pvLive(e)) Object.assign(b, { st: 'in', t: now, bm: 0, e, ox: rnd(-0.6, 0.6) * e.rx, oy: rnd(0.35, 1.1) * e.ry, sa: aaScr(b.a) });
+  if (pvLive(e)) Object.assign(b, { st: 'in', t: now, e, ox: rnd(-0.6, 0.6) * e.rx, oy: rnd(0.35, 1.1) * e.ry, sa: aaScr(b.a) });
   else Object.assign(b, { st: 'gnd', t: now });
 }
 // 組合「織網」：兩名敵人之間留下念線
@@ -66446,8 +66401,6 @@ function pvBlades(s) {
     ZN.push((P.pbZ = { y: () => O.y + 0.5, life: 1e9, upd() { if (O.hp <= 0 || O.gone) this.life = 0; }, draw: () => pvDrawB(O) }));
     ZN.push((P.pbY = { y: () => O.y - 0.5, life: 1e9, upd() { if (O.hp <= 0 || O.gone || O.pbY !== this) this.life = 0; }, draw: () => pvDrawB(O, 1) }));
   }
-  // 波次之間收回全部，不造成傷害
-  if (phase !== 'fight') for (const b of P.pb) if (b.st === 'in' || b.st === 'gnd') Object.assign(b, { st: 'back', t: now, hit: foes(), k: 1, wide: 1 });
   for (const b of P.pb) {
     if (b.st === 'home') {
       // 停在背後，排成扇形的刃翼
@@ -66473,8 +66426,11 @@ function pvBlades(s) {
       if (!pvLive(b.e)) (b.st = 'gnd'), (b.t = now);
       else {
         (b.x = b.e.x), (b.y = b.e.y);
-        if (syn('pbrand') && b.bm < PV.brand && now - b.t > 1200 * (b.bm + 1)) b.bm++, addMark(b.e, 'edge', 1);
+        if (syn('pbrand') && now > (b.bt || 0)) (b.bt = now + 1200), addMark(b.e, 'edge', 1);
+        if (now - b.t > PV.stay) (b.st = 'back'), (b.hit = [b.e]), (b.k = pvPk()), (b.wide = 1), dmg(b.e, PV.pull * pvPk(), KEL.edge.C[1]);
       }
+    } else if (b.st === 'gnd') {
+      if (now - b.t > PV.ground) (b.st = 'back'), (b.hit = []), (b.k = pvPk()), (b.wide = 1);
     } else if (b.st === 'back') {
       b.a = pvA(b, P);
       const d = D2(b, P), L = Math.min(PV.vback * s, d);
@@ -66535,17 +66491,15 @@ const PS = {
     P.aim = a;
     face(a);
     if (rip) return pvRip(t, a);
-    const q = pvLive(t) ? t : pvNear(P.x, P.y, PV.nr)[0], nr = !!q && D2(q, P) - q.r < PV.nr + (P.pvNr ? 16 : 0);
+    const n = P.combo++ % 4, q = pvLive(t) ? t : pvNear(P.x, P.y, PV.nr)[0], nr = !!q && D2(q, P) - q.r < PV.nr + (P.pvNr ? 16 : 0);
     P.pvNr = nr;
-    // 飛刃用盡：只剩揮刀與斬意，須以收刃鍵召回
-    const hm = pvHome();
-    if (!nr && !hm && !P.yi) return;
-    const n = P.combo++ % 4;
     if (!nr) P.pvPs = now; // 以念力操控：手不動，身邊浮現念力光
     if (nr) return setAct('bolt', Math.min(ms, 260)), (P.boltT = now + ms * PV.sw.t[n]), pvSlash(n, t, a, ms);
-    P.boltT = now + ms * PV.atk.far;
+    P.boltT = now + ms;
     if (P.yi) pvPierce(a);
-    if (hm) pvThrow(n, pvLive(t) ? t : null, a);
+    if (P.pb.some((b) => b.st === 'home')) return pvThrow(n, pvLive(t) ? t : null, a);
+    // 飛刃全數在外：召回後再射
+    pvRecall(1);
   },
   parry(perf, s) {
     pvFire('guard', perf, s);
@@ -66558,7 +66512,7 @@ const PS = {
     pvBlades(s);
     const d = P.dashT > now;
     if (d && !P.pvD) pvFire('dash');
-    if (d && !P.pvD) pvRecall(1, PV.dash * (syn('pshade') ? 2 : 1), null, 1), syn('pshade') && pvYiAdd();
+    if (d && !P.pvD) pvRecall(1, PV.dash * (syn('pshade') ? 2 : 1)), syn('pshade') && pvYiAdd();
     P.pvD = d;
     if (P.yi && P.yiT < now) P.yi = 0;
     if (P.pvS && (P.pvS.n <= 0 || P.pvS.end < now)) {
@@ -66616,8 +66570,11 @@ const PS = {
     pvFire('next', null, k, el);
     const Q = KEL[el];
     P.pvMark = { cnt: pvCount() };
-    // 飛刃、念力：耗用斬意。技能不召回飛刃，只有招式寫明收回的例外（落刃瞬殺、攫爪）
-    if (el !== 'slash' && el !== 'brute' && P.yi && !NETX) pvPierce(a == null ? P.aim : a);
+    // 刀戰、獸魂：引爆插刃；飛刃、念力：耗用斬意
+    const bm = el === 'slash' || el === 'brute';
+    if (bm) for (const e of pvCount().keys()) pxSig(29, e.x, e.y, 36, 420, PXP.E, 9);
+    pvRecall(bm ? PV.boom : 1);
+    if (!bm && P.yi && !NETX) pvPierce(a == null ? P.aim : a);
     SND.whoosh();
     fx(w + 30, (u) => {
       const [x, y] = P.gem;
@@ -66752,14 +66709,14 @@ const pvRc = {
 // ---------- 強化組合 ----------
 Object.assign(SYN, {
   pthou: { a: 'pmore', b: 'prapid', n: '千機', s: '第四段重擊射出 4 把飛刃，揮刀改為斬擊四周', d: '第四段重擊改為同時射出 4 把飛刃；近身時，第四段揮刀改為斬擊四周敵人。', c: '#b0e4ff', h: 'ps' },
-  pflow: { a: 'pback', b: 'pmore', n: '歸流', s: '收刃沿途的攻擊範圍加倍', d: '收刃時，沿途的攻擊範圍加倍。', c: '#8af0ff', h: 'ps' },
+  pflow: { a: 'pback', b: 'pmore', n: '歸流', s: '召回的飛刃攻擊範圍加倍', d: '飛刃召回時，沿途的攻擊範圍加倍。', c: '#8af0ff', h: 'ps' },
   pweb: { a: 'pric', b: 'pimbue', n: '織網', s: '彈射路徑留下念線', d: '飛刃彈射的路徑留下念線，持續 1.4 秒，傷害碰觸的敵人，最多 3 條。', c: '#f098dc', h: 'ps' },
   pchain: { a: 'pburst', b: 'pric', n: '連環刃爆', s: '刃爆時射向周圍 3 名敵人', d: '刃爆發生時，向周圍最多 3 名敵人射出幻刃。', c: '#d8ecf8', h: 'ps' },
   pagain: { a: 'prip', b: 'focus', n: '鋒迴', s: '回刃後短時間內攻擊速度加倍', d: '回刃後 0.9 秒內，飛刃與揮刀的速度加倍。', c: '#ffe27a', h: 'ps' },
   poath: { a: 'pleech', b: 'drain', n: '血誓', s: '回刃溢出的恢復轉為護盾', d: '回刃恢復的生命超過上限時，超出的部分轉為護盾，最多抵擋 10 點傷害，持續 6 秒。', c: '#ff7a96', h: 'ps' },
   peven: { a: 'pvigor', b: 'keep', n: '恆念', s: '刃勢達第 5 級時持續恢復心力', d: '刃勢達到第 5 級時，每秒額外恢復 3 點心力。', c: '#c89aff', h: 'ps' },
-  pbrand: { a: 'pimbue', b: 'mark', n: '烙刃', s: '插刃期間持續附加刃痕', d: '飛刃插在敵人身上時，每 1.2 秒附加 1 層刃痕，每把最多 4 層。', c: '#ff9ad8', h: 'ps' },
-  pshade: { a: 'prapid', b: 'swift', n: '流影', s: '衝刺拾回的範圍加倍，並獲得 1 層斬意', d: '衝刺時，拾回地面飛刃的範圍加倍，並獲得 1 層斬意。', c: '#6fe8bc', h: 'ps' },
+  pbrand: { a: 'pimbue', b: 'mark', n: '烙刃', s: '插刃期間持續附加刃痕', d: '飛刃插在敵人身上時，每 1.2 秒附加 1 層刃痕。', c: '#ff9ad8', h: 'ps' },
+  pshade: { a: 'prapid', b: 'swift', n: '流影', s: '衝刺召回的範圍加倍，並獲得 1 層斬意', d: '衝刺時，召回飛刃的範圍加倍，並獲得 1 層斬意。', c: '#6fe8bc', h: 'ps' },
   psev: { a: 'prip', b: 'blast', n: '斷念', s: '回刃時每把飛刃引發小型爆炸', d: '回刃時，每把插在敵人身上的飛刃引發小型爆炸，傷害周圍敵人。', c: '#ffb06a', h: 'ps' },
 });
 for (const k in SYN) if (!SYNK.includes(k)) SYNK.push(k);
@@ -66950,6 +66907,7 @@ function pvField(c, x, Y, R, S, t, g) {
     else ART.glowLine(x + u - h * 0.6, Y + v * FY, x + u + h * 0.6, Y + v * FY - h, 1, Q[h > 6 ? 3 : 2]);
   }
 }
+
 </script>
     <script>
 'use strict';
@@ -68617,7 +68575,7 @@ Object.assign(PVFX.pclaw, {
     if (!e) return pvSwipe(c, c.a, pvG(c), 1);
     const n = Math.min(6, Math.max(m.get(e) || 0, Math.ceil((e.scar || 0) / 3)));
     Mo.pclaw(e.x, e.y, { a: pvA(O, e) + Math.PI, r: 30, z: 0.85, ms: 340, sig: 0 });
-    after(130, () => { if (!pvOk() || !pvLive(e)) return; SND.shing(); pvRecall(PV.boom, 0, e); hitS(c, e, 0.85 + n * 0.13, n > 2 ? 2 : 1, c.mk); pvDrag(e, O.x, O.y, 260); const x = e.x, y = e.y; kwZ(260, () => O.y + 2, (u) => { const q = ease.in(u); for (let i = 0; i < Math.max(2, n); i++) pxBladeC(lerp(x, O.x, q) + Math.sin(i * 2.4) * 16 * (1 - q), lerp(y, O.y, q) * FY - 16 + Math.cos(i * 2.4) * 14 * (1 - q), aaScr(pvA(O, { x, y })) + 0.2 * (i - 2), 32, 4, PXR.E, 1); }); });
+    after(130, () => { if (!pvOk() || !pvLive(e)) return; SND.shing(); hitS(c, e, 0.85 + n * 0.13, n > 2 ? 2 : 1, c.mk); pvDrag(e, O.x, O.y, 260); const x = e.x, y = e.y; kwZ(260, () => O.y + 2, (u) => { const q = ease.in(u); for (let i = 0; i < Math.max(2, n); i++) pxBladeC(lerp(x, O.x, q) + Math.sin(i * 2.4) * 16 * (1 - q), lerp(y, O.y, q) * FY - 16 + Math.cos(i * 2.4) * 14 * (1 - q), aaScr(pvA(O, { x, y })) + 0.2 * (i - 2), 32, 4, PXR.E, 1); }); });
   },
   // 護爪：擒住來襲者反摔
   pguard(c) {
@@ -68815,6 +68773,7 @@ Object.assign(PVFX.pscale, {
     pvMail(c, 5000, { n: () => 6, C: () => (acc ? PXR.S : PXR.U), z: 9, f: { taken(d) { acc += d; }, guard: (p) => (acc += p ? 10 : 5), end() { const x = O.x, y = O.y, R = 92 + 24 * k(); SND.shatter(0.7); pvImp(x, y, 52); for (const a of [0, 3.14]) khArc({ x, y, z: 13, a, r: R, A: KCARC[3], R: PVSH, w: 1.1, ms: 300 }); for (const e of pvNear(x, y, R)) hitS(c, e, 0.6 + 0.65 * k(), 1, 2), ctPush(e, pvA({ x, y }, e), 170), pvPop(e, PXR.S, KEL.slash.C, 4); } } });
   },
 });
+
 </script>
     <script>
 'use strict';
@@ -70319,7 +70278,7 @@ async function netOpen(host, code) {
 }
 // 兩端內容（敵人、招式）不同就不能連
 const netSig = () => {
-  const s = ['v14', ...Object.keys(WVT), ...Object.keys(AFX), ...Object.keys(KIND), ...Object.keys(SPELLS), ...Object.keys(PERKS), ...Object.keys(LEVELS).flatMap((l) => Object.keys(LEVELS[l].moves))].join();
+  const s = ['v13', ...Object.keys(WVT), ...Object.keys(AFX), ...Object.keys(KIND), ...Object.keys(SPELLS), ...Object.keys(PERKS), ...Object.keys(LEVELS).flatMap((l) => Object.keys(LEVELS[l].moves))].join();
   let h = 7;
   for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0;
   return h;
@@ -71062,7 +71021,6 @@ const NETE = {
       fzBladeDash();
     }, 0);
   },
-  rk: () => NET.A.hero === 'ps' && netAs(pvBtn, 1), // 隊友收刃
   pa: () => {
     NET.A.P.parT = now;
     netAs(() => setAct('parry', 260), 0);
@@ -72240,11 +72198,6 @@ function netMenu() {
       fzBladeDash();
     });
     if (P.mv > 0.2) P.face = P.ddx < 0 ? -1 : 1;
-  }
-  // 念刃師：收刃
-  function recall() {
-    if (run !== 'play' || paused || P.hp <= 0 || !isPs()) return;
-    if (asMine(pvBtn) && NETON) netSend(['rk']);
   }
   function parry() {
     if (run !== 'play' || paused || P.hp <= 0 || now < P.parLock || P.dashT > now) return;
@@ -73542,18 +73495,6 @@ function netMenu() {
       e.classList.toggle('red', !!(last.bD & 2));
       e.classList.toggle('no', !!(last.bD & 1));
     });
-    if (isPs()) {
-      const h = pvHome(), m = P.pb ? P.pb.length : pvMax();
-      set('bR', h + '/' + m, (e) => {
-        e.querySelector('em').textContent = h;
-        e.classList.toggle('go', !h && m > 0);
-        e.classList.toggle('no', h >= m);
-      });
-      if (run === 'play' && phase === 'fight' && m && !h && !seen.has('pr')) {
-        seen.add('pr');
-        tip('飛刃用盡：發動收刃，召回所有飛刃並切割沿途敵人', 3200);
-      }
-    }
     LOAD.forEach((k, i) => {
       const q = SPELLS[k],
         up = coreUp(k),
@@ -74028,7 +73969,6 @@ function netMenu() {
     };
   hold($('bP'), parry);
   hold($('bD'), dash);
-  hold($('bR'), recall);
   hold(
     $('bA'),
     () => {
@@ -74160,7 +74100,7 @@ function netMenu() {
   {
     const no = (e) => e.cancelable && e.preventDefault(),
       PL = { passive: false, capture: true },
-      PAD = '#g,#bP,#bD,#bR,#bA,#s0,#s1,#s2',
+      PAD = '#g,#bP,#bD,#bA,#s0,#s1,#s2',
       txt_ = (q) => q.closest && q.closest('input,textarea');
     let lt = -1e9, // 上一次手指離開的時刻
       s0 = null;
@@ -74222,8 +74162,6 @@ function netMenu() {
       if (!e.repeat) dash();
     } else if (c === 'KeyK' || c === 'KeyF') {
       if (!e.repeat) parry();
-    } else if (c === 'KeyR' && isPs()) {
-      if (!e.repeat) recall();
     } else if (c === 'KeyJ') {
       KEY.fire = true;
       if (mouse) mouse.on = false;
@@ -74346,7 +74284,6 @@ function netMenu() {
     lose,
     begin,
     parry,
-    recall,
     dash,
     cast: (k, a) => cast(k, a),
     takePerk,
@@ -74395,6 +74332,8 @@ function netMenu() {
     },
   };
 }
+
+
 </script>
   </body>
 </html>
